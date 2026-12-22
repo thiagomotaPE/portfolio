@@ -1,4 +1,5 @@
-﻿import { Component, Input } from '@angular/core';
+﻿import type pt from '../../../database/lang/pt.json';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-footer',
@@ -8,7 +9,7 @@
 })
 export class FooterComponent {
   @Input() copyright = 'Copyright 2024 © Thiago Mota';
-  @Input({ required: true }) texts!: Record<string, string>;
+  @Input({ required: true }) texts!: typeof pt.footer;
 
   focusHome() {
     const home = document.getElementById('home');
