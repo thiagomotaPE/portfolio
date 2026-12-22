@@ -1,14 +1,20 @@
-import { Component, Input } from '@angular/core';
-import { SocialMidiasComponent } from '../social-midias/social-midias.component';
+﻿import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [SocialMidiasComponent],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss'
 })
 export class FooterComponent {
-  @Input() copyright: string = "Copyright 2024 © Thiago Mota";
-  @Input() texts: any;
+  @Input() copyright = 'Copyright 2024 © Thiago Mota';
+  @Input({ required: true }) texts!: Record<string, string>;
+
+  focusHome() {
+    const home = document.getElementById('home');
+    if (home) {
+      home.tabIndex = -1;
+      home.focus({ preventScroll: true });
+    }
+  }
 }

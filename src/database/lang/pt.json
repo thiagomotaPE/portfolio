@@ -38,6 +38,9 @@
         "present": "presente"
     },
     "footer": {
-        "iconCvTitle": "Baixe o meu curriculo"
+        "contact": "Contato",
+        "email": "Enviar e-mail",
+        "backToTop": "Voltar ao topo",
+        "iconCvTitle": "Abrir currículo"
     }
 }

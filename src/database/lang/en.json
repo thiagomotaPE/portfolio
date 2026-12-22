@@ -38,6 +38,9 @@
         "present": "present"
     },
     "footer": {
-        "iconCvTitle": "Download my cv"
+        "contact": "Contact",
+        "email": "Send email",
+        "backToTop": "Back to top",
+        "iconCvTitle": "Open résumé"
     }
 }
