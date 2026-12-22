@@ -1,11 +1,18 @@
-<div class="menu" (click)="toggleDropdown()">
-    <div class="menu-option">
-        <span>{{ title }}</span>
-        <i class="fa-solid fa-angle-down"></i>
-    </div>
-    <div class="dropdown" *ngIf="isDropdownOpen">
-      <p (click)="selectOption('work')" class="dropdown-item">{{ option1 }}</p>
-      <hr>
-      <p (click)="selectOption('courses')" class="dropdown-item">{{ option2 }}</p>
-    </div>
+<h2>{{ texts.windowOption }}</h2>
+<div role="radiogroup" [attr.aria-label]="texts.windowOption">
+    @for (label of [texts.option1, texts.option2]; track $index) {
+        <label>
+            <input type="radio" name="experience" [checked]="work === $first"
+                (change)="work = $first; timeline.scrollTop = 0">
+            {{ label }}
+        </label>
+    }
+</div>
+<div #timeline (scroll)="updateEdges(timeline)" class="experience-content" tabindex="0" role="region"
+     [attr.aria-label]="work ? texts.option1 : texts.option2">
+    <ol>
+        @for (detail of work ? data.workExperienceDetails : data.coursesExperienceDetails; track detail.id) {
+            <li><app-experience-card [details]="detail" [present]="texts.present" /></li>
+        }
+    </ol>
 </div>

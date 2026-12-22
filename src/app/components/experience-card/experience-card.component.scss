@@ -1,75 +1,33 @@
-.card {
+article {
+    padding: clamp(16px, 2vw, 24px);
+    background: var(--backgroundColor2);
+    border-radius: var(--radius-card);
+    overflow-wrap: anywhere;
+}
+
+p, strong { color: var(--muted); }
+h3 { margin-block: 4px; }
+
+div {
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 410px;
-    height: 200px;
-    margin-top: 30px;
-    background-color: var(--backgroundColor2);
-    box-shadow: 10px 9px 0px 0px var(--shadow);
-
-    header {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        padding: 15px 15px 0px 20px;
-
-        h3 {
-            font-family: var(--firstFont);
-            font-weight: normal;
-            font-size: 1.7rem;
-            letter-spacing: 3px;
-            color: #F8F0FB;
-            width: 95%;
-        }
-        .link a {
-            margin: 5px;
-
-            i {
-                color: #F8F0FB; 
-                font-size: 1.7rem;
-            }
-        }
-    }
-    .date {
-        display: flex;
-        flex-direction: row;
-        justify-content: left;
-    
-        color: #F8F0FB;
-        font-family: var(--secondFont);
-        font-size: 12px;
-        letter-spacing: 2px;
-        padding: 0px 20px;
-
-        span {
-            margin: 0px 5px;
-        }
-    }
-    .tecnologies {
-        padding: 15px 0px 12px 15px;
-    }
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 16px 0 8px;
 }
 
-@media screen and (max-width: 680px) {
-    .card {
-        width: 310px;
-        height: 200px;
-        margin-bottom: 12px;
-
-        header {
-            h3 {
-                font-size: 1.5rem;
-                letter-spacing: 2.7px;
-                width: 100%;
-            }
-        }
-    }
+span {
+    font-size: .875rem;
+    background: var(--backgroundColor3);
+    padding: 4px 8px;
+    border-radius: var(--radius-tag);
 }
 
-@media screen and (min-width: 681px) and (max-width: 1000px) {
-    .card {
-        width: 310px;
-        height: 230px;
-    }
+a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 8px;
+    color: var(--accent-text);
+    font-weight: 600;
+    text-underline-offset: 4px;
 }

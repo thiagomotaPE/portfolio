@@ -1,37 +1,67 @@
 {
-    "header": {
-        "option1": "Home",
-        "option2": "About",
-        "option3": "Projects",
-        "option4": "Experience",
-        "themeTitle": "Change theme"
+  "description": "Explore Thiago Mota’s projects, technical skills and professional experience. Download his CV and get in touch.",
+  "header": {
+    "option1": "Home",
+    "option2": "About",
+    "option3": "Projects",
+    "option4": "Experience",
+    "themeTitle": "Change theme"
+  },
+  "home": {
+    "saudation": "Hi there 👋, I’m",
+    "button": "Download CV",
+    "buttonTitle": "Download CV",
+    "roles": [
+      "Software engineer",
+      "AI developer",
+      "Full-stack developer"
+    ],
+    "projects": "View projects",
+    "changeColor": "Change code color",
+    "avatarAlt": "Thiago Mota's pixar avatar"
+  },
+  "about": {
+    "title": "What is my goal?",
+    "catchphrase": "positively impacting people's lives through technology",
+    "resume1": " My journey as a developer is more than a career; it's a constant search for ways to",
+    "resume2": " make a difference",
+    "resume3": ". Check out my portfolio and see how I'm using technology to",
+    "resume4": "transform lives",
+    "categories": {
+      "frontend": "Front-end",
+      "backend": "Back-end",
+      "databases": "Databases",
+      "tools": "Tools",
+      "architecture": "Architecture",
+      "cloud": "Cloud & DevOps",
+      "ai": "Artificial Intelligence"
     },
-    "home": {
-        "saudation": "Hi there 👋, I’m",
-        "button": "Download CV",
-        "buttonTitle": "Download CV",
-        "avatarAlt": "Thiago Mota's pixar avatar"
+    "skillNames": {
+      "microservices": "Microservices",
+      "monolith": "Monolith",
+      "hexagonal": "Hexagonal architecture"
     },
-    "about": {
-        "title": "What is my goal?",
-        "catchphrase": "positively impacting people's lives through technology",
-        "resume1": " My journey as a developer is more than a career; it's a constant search for ways to",
-        "resume2": " make a difference",
-        "resume3": ". Check out my portfolio and see how I'm using technology to",
-        "resume4": "transform lives",
-        "titleHabilities": "Skills"
-    },
-    "projects": {
-        "icon1Title": "Project repository",
-        "icon2Title": "Project deploy"
-    },
-    "experience": {
-        "windowOption": "Experience",
-        "option1": "Work",
-        "option2": "Study",
-        "jobDetail": "More details"
-    },
-    "footer": {
-        "iconCvTitle": "Download my cv"
-    }
+    "titleHabilities": "Skills"
+  },
+  "projects": {
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page",
+    "pause": "Pause autoplay",
+    "play": "Resume autoplay",
+    "icon1Title": "Project repository",
+    "icon2Title": "Project deploy"
+  },
+  "experience": {
+    "windowOption": "Experience",
+    "option1": "Work",
+    "option2": "Study",
+    "present": "present"
+  },
+  "footer": {
+    "contact": "Contact",
+    "email": "Send email",
+    "backToTop": "Back to top",
+    "iconCvTitle": "Open résumé"
+  }
 }

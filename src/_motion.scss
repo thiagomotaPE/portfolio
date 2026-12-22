@@ -1,0 +1,13 @@
+@mixin lift {
+    transition: color var(--motion-fast), translate var(--motion-fast), box-shadow var(--motion-fast);
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            box-shadow: 0 0 0 1px var(--accent-text), 0 5px 10px var(--shadow);
+
+            @media (prefers-reduced-motion: no-preference) {
+                translate: 0 -3px;
+            }
+        }
+    }
+}

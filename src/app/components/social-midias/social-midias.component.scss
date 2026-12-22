@@ -1,25 +1,23 @@
-nav > a > i {
-    margin-right: 20px;
-    font-size: 35px;
-    color: var(--lettersColor);
- 
-    transition: color 0.2s ease-in-out;
+div {
+    display: flex;
+    gap: var(--space-2);
+}
+
+a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    font-size: 1.75rem;
+    color: inherit;
+    transition: color var(--motion-fast), transform var(--motion-fast);
 
     &:hover {
-        color: var(--contrastColor);
-        transform: translateY(-10px);
-        transition: transform 250ms cubic-bezier(.3, .7, .4, 1.5);
+        color: var(--accent-text);
+        transform: translateY(-3px);
     }
- }
+}
 
- /* Regras para telas menores (celulares) */
-@media screen and (max-width: 680px) {
-    nav {
-        a {
-            margin: 3%;
-            i {
-                margin-right: 0px; 
-            }
-        } 
-    } 
+@media (max-width: 680px) {
+    div { justify-content: center; }
 }

@@ -1,23 +1,20 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
 import { SaudationComponent } from '../saudation.component';
+import pt from '../../../../database/lang/pt.json';
+import en from '../../../../database/lang/en.json';
 
 describe('SaudationComponent', () => {
-  let component: SaudationComponent;
-  let fixture: ComponentFixture<SaudationComponent>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [SaudationComponent]
-    })
-    .compileComponents();
-    
-    fixture = TestBed.createComponent(SaudationComponent);
-    component = fixture.componentInstance;
+  it('identifies Thiago once and switches all three roles', () => {
+    const fixture = TestBed.createComponent(SaudationComponent);
+    const root: HTMLElement = fixture.nativeElement;
+    fixture.componentRef.setInput('texts', pt.home);
     fixture.detectChanges();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(root.querySelectorAll('h1').length).toBe(1);
+    expect(root.querySelector('h1')?.textContent).toBe('Thiago Mota');
+    const roles = () => Array.from(root.querySelectorAll('li'), item => item.textContent);
+    expect(roles()).toEqual(['Engenheiro de software', 'Desenvolvedor de IA', 'Desenvolvedor full stack']);
+    fixture.componentRef.setInput('texts', en.home);
+    fixture.detectChanges();
+    expect(roles()).toEqual(['Software engineer', 'AI developer', 'Full-stack developer']);
   });
 });

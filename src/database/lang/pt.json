@@ -1,37 +1,67 @@
 {
-    "header": {
-        "option1": "Inicio",
-        "option2": "Sobre",
-        "option3": "Projetos",
-        "option4": "Experiência",
-        "themeTitle": "Mudar tema"
+  "description": "Conheça os projetos, as tecnologias e a trajetória profissional de Thiago Mota. Consulte o currículo e entre em contato.",
+  "header": {
+    "option1": "Início",
+    "option2": "Sobre",
+    "option3": "Projetos",
+    "option4": "Experiência",
+    "themeTitle": "Mudar tema"
+  },
+  "home": {
+    "saudation": "Olá 👋, meu nome é",
+    "button": "Baixar currículo",
+    "buttonTitle": "Baixar currículo",
+    "roles": [
+      "Engenheiro de software",
+      "Desenvolvedor de IA",
+      "Desenvolvedor full stack"
+    ],
+    "projects": "Ver projetos",
+    "changeColor": "Mudar cor do código",
+    "avatarAlt": "Avatar estilo pixar de Thiago Mota"
+  },
+  "about": {
+    "title": "Qual é a minha missão?",
+    "catchphrase": "impactar positivamente a vida das pessoas através da tecnologia",
+    "resume1": " Minha jornada como desenvolvedor é mais do que uma carreira; é uma busca constante por maneiras de",
+    "resume2": "  fazer a diferença",
+    "resume3": ". Confira meu portfólio e veja como estou utilizando a tecnologia para",
+    "resume4": " transformar vidas",
+    "categories": {
+      "frontend": "Front-end",
+      "backend": "Back-end",
+      "databases": "Banco de dados",
+      "tools": "Ferramentas",
+      "architecture": "Arquitetura",
+      "cloud": "Cloud e DevOps",
+      "ai": "Inteligência Artificial"
     },
-    "home": {
-        "saudation": "Ola 👋, meu nome é",
-        "button": "Baixar curriculo",
-        "buttonTitle": "Baixar curriculo",
-        "avatarAlt": "Avatar estilo pixar de Thiago Mota"
+    "skillNames": {
+      "microservices": "Microsserviços",
+      "monolith": "Monolito",
+      "hexagonal": "Arquitetura hexagonal"
     },
-    "about": {
-        "title": "Qual é a minha missão?",
-        "catchphrase": "impactar positivamente a vida das pessoas através da tecnologia",
-        "resume1": " Minha jornada como desenvolvedor é mais do que uma carreira; é uma busca constante por maneiras de",
-        "resume2": "  fazer a diferença",
-        "resume3": ". Confira meu portfólio e veja como estou utilizando a tecnologia para",
-        "resume4": " transformar vidas",
-        "titleHabilities": "Habilidades"
-    },
-    "projects": {
-        "icon1Title": "Repositorio do projeto",
-        "icon2Title": "Implementação do projeto"
-    },
-    "experience": {
-        "windowOption": "Experiência",
-        "option1": "Trabalho",
-        "option2": "Estudo",
-        "jobDetail": "Mais detalhes"
-    },
-    "footer": {
-        "iconCvTitle": "Baixe o meu curriculo"
-    }
+    "titleHabilities": "Habilidades"
+  },
+  "projects": {
+    "previous": "Anterior",
+    "next": "Próxima",
+    "page": "Página",
+    "pause": "Pausar avanço automático",
+    "play": "Retomar avanço automático",
+    "icon1Title": "Repositorio do projeto",
+    "icon2Title": "Implementação do projeto"
+  },
+  "experience": {
+    "windowOption": "Experiência",
+    "option1": "Trabalho",
+    "option2": "Estudo",
+    "present": "presente"
+  },
+  "footer": {
+    "contact": "Contato",
+    "email": "Enviar e-mail",
+    "backToTop": "Voltar ao topo",
+    "iconCvTitle": "Abrir currículo"
+  }
 }

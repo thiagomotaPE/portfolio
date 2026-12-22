@@ -1,306 +1,596 @@
 {
-    "skills": [
-        {"name": "Nest.Js"},
-        {"name": "Angular"},
-        {"name": "Node.js"},
-        {"name": "Typescript"},
-        {"name": "Javascript"},
-        {"name": "React.Js"},
-        {"name": "SpringBoot"},
-        {"name": "Java"},
-        {"name": "MySql"}, 
-        {"name": "PL/SQL"}, 
-        {"name": "SQLite"},
-        {"name": "Git"},
-        {"name": "Docker"},
-        {"name": "Insomnia"},
-        {"name": "Figma"}
-    ],
-    "projects": [
+  "skills": [
+    {
+      "category": "frontend",
+      "items": [
         {
-            "id": 1,
-            "name": "Portfolio",
-            "link": "https://github.com/thiagomotaPE/portfolio",
-            "repository": "https://github.com/thiagomotaPE/portfolio",
-            "tecnologies": [
-                {"name": "Angular"},
-                {"name": "Typescript"},
-                {"name": "Sass"}
-            ]
+          "name": "Angular",
+          "icon": "angular"
         },
         {
-            "id": 2,
-            "name": "Polls",
-            "link": "https://github.com/thiagomotaPE/polls",
-            "repository": "https://github.com/thiagomotaPE/polls",
-            "tecnologies": [
-                {"name": "Node.js"},
-                {"name": "Fastify"},
-                {"name": "Typescript"},
-                {"name": "Api rest"},
-                {"name": "WebSockets"},
-                {"name": "PrismaORM"},
-                {"name": "PostgreSql"},
-                {"name": "Redis"},
-                {"name": "Docker"}
-            ]
+          "name": "Next.js",
+          "icon": "nextjs"
         },
         {
-            "id": 3,
-            "name": "Mario run",
-            "link": "https://github.com/thiagomotaPE/MarioRun-Desktop",
-            "repository": "https://github.com/thiagomotaPE/MarioRun-Desktop",
-            "tecnologies": [
-                {"name": "Electron.js"},
-                {"name": "Javascript"},
-                {"name": "Html"},
-                {"name": "Css"}
-            ]
+          "name": "React Native",
+          "icon": "react"
         },
         {
-            "id": 8,
-            "name": "Extreme gym",
-            "link": "https://extreme-gym.vercel.app/",
-            "repository": "https://github.com/thiagomotaPE/Extreme-Gym",
-            "tecnologies": [
-                {"name": "React.js"},
-                {"name": "Styled-components"},
-                {"name": "Framer motion"},
-                {"name": "Typescript"},
-                {"name": "Mobile first"}
-            ]
-        },
-        {
-            "id": 9,
-            "name": "Pong mini game",
-            "link": "https://github.com/thiagomotaPE/Pong-miniGame",
-            "repository": "https://github.com/thiagomotaPE/Pong-miniGame",
-            "tecnologies": [
-                {"name": "Java"},
-                {"name": "Logica de programação"}
-            ]
-        },
-        {
-            "id": 11,
-            "name": "Projeto android",
-            "link": "https://thiagomotape.github.io/projeto-android/",
-            "repository": "https://github.com/thiagomotaPE/projeto-android",
-            "tecnologies": [
-                {"name": "Html"},
-                {"name": "Css"},
-                {"name": "Responsividade"}
-            ]
+          "name": "TypeScript",
+          "icon": "typescript"
         }
-    ],
-    "workExperiences": [
+      ]
+    },
+    {
+      "category": "backend",
+      "items": [
         {
-            "id": 1,
-            "name": "Desenvolvedor Junior",
-            "link": "https://www.linkedin.com/feed/",
-            "companyName": "MV Informatica",
-            "inicialDate": "01/07/2023",
-            "finalDate": "presente",
-            "tecnologies": [
-                {"name": "Java"},
-                {"name": "PL/SQL"},
-                {"name": "XML"},
-                {"name": "Tomcat"},
-                {"name": "Git"},
-                {"name": "Integração de sistemas"},
-                {"name": "Webservices"}
-            ]
+          "name": "Spring Boot",
+          "icon": "spring"
         },
         {
-            "id": 2,
-            "name": "Estagio em desenvolvimento web",
-            "link": "https://www.linkedin.com/feed/",
-            "companyName": "Techno Ok",
-            "inicialDate": "01/12/2023",
-            "finalDate": "presente",
-            "tecnologies": [
-                {"name": "Nest.Js"},
-                {"name": "Angular"},
-                {"name": "Typescript"},
-                {"name": "Docker"},
-                {"name": "TypeORM"},
-                {"name": "MySql"}
-            ]
+          "name": "Java",
+          "icon": "java"
         },
         {
-            "id": 3,
-            "name": "Estagio em desenvolvimento RPA",
-            "link": "https://www.linkedin.com/feed/",
-            "companyName": "Rede Damas Educacional",
-            "inicialDate": "02/05/2023",
-            "finalDate": "31/11/2023",
-            "tecnologies": [
-                {"name": "IBM RPA STUDIO"},
-                {"name": "TOTVS RM"},
-                {"name": "Backoffice"}
-            ]
+          "name": "NestJS",
+          "icon": "nestjs"
         },
         {
-            "id": 4,
-            "name": "Atendente de Loja",
-            "link": "https://www.linkedin.com/feed/",
-            "companyName": "Nene Mota doces e salgados",
-            "inicialDate": "01/12/2023",
-            "finalDate": "01/12/2023",
-            "tecnologies": [
-                {"name": "Comunicação"},
-                {"name": "Proatividade"},
-                {"name": "Satisfação do cliente"}
-            ]
+          "name": "Node.js",
+          "icon": "nodejs"
         }
-    ],  
-    "coursesExperiences": [
+      ]
+    },
+    {
+      "category": "cloud",
+      "items": [
         {
-            "id": 1,
-            "name": "Nitro",
-            "link": "https://www.linkedin.com/feed/",
-            "companyName": "Escola Congenial",
-            "inicialDate": "09/2023",
-            "finalDate": "09/2024",
-            "tecnologies": [
-                {"name": "Logica de programação"},
-                {"name": "Algoritmos"},
-                {"name": "Estrutura de dados"}
-            ]
+          "name": "AWS",
+          "icon": "aws"
         },
         {
-            "id": 2,
-            "name": "NWl Expert trilha Node.js",
-            "link": "https://app.rocketseat.com.br/certificates/bd410e8a-c837-47f7-8c6c-f1673c230e33",
-            "companyName": "Rocketseat",
-            "inicialDate": "02/2024",
-            "finalDate": "02/2024",
-            "tecnologies": [
-                {"name": "Node.js"},
-                {"name": "Fastiy"},
-                {"name": "Typescript"},
-                {"name": "WebSockets"},
-                {"name": "Redis"},
-                {"name": "PostgreSql"}
-            ]
+          "name": "Azure",
+          "icon": "azure"
         },
         {
-            "id": 3,
-            "name": "Desenvolvimento frontend Angular",
-            "link": "https://www.dio.me/certificate/AE330857/share",
-            "companyName": "Dio",
-            "inicialDate": "12/2023",
-            "finalDate": "12/2023",
-            "tecnologies": [
-                {"name": "Angular"},
-                {"name": "Typescript"}
-            ]
+          "name": "Docker",
+          "icon": "docker"
         },
         {
-            "id": 4,
-            "name": "Docker para desenvolvedores",
-            "link": "colocar link aqui",
-            "companyName": "Udemy",
-            "inicialDate": "12/2023",
-            "finalDate": "12/2023",
-            "tecnologies": [
-                {"name": "Docker"}
-            ]
-        },
-        {
-            "id": 5,
-            "name": "Orange tech + | Backend",
-            "link": "colocar link aqui",
-            "companyName": "Dio",
-            "inicialDate": "01/2023",
-            "finalDate": "02/2023",
-            "tecnologies": [
-                {"name": "SpringBoot"},
-                {"name": "Java"},
-                {"name": "JPA"},
-                {"name": "Swagger API"},
-                {"name": "HTTP"},
-                {"name": "POO"}
-            ]
-        },
-        {
-            "id": 6,
-            "name": "Capacitação fullstack - Java e Angular",
-            "link": "colocar link aqui",
-            "companyName": "Capgemini",
-            "inicialDate": "03/2022",
-            "finalDate": "06/2022",
-            "tecnologies": [
-                {"name": "Logica de programação"},
-                {"name": "POO"},
-                {"name": "Java"},
-                {"name": "Angular"},
-                {"name": "MySql"},
-                {"name": "Sass"},
-                {"name": "JQuery"}
-            ]
-        },
-        {
-            "id": 7,
-            "name": "Orange tech + | Frontend",
-            "link": "colocar link aqui",
-            "companyName": "Dio",
-            "inicialDate": "01/2022",
-            "finalDate": "02/2022",
-            "tecnologies": [
-                {"name": "React.Js"},
-                {"name": "Typescript"},
-                {"name": "Javascript"},
-                {"name": "Styled-components"}
-            ]
-        },
-        {
-            "id": 8,
-            "name": "Introdução ao MySql",
-            "link": "colocar link aqui",
-            "companyName": "Curso em video",
-            "inicialDate": "11/2021",
-            "finalDate": "01/2022",
-            "tecnologies": [
-                {"name": "MySql"}
-            ]
-        },
-        {
-            "id": 9,
-            "name": "Html5 e Css3",
-            "link": "colocar link aqui",
-            "companyName": "Curso em video",
-            "inicialDate": "06/2021",
-            "finalDate": "10/2021",
-            "tecnologies": [
-                {"name": "Html"},
-                {"name": "Css"},
-                {"name": "Responsividade"}
-            ]
-        },
-        {
-            "id": 10,
-            "name": "Javascript basico",
-            "link": "colocar link aqui",
-            "companyName": "Curso em video",
-            "inicialDate": "06/2019",
-            "finalDate": "11/2019",
-            "tecnologies": [
-                {"name": "Javascript"},
-                {"name": "Logica de programação"},
-                {"name": "Algoritmos"}
-            ]
-        },
-        {
-            "id": 11,
-            "name": "Logica de programação",
-            "link": "colocar link aqui",
-            "companyName": "Curso em video",
-            "inicialDate": "02/2019",
-            "finalDate": "06/2019",
-            "tecnologies": [
-                {"name": "Logica de programação"},
-                {"name": "Algoritmos"}
-            ]
+          "name": "CI/CD",
+          "icon": "cicd"
         }
-    ]
+      ]
+    },
+    {
+      "category": "databases",
+      "items": [
+        {
+          "name": "PostgreSQL",
+          "icon": "postgresql"
+        },
+        {
+          "name": "SQL Server",
+          "icon": "sqlserver"
+        },
+        {
+          "name": "MySQL",
+          "icon": "mysql"
+        },
+        {
+          "name": "PL/SQL",
+          "icon": "oracle"
+        },
+        {
+          "name": "SQLite",
+          "icon": "sqlite"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "items": [
+        {
+          "name": "Codex",
+          "icon": "codex"
+        },
+        {
+          "name": "Claude",
+          "icon": "claude"
+        },
+        {
+          "name": "GitHub Copilot",
+          "icon": "copilot"
+        }
+      ]
+    },
+    {
+      "category": "architecture",
+      "items": [
+        {
+          "name": "microservices",
+          "icon": "microservices"
+        },
+        {
+          "name": "monolith",
+          "icon": "monolith"
+        },
+        {
+          "name": "hexagonal",
+          "icon": "hexagonal"
+        }
+      ]
+    },
+    {
+      "category": "tools",
+      "items": [
+        {
+          "name": "Git",
+          "icon": "git"
+        },
+        {
+          "name": "Insomnia",
+          "icon": "insomnia"
+        },
+        {
+          "name": "Figma",
+          "icon": "figma"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "name": "Portfolio",
+      "link": "https://github.com/thiagomotaPE/portfolio",
+      "repository": "https://github.com/thiagomotaPE/portfolio",
+      "tecnologies": [
+        {
+          "name": "Angular"
+        },
+        {
+          "name": "Typescript"
+        },
+        {
+          "name": "Sass"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Polls",
+      "link": "https://github.com/thiagomotaPE/polls",
+      "repository": "https://github.com/thiagomotaPE/polls",
+      "tecnologies": [
+        {
+          "name": "Node.js"
+        },
+        {
+          "name": "Fastify"
+        },
+        {
+          "name": "Typescript"
+        },
+        {
+          "name": "Api rest"
+        },
+        {
+          "name": "WebSockets"
+        },
+        {
+          "name": "PrismaORM"
+        },
+        {
+          "name": "PostgreSql"
+        },
+        {
+          "name": "Redis"
+        },
+        {
+          "name": "Docker"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Mario run",
+      "link": "https://github.com/thiagomotaPE/MarioRun-Desktop",
+      "repository": "https://github.com/thiagomotaPE/MarioRun-Desktop",
+      "tecnologies": [
+        {
+          "name": "Electron.js"
+        },
+        {
+          "name": "Javascript"
+        },
+        {
+          "name": "Html"
+        },
+        {
+          "name": "Css"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Extreme gym",
+      "link": "https://extreme-gym.vercel.app/",
+      "repository": "https://github.com/thiagomotaPE/Extreme-Gym",
+      "tecnologies": [
+        {
+          "name": "React.js"
+        },
+        {
+          "name": "Styled-components"
+        },
+        {
+          "name": "Framer motion"
+        },
+        {
+          "name": "Typescript"
+        },
+        {
+          "name": "Mobile first"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Pong mini game",
+      "link": "https://github.com/thiagomotaPE/Pong-miniGame",
+      "repository": "https://github.com/thiagomotaPE/Pong-miniGame",
+      "tecnologies": [
+        {
+          "name": "Java"
+        },
+        {
+          "name": "Logica de programação"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Projeto android",
+      "link": "https://thiagomotape.github.io/projeto-android/",
+      "repository": "https://github.com/thiagomotaPE/projeto-android",
+      "tecnologies": [
+        {
+          "name": "Html"
+        },
+        {
+          "name": "Css"
+        },
+        {
+          "name": "Responsividade"
+        }
+      ]
+    }
+  ],
+  "workExperiences": [
+    {
+      "id": 1,
+      "name": "Desenvolvedor Junior",
+      "link": "https://www.linkedin.com/in/thiagomotape/details/experience/",
+      "companyName": "MV Informatica",
+      "inicialDate": "01/07/2023",
+      "finalDate": "presente",
+      "tecnologies": [
+        {
+          "name": "Java"
+        },
+        {
+          "name": "PL/SQL"
+        },
+        {
+          "name": "XML"
+        },
+        {
+          "name": "Tomcat"
+        },
+        {
+          "name": "Git"
+        },
+        {
+          "name": "Integração de sistemas"
+        },
+        {
+          "name": "Webservices"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Estagio em desenvolvimento web",
+      "link": "https://www.linkedin.com/in/thiagomotape/details/experience/",
+      "companyName": "Techno Ok",
+      "inicialDate": "01/12/2023",
+      "finalDate": "presente",
+      "tecnologies": [
+        {
+          "name": "Nest.Js"
+        },
+        {
+          "name": "Angular"
+        },
+        {
+          "name": "Typescript"
+        },
+        {
+          "name": "Docker"
+        },
+        {
+          "name": "TypeORM"
+        },
+        {
+          "name": "MySql"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Estagio em desenvolvimento RPA",
+      "link": "https://www.linkedin.com/in/thiagomotape/details/experience/",
+      "companyName": "Rede Damas Educacional",
+      "inicialDate": "02/05/2023",
+      "finalDate": "31/11/2023",
+      "tecnologies": [
+        {
+          "name": "IBM RPA STUDIO"
+        },
+        {
+          "name": "TOTVS RM"
+        },
+        {
+          "name": "Backoffice"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Atendente de Loja",
+      "link": "https://www.linkedin.com/in/thiagomotape/details/experience/",
+      "companyName": "Nene Mota doces e salgados",
+      "inicialDate": "01/12/2023",
+      "finalDate": "01/12/2023",
+      "tecnologies": [
+        {
+          "name": "Comunicação"
+        },
+        {
+          "name": "Proatividade"
+        },
+        {
+          "name": "Satisfação do cliente"
+        }
+      ]
+    }
+  ],
+  "coursesExperiences": [
+    {
+      "id": 1,
+      "name": "Nitro",
+      "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
+      "companyName": "Escola Congenial",
+      "inicialDate": "09/2023",
+      "finalDate": "09/2024",
+      "tecnologies": [
+        {
+          "name": "Logica de programação"
+        },
+        {
+          "name": "Algoritmos"
+        },
+        {
+          "name": "Estrutura de dados"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "NWl Expert trilha Node.js",
+      "link": "https://app.rocketseat.com.br/certificates/bd410e8a-c837-47f7-8c6c-f1673c230e33",
+      "companyName": "Rocketseat",
+      "inicialDate": "02/2024",
+      "finalDate": "02/2024",
+      "tecnologies": [
+        {
+          "name": "Node.js"
+        },
+        {
+          "name": "Fastiy"
+        },
+        {
+          "name": "Typescript"
+        },
+        {
+          "name": "WebSockets"
+        },
+        {
+          "name": "Redis"
+        },
+        {
+          "name": "PostgreSql"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Desenvolvimento frontend Angular",
+      "link": "https://www.dio.me/certificate/AE330857/share",
+      "companyName": "DIO",
+      "inicialDate": "12/2023",
+      "finalDate": "12/2023",
+      "tecnologies": [
+        {
+          "name": "Angular"
+        },
+        {
+          "name": "Typescript"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Docker para desenvolvedores",
+      "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
+      "companyName": "Udemy",
+      "inicialDate": "12/2023",
+      "finalDate": "12/2023",
+      "tecnologies": [
+        {
+          "name": "Docker"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Orange tech + | Backend",
+      "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
+      "companyName": "DIO",
+      "inicialDate": "01/2023",
+      "finalDate": "02/2023",
+      "tecnologies": [
+        {
+          "name": "SpringBoot"
+        },
+        {
+          "name": "Java"
+        },
+        {
+          "name": "JPA"
+        },
+        {
+          "name": "Swagger API"
+        },
+        {
+          "name": "HTTP"
+        },
+        {
+          "name": "POO"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Capacitação fullstack - Java e Angular",
+      "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
+      "companyName": "Capgemini",
+      "inicialDate": "03/2022",
+      "finalDate": "06/2022",
+      "tecnologies": [
+        {
+          "name": "Logica de programação"
+        },
+        {
+          "name": "POO"
+        },
+        {
+          "name": "Java"
+        },
+        {
+          "name": "Angular"
+        },
+        {
+          "name": "MySql"
+        },
+        {
+          "name": "Sass"
+        },
+        {
+          "name": "JQuery"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Orange tech + | Frontend",
+      "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
+      "companyName": "DIO",
+      "inicialDate": "01/2022",
+      "finalDate": "02/2022",
+      "tecnologies": [
+        {
+          "name": "React.Js"
+        },
+        {
+          "name": "Typescript"
+        },
+        {
+          "name": "Javascript"
+        },
+        {
+          "name": "Styled-components"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Introdução ao MySql",
+      "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
+      "companyName": "Curso em video",
+      "inicialDate": "11/2021",
+      "finalDate": "01/2022",
+      "tecnologies": [
+        {
+          "name": "MySql"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Html5 e Css3",
+      "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
+      "companyName": "Curso em video",
+      "inicialDate": "06/2021",
+      "finalDate": "10/2021",
+      "tecnologies": [
+        {
+          "name": "Html"
+        },
+        {
+          "name": "Css"
+        },
+        {
+          "name": "Responsividade"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Javascript basico",
+      "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
+      "companyName": "Curso em video",
+      "inicialDate": "06/2019",
+      "finalDate": "11/2019",
+      "tecnologies": [
+        {
+          "name": "Javascript"
+        },
+        {
+          "name": "Logica de programação"
+        },
+        {
+          "name": "Algoritmos"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Logica de programação",
+      "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
+      "companyName": "Curso em video",
+      "inicialDate": "02/2019",
+      "finalDate": "06/2019",
+      "tecnologies": [
+        {
+          "name": "Logica de programação"
+        },
+        {
+          "name": "Algoritmos"
+        }
+      ]
+    }
+  ]
 }

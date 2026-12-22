@@ -1,4 +1,6 @@
 <label class="switch" [title]="title">
-    <input class="checkbox" type="checkbox" (click)="toggleTheme()"/>
+    <input class="checkbox" type="checkbox" [checked]="theme.lightTheme()"
+        [attr.aria-label]="data.language() === 'pt-br' ? 'Tema claro' : 'Light theme'"
+        (change)="theme.toggleTheme()"/>
     <span class="slider round"></span>
 </label>
