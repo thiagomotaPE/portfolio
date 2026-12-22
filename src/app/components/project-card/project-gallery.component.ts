@@ -26,7 +26,9 @@ export class ProjectGalleryComponent {
   private readonly projects = inject(DataService).projectDetails;
   private readonly change = inject(ChangeDetectorRef);
   private readonly zone = inject(NgZone);
-  pages = this.group(4);
+  private reference = 0;
+  private pageSize = 4;
+  pages = this.group(this.pageSize);
   active = 0;
 
   paused = false;
@@ -46,14 +48,17 @@ export class ProjectGalleryComponent {
       Object.assign(element, { spaceBetween: 24 });
       const mobile = window.matchMedia('(max-width: 680px)');
       const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      let size = 4;
       const resize = () => {
-        const reference = this.active * size;
-        size = mobile.matches ? 2 : 4;
-        this.pages = this.group(size);
+        const focused = this.focusedProject();
+        const reference = focused >= 0 ? focused : this.reference;
+        this.pageSize = mobile.matches ? 2 : 4;
+        this.pages = this.group(this.pageSize);
         this.change.detectChanges();
         element.swiper.update();
-        element.swiper.slideTo(Math.floor(reference / size), 0);
+        element.swiper.slideTo(Math.floor(reference / this.pageSize), 0);
+        this.reference = reference;
+        this.change.detectChanges();
+        if (focused >= 0) this.focusProject(reference);
         this.schedule();
       };
       const preference = () => {
@@ -72,6 +77,24 @@ export class ProjectGalleryComponent {
         motion.removeEventListener('change', preference);
       });
     }), { injector: this.injector });
+  }
+
+  private focusedProject() {
+    const links = this.gallery.nativeElement.querySelectorAll('article a');
+    return Array.from(links).findIndex(link => link === document.activeElement);
+  }
+
+  private focusProject(index: number) {
+    this.gallery.nativeElement.querySelectorAll<HTMLAnchorElement>('article a')[index]?.focus({ preventScroll: true });
+  }
+
+  onSlideChange() {
+    this.active = this.gallery.nativeElement.swiper.activeIndex;
+    this.reference = this.active * this.pageSize;
+    if (this.focusedProject() >= 0) {
+      this.change.detectChanges();
+      this.focusProject(this.reference);
+    }
   }
 
   private group(size: number) {

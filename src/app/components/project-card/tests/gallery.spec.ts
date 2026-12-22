@@ -13,6 +13,7 @@ describe('Project pages', () => {
     const gallery: HTMLElement = fixture.nativeElement.querySelector('#projects');
     return {
       gallery,
+      detect: () => fixture.detectChanges(),
       visible: () => gallery.querySelectorAll('[aria-hidden="false"] article').length,
       next: () => {
         gallery.dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowRight', bubbles: true}));
@@ -20,6 +21,40 @@ describe('Project pages', () => {
       },
     };
   }
+
+  it('keeps the focused project across breakpoints and remembers its pair after blur', () => {
+    const viewport = matchMedia('not all');
+    let mobile = false;
+    Object.defineProperty(viewport, 'matches', { get: () => mobile });
+    const match = window.matchMedia.bind(window);
+    spyOn(window, 'matchMedia').and.callFake(query => query.includes('680px') ? viewport : match(query));
+    const { gallery, detect } = render(6);
+    const resize = (small: boolean) => {
+      mobile = small;
+      viewport.dispatchEvent(new Event('change'));
+      detect();
+    };
+    const fourth = gallery.querySelectorAll('a')[3];
+    const url = fourth.href;
+    fourth.focus();
+    resize(true);
+    const focused = gallery.querySelectorAll('[aria-hidden="false"] a')[1];
+    expect(document.activeElement).toBe(focused);
+    expect(focused.getAttribute('href')).toBe(url);
+    (focused as HTMLElement).blur();
+    resize(false);
+    resize(true);
+    expect(gallery.querySelectorAll<HTMLAnchorElement>('[aria-hidden="false"] a')[1].href).toBe(url);
+  });
+
+  it('moves focus to a visible project when navigating from a project link', () => {
+    const { gallery, detect } = render(6);
+    const link = gallery.querySelector('a')!;
+    link.focus();
+    link.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    detect();
+    expect(document.activeElement).toBe(gallery.querySelector('[aria-hidden="false"] a'));
+  });
 
   it('keeps a full single page static', () => {
     const { gallery, visible } = render(4);

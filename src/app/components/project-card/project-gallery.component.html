@@ -1,7 +1,7 @@
 <ng-content />
 <swiper-container #slider init="false"
   (swipertouchstart)="dragging = true; schedule()"
-  (swipertouchend)="dragging = false; schedule()" (swiperslidechange)="active = gallery.nativeElement.swiper.activeIndex">
+  (swipertouchend)="dragging = false; schedule()" (swiperslidechange)="onSlideChange()">
   @for (page of pages; track $index) {
     <swiper-slide [attr.aria-hidden]="$index !== active" [attr.inert]="$index !== active ? '' : null">
       <div>

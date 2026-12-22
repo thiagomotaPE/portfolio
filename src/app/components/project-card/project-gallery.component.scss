@@ -37,3 +37,7 @@ button {
 }
 .dot[aria-current]::before { width: 20px; border-radius: 8px; }
 swiper-container:not(:defined) swiper-slide:not(:first-child) { display: none; }
+
+@media (max-width: 680px) {
+  swiper-container:not(:defined) swiper-slide > div > app-project-card:nth-child(n + 3) { display: none; }
+}

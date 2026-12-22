@@ -1,4 +1,4 @@
-﻿import { TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { FooterComponent } from '../footer.component';
 import pt from '../../../../database/lang/pt.json';
 import en from '../../../../database/lang/en.json';

@@ -13,65 +13,65 @@ import { DataService } from '../../services/data/data.service';
 import { Subscription } from 'rxjs';
 
 @Component({
-    selector: 'app-home',
-    standalone: true,
-    templateUrl: './home.component.html',
-    styleUrl: './home.component.scss',
-    imports: [
-        RouterModule,
-        LoadComponent,
-        SaudationComponent, 
-        SocialMidiasComponent, 
-        ButtonComponent, 
-        AvatarComponent, 
-        FooterComponent,
-        ResumeComponent,
-        OptionsWindowComponent,
-        ProjectGalleryComponent,
-    ],
+  selector: 'app-home',
+  standalone: true,
+  templateUrl: './home.component.html',
+  styleUrl: './home.component.scss',
+  imports: [
+    RouterModule,
+    LoadComponent,
+    SaudationComponent,
+    SocialMidiasComponent,
+    ButtonComponent,
+    AvatarComponent,
+    FooterComponent,
+    ResumeComponent,
+    OptionsWindowComponent,
+    ProjectGalleryComponent,
+  ],
 })
 export class HomeComponent implements OnInit, OnDestroy {
-    texts: any;
-    mySkills!: any;
-    private subscription: Subscription = new Subscription();
+  texts: any;
+  mySkills!: any;
+  private subscription: Subscription = new Subscription();
 
-    private observer?: IntersectionObserver;
+  private observer?: IntersectionObserver;
 
-    constructor(private dataService: DataService, host: ElementRef<HTMLElement>) {
-        afterNextRender(() => {
-            if (!('IntersectionObserver' in window)) return;
+  constructor(private dataService: DataService, host: ElementRef<HTMLElement>) {
+    afterNextRender(() => {
+      if (!('IntersectionObserver' in window)) return;
 
-            this.observer = new IntersectionObserver((entries, observer) => {
-                for (const entry of entries) {
-                    if (!entry.isIntersecting) continue;
-                    observer.unobserve(entry.target);
-                    const section = entry.target;
-                    if (section.matches(':target, :focus-within')) continue;
-                    if (matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
+      this.observer = new IntersectionObserver((entries, observer) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(entry.target);
+          const section = entry.target;
+          if (section.matches(':target, :focus-within')) continue;
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
 
-                    const entryAnimation = section.animate([
-                        { opacity: .3, transform: 'translateY(16px)' },
-                        { opacity: 1, transform: 'none' }
-                    ], { duration: 500, easing: 'ease-out' });
-                    const cancel = () => entryAnimation.cancel();
-                    section.addEventListener('focusin', cancel, { once: true });
-                    entryAnimation.onfinish = () => section.removeEventListener('focusin', cancel);
-                }
-            });
-            host.nativeElement.querySelectorAll(':scope > main > section:not(#home), :scope > app-footer').forEach(section => {
-                this.observer!.observe(section);
-            });
-        });
-    }
+          const entryAnimation = section.animate([
+            { opacity: .3, transform: 'translateY(16px)' },
+            { opacity: 1, transform: 'none' }
+          ], { duration: 500, easing: 'ease-out' });
+          const cancel = () => entryAnimation.cancel();
+          section.addEventListener('focusin', cancel, { once: true });
+          entryAnimation.onfinish = () => section.removeEventListener('focusin', cancel);
+        }
+      });
+      host.nativeElement.querySelectorAll(':scope > main > section:not(#home), :scope > app-footer').forEach(section => {
+        this.observer!.observe(section);
+      });
+    });
+  }
 
-    ngOnInit(): void {
-        this.mySkills = this.dataService.mySkills;
-        this.subscription = this.dataService.texts$.subscribe(texts => {
-            this.texts = texts;
-        });
-    }
-    ngOnDestroy(): void {
-        this.observer?.disconnect();
-        this.subscription.unsubscribe();
-    }
+  ngOnInit(): void {
+    this.mySkills = this.dataService.mySkills;
+    this.subscription = this.dataService.texts$.subscribe(texts => {
+      this.texts = texts;
+    });
+  }
+  ngOnDestroy(): void {
+    this.observer?.disconnect();
+    this.subscription.unsubscribe();
+  }
 }

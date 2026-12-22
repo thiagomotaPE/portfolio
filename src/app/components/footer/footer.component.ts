@@ -1,4 +1,5 @@
-﻿import type pt from '../../../database/lang/pt.json';
+import { focusSection } from '../focus-section';
+import type pt from '../../../database/lang/pt.json';
 import { Component, Input } from '@angular/core';
 
 @Component({
@@ -12,10 +13,6 @@ export class FooterComponent {
   @Input({ required: true }) texts!: typeof pt.footer;
 
   focusHome() {
-    const home = document.getElementById('home');
-    if (home) {
-      home.tabIndex = -1;
-      home.focus({ preventScroll: true });
-    }
+    focusSection('home');
   }
 }

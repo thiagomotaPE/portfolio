@@ -1,3 +1,4 @@
+import { focusSection } from '../focus-section';
 import { afterNextRender, Component, ElementRef, HostListener, Input, ViewChild } from '@angular/core';
 import { ThemeButtonComponent } from '../theme-button/theme-button.component';
 import { LanguageButtonComponent } from '../language-button/language-button.component';
@@ -33,17 +34,13 @@ export class HeaderComponent {
       if (this.sections.includes(id)) {
         document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
       }
-      this.update();
+      this.updateScrollState();
     });
   }
 
   select(id: string) {
     this.menuOpen = false;
-    const target = document.getElementById(id);
-    if (target) {
-      target.tabIndex = -1;
-      target.focus({ preventScroll: true });
-    }
+    focusSection(id);
   }
 
   private viewportWidth = 0;
@@ -54,11 +51,11 @@ export class HeaderComponent {
       document.getElementById('projects')?.scrollIntoView({ behavior: 'instant' });
     }
     this.viewportWidth = window.innerWidth;
-    this.update();
+    this.updateScrollState();
   }
 
   @HostListener('window:scroll')
-  update() {
+  updateScrollState() {
     this.isScrolled = window.scrollY > 50;
     const bottom = window.scrollY > 0 &&
       window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;

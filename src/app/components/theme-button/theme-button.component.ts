@@ -1,3 +1,4 @@
+import { ThemeService } from '../../services/theme.service';
 import { Component, Input } from '@angular/core';
 import { DataService } from '../../services/data/data.service';
 
@@ -9,5 +10,5 @@ import { DataService } from '../../services/data/data.service';
 })
 export class ThemeButtonComponent {
   @Input() title!: string;
-  constructor(readonly data: DataService) {}
+  constructor(readonly data: DataService, readonly theme: ThemeService) {}
 }
