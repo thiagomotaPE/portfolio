@@ -33,6 +33,18 @@ describe('Project pages', () => {
     expect(gallery.querySelector('[aria-current="page"]')).toBeTruthy();
   });
 
+  it('shows three mobile pairs and suppresses autoplay with reduced motion', () => {
+    const match = window.matchMedia.bind(window);
+    spyOn(window, 'matchMedia').and.callFake(query =>
+      match(query.includes('680px') || query.includes('reduced-motion') ? 'all' : query));
+    const {gallery, visible, next} = render(6);
+    expect(visible()).toBe(2);
+    expect(gallery.querySelectorAll('button').length).toBe(5);
+    next();
+    next();
+    expect(gallery.querySelector('[aria-hidden="false"] a')?.textContent).toContain('Pong');
+  });
+
   it('wraps after a single remaining project without duplicating it', () => {
     const {gallery, visible, next} = render(5);
     expect(visible()).toBe(4);

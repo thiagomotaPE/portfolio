@@ -29,10 +29,10 @@
     },
     "projects": {
         "previous": "Anterior",
-        "next": "Pr?xima",
-        "page": "P?gina",
-        "pause": "Pausar avan?o autom?tico",
-        "play": "Retomar avan?o autom?tico",
+        "next": "Próxima",
+        "page": "Página",
+        "pause": "Pausar avanço automático",
+        "play": "Retomar avanço automático",
         "icon1Title": "Repositorio do projeto",
         "icon2Title": "Implementação do projeto"
     },

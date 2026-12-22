@@ -1,4 +1,4 @@
-import { afterNextRender, ChangeDetectorRef, Component, DestroyRef, CUSTOM_ELEMENTS_SCHEMA, ElementRef, inject, Input, NgZone, ViewChild } from '@angular/core';
+import { afterNextRender, ChangeDetectorRef, Component, DestroyRef, CUSTOM_ELEMENTS_SCHEMA, ElementRef, inject, Injector, Input, NgZone, ViewChild } from '@angular/core';
 import { register } from 'swiper/element/bundle';
 import type { SwiperContainer } from 'swiper/element';
 import { DataService } from '../../services/data/data.service';
@@ -37,7 +37,9 @@ export class ProjectGalleryComponent {
   private timer?: number;
   private readonly destroy = inject(DestroyRef);
 
-  constructor() {
+  private readonly injector = inject(Injector);
+
+  ngAfterViewInit() {
     afterNextRender(() => this.zone.run(() => {
       register();
       const element = this.gallery.nativeElement;
@@ -69,7 +71,7 @@ export class ProjectGalleryComponent {
         mobile.removeEventListener('change', resize);
         motion.removeEventListener('change', preference);
       });
-    }));
+    }), { injector: this.injector });
   }
 
   private group(size: number) {
