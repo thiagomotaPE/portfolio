@@ -1,21 +1,17 @@
-<header [ngClass]="{'scrolled': isScrolled}">
-    <div class="logo-area">
-        <a href="/">
-            <h1 id="logo" class="logo">Mota</h1>
-        </a>
-    </div>
-
-    <div class="navigation-area">
-        <nav>
-            <a href="#home" (click)="selectOption(1)" [class.active]="selectedOption === 1">{{ texts.option1 }}</a>
-            <a href="#about" (click)="selectOption(2)" [class.active]="selectedOption === 2">{{ texts.option2 }}</a>
-            <a href="#projects" (click)="selectOption(3)" [class.active]="selectedOption === 3">{{ texts.option3 }}</a>
-            <a href="#experience" (click)="selectOption(4)" [class.active]="selectedOption === 4">{{ texts.option4 }}</a>
-        </nav>
-    </div>
-
-    <div class="settings-area">
-        <app-theme-button [title]="texts.themeTitle"></app-theme-button>
-        <app-language-button></app-language-button>
-    </div>
+<header [class.scrolled]="isScrolled">
+  <a class="logo" href="#home" (click)="select('home')">Mota</a>
+  <div class="settings">
+    <app-theme-button [title]="texts['themeTitle']"></app-theme-button>
+    <app-language-button></app-language-button>
+    <button #toggle type="button" aria-label="Menu" aria-controls="navigation"
+            [attr.aria-expanded]="menuOpen" (click)="menuOpen = !menuOpen">
+      <span aria-hidden="true">{{ menuOpen ? '×' : '☰' }}</span>
+    </button>
+  </div>
+  <nav id="navigation" [class.open]="menuOpen">
+    @for (id of sections; track id) {
+      <a [href]="'#' + id" (click)="select(id)"
+         [attr.aria-current]="active === id ? 'location' : null">{{ texts['option' + ($index + 1)] }}</a>
+    }
+  </nav>
 </header>
