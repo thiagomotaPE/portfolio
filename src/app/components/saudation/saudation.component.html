@@ -1,5 +1,7 @@
 <p>{{ texts.saudation }}</p>
-<h1>Thiago Mo<span>t</span>a</h1>
+<h1 aria-label="Thiago Mota">
+    <span>T</span><span>h</span><span>i</span><span>a</span><span>g</span><span>o</span>&ngsp;<span>M</span><span>o</span><span class="accent">t</span><span>a</span>
+</h1>
 <ul>
     @for (role of texts.roles; track role; let index = $index) {
         <li [style.--index]="index">{{ role }}</li>

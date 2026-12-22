@@ -6,7 +6,12 @@ h1 {
     letter-spacing: .035em;
 }
 
-span { color: var(--accent-text); }
+h1 span {
+    transition: color var(--motion-fast) ease-in-out;
+
+    &.accent { color: var(--accent-text); }
+    &:hover { color: var(--contrastColor); }
+}
 
 ul {
     list-style: none;
