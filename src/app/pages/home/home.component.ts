@@ -58,7 +58,7 @@ export class HomeComponent implements OnInit, OnDestroy {
                     entryAnimation.onfinish = () => section.removeEventListener('focusin', cancel);
                 }
             });
-            host.nativeElement.querySelectorAll(':scope > section:not(#home)').forEach(section => {
+            host.nativeElement.querySelectorAll(':scope > main > section:not(#home), :scope > app-footer').forEach(section => {
                 this.observer!.observe(section);
             });
         });

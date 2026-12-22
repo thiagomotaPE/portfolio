@@ -30,8 +30,13 @@ describe('Language preference', () => {
   it('recognizes Portuguese variants and remembers an explicit switch', () => {
     locale.and.returnValue('pt-PT');
     const button = visit();
+    expect(document.title).toContain('Thiago Mota');
+    const description = () => document.querySelector<HTMLMetaElement>('meta[name="description"]')?.content;
+    expect(description()).toContain('projetos');
     expect(button.textContent?.trim()).toBe('pt-br');
     button.click();
+    expect(document.title).toContain('Software developer');
+    expect(description()).toContain('projects');
     expect(document.documentElement.lang).toBe('en-us');
     TestBed.resetTestingModule();
     expect(visit().textContent?.trim()).toBe('en-us');

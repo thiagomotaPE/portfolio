@@ -2,12 +2,20 @@
 <html lang="pt-br">
 <head>
   <meta charset="utf-8">
-  <title>Mota</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- favicon -->
-  <link rel="icon" type="image/x-icon" href="./assets/img/avatar-img/favicon.png">
-  <!-- slider de projetos -->
+  <link rel="icon" type="image/png" href="./assets/img/avatar-img/favicon.png">
+  <link rel="preload" as="font" href="/assets/fonts/bebas-neue-latin-400-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/assets/fonts/inter-latin-wght-normal.woff2" type="font/woff2" crossorigin>
+  <!-- Keep the heading on one line before the external stylesheet loads. -->
+  <style>
+    @font-face {
+        font-family: 'Display fallback';
+        src: local('Arial'), local('Liberation Sans'), local('Roboto');
+        size-adjust: 72%;
+    }
+  </style>
 </head>
 <body>
   <app-root></app-root>

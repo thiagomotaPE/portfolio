@@ -1,30 +1,32 @@
-<section class="home" id="home">
-    <div class="saudation">
-        <div class="saudation-content">
-            <app-saudation [texts]="texts.home"></app-saudation>
+<main>
+    <section class="home" id="home">
+        <div class="saudation">
+            <div class="saudation-content">
+                <app-saudation [texts]="texts.home"></app-saudation>
+            </div>
+            <div class="download-cv">
+                <app-button [texts]="texts.home"></app-button>
+            </div>
+            <div class="social-midias">
+                <app-social-midias></app-social-midias>
+            </div>
         </div>
-        <div class="download-cv">
-            <app-button [texts]="texts.home"></app-button>
+        <div class="avatar">
+            <app-avatar [texts]="texts.home"></app-avatar>
         </div>
-        <div class="social-midias">
-            <app-social-midias></app-social-midias>
-        </div>
-    </div>
-    <div class="avatar">
-        <app-avatar [texts]="texts.home"></app-avatar>
-    </div>
-</section>
+    </section>
 
-<section class="about" id="about">
-    <app-resume [texts]="texts.about" [skills]="mySkills"></app-resume>
-</section>
+    <section class="about" id="about">
+        <app-resume [texts]="texts.about" [skills]="mySkills"></app-resume>
+    </section>
 
-<section id="projects" projectGallery [texts]="texts.projects" [attr.aria-label]="texts.header.option3"></section>
+    <section id="projects" projectGallery [texts]="texts.projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">{{ texts.header.option3 }}</h2>
+    </section>
 
-<section class="experience" id="experience">
-    <app-options-window [texts]="texts.experience" />
-</section>
+    <section class="experience" id="experience">
+        <app-options-window [texts]="texts.experience" />
+    </section>
+</main>
 
-<section class="footer">
-    <app-footer [texts]="texts.footer"></app-footer>
-</section>
+<app-footer [texts]="texts.footer"></app-footer>

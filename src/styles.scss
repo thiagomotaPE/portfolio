@@ -46,7 +46,7 @@
     --muted: #b9bdc8;
     --border: #727887;
     --shadow: rgba(0, 0, 0, .24);
-    --firstFont: 'Bebas Neue', Impact, sans-serif;
+    --firstFont: 'Bebas Neue', 'Display fallback', Impact, sans-serif;
     --secondFont: 'Inter', system-ui, sans-serif;
 
     @for $step from 1 through 12 {

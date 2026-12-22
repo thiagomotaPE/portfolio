@@ -1,5 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { afterNextRender, DestroyRef, inject, Injectable, NgZone, signal } from '@angular/core';
+import { Meta, Title } from '@angular/platform-browser';
 import data from '../../../database/data/data.json';
 import pt from '../../../database/lang/pt.json';
 import en from '../../../database/lang/en.json';
@@ -16,6 +17,8 @@ export class DataService {
   private textsSubject = new BehaviorSubject<any>(pt);
   texts$ = this.textsSubject.asObservable();
   private readonly document = inject(DOCUMENT);
+  private readonly meta = inject(Meta);
+  private readonly title = inject(Title);
   readonly language = signal<Language>('pt-br');
 
   readonly lightTheme = signal(false);
@@ -24,6 +27,7 @@ export class DataService {
   private manualTheme = false;
 
   constructor() {
+    this.applyLanguage(this.language());
     afterNextRender(() => this.zone.run(() => {
       const saved = this.read('language');
       this.applyLanguage(saved === 'pt-br' || saved === 'en-us'
@@ -63,7 +67,10 @@ export class DataService {
   private applyLanguage(lang: Language) {
     this.language.set(lang);
     this.document.documentElement.lang = lang;
-    this.textsSubject.next(lang === 'pt-br' ? pt : en);
+    const texts = lang === 'pt-br' ? pt : en;
+    this.title.setTitle(`Thiago Mota | ${texts.home.roles[0]}`);
+    this.meta.updateTag({ name: 'description', content: texts.description });
+    this.textsSubject.next(texts);
   }
 
   private read(key: string) {

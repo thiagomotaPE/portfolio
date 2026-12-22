@@ -1,5 +1,5 @@
 import { afterNextRender, ChangeDetectorRef, Component, DestroyRef, CUSTOM_ELEMENTS_SCHEMA, ElementRef, inject, Injector, Input, NgZone, ViewChild } from '@angular/core';
-import { register } from 'swiper/element/bundle';
+import { register } from 'swiper/element';
 import type { SwiperContainer } from 'swiper/element';
 import { DataService } from '../../services/data/data.service';
 import { ProjectCardComponent } from './project-card.component';
@@ -43,7 +43,7 @@ export class ProjectGalleryComponent {
     afterNextRender(() => this.zone.run(() => {
       register();
       const element = this.gallery.nativeElement;
-      Object.assign(element, { a11y: false, spaceBetween: 24 });
+      Object.assign(element, { spaceBetween: 24 });
       const mobile = window.matchMedia('(max-width: 680px)');
       const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
       let size = 4;
