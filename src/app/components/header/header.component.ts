@@ -28,6 +28,7 @@ export class HeaderComponent {
 
   constructor() {
     afterNextRender(() => {
+      this.viewportWidth = window.innerWidth;
       const id = location.hash.slice(1);
       if (this.sections.includes(id)) {
         document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
@@ -45,7 +46,17 @@ export class HeaderComponent {
     }
   }
 
+  private viewportWidth = 0;
+
   @HostListener('window:resize')
+  resize() {
+    if (this.viewportWidth !== window.innerWidth && this.active === 'projects') {
+      document.getElementById('projects')?.scrollIntoView({ behavior: 'instant' });
+    }
+    this.viewportWidth = window.innerWidth;
+    this.update();
+  }
+
   @HostListener('window:scroll')
   update() {
     this.isScrolled = window.scrollY > 50;
