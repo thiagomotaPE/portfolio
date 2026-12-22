@@ -4,22 +4,17 @@ import { DataService } from '../../services/data/data.service';
 @Component({
   selector: 'app-language-button',
   standalone: true,
-  imports: [],
   templateUrl: './language-button.component.html',
   styleUrl: './language-button.component.css'
 })
 export class LanguageButtonComponent {
-  constructor(private dataService: DataService) {}
+  constructor(readonly data: DataService) {}
 
-  language: string = 'pt-br'
+  get label() {
+    return this.data.language() === 'pt-br' ? 'pt-br — Mudar para inglês' : 'en-us — Switch to Portuguese';
+  }
 
   changeLanguage() {
-    if(this.language == 'pt-br') {
-      this.language = 'en-us';
-      this.dataService.setLanguage(this.language);
-    } else {
-      this.language = 'pt-br';
-      this.dataService.setLanguage(this.language);
-    }
+    this.data.setLanguage(this.data.language() === 'pt-br' ? 'en-us' : 'pt-br');
   }
 }

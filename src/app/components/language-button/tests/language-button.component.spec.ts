@@ -1,23 +1,39 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
+import { LanguageButtonComponent } from '../language-button.component';
 
-import { LanguageButtonComponent } from './language-button.component';
-
-describe('LanguageButtonComponent', () => {
-  let component: LanguageButtonComponent;
-  let fixture: ComponentFixture<LanguageButtonComponent>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [LanguageButtonComponent]
-    })
-    .compileComponents();
-    
-    fixture = TestBed.createComponent(LanguageButtonComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+describe('Language preference', () => {
+  let locale: jasmine.Spy;
+  const original = document.documentElement.lang;
+  beforeEach(() => {
+    localStorage.removeItem('language');
+    locale = spyOnProperty(navigator, 'language').and.returnValue('fr-FR');
+  });
+  afterEach(() => {
+    document.documentElement.lang = original;
+    localStorage.removeItem('language');
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  function visit(): HTMLButtonElement {
+    const fixture = TestBed.createComponent(LanguageButtonComponent);
+    fixture.detectChanges();
+    fixture.detectChanges();
+    return fixture.nativeElement.querySelector('button');
+  }
+
+  it('defaults to English outside Portuguese locales', () => {
+    const button = visit();
+    expect(document.documentElement.lang).toBe('en-us');
+    expect(button.textContent?.trim()).toBe('en-us');
+    expect(button.title).toContain('Portuguese');
+  });
+
+  it('recognizes Portuguese variants and remembers an explicit switch', () => {
+    locale.and.returnValue('pt-PT');
+    const button = visit();
+    expect(button.textContent?.trim()).toBe('pt-br');
+    button.click();
+    expect(document.documentElement.lang).toBe('en-us');
+    TestBed.resetTestingModule();
+    expect(visit().textContent?.trim()).toBe('en-us');
   });
 });

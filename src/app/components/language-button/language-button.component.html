@@ -1,3 +1,4 @@
-<button title="Mudar idioma" (click)="changeLanguage()">
-    <p>{{ language }}</p>
+<button type="button" [attr.aria-label]="label" (click)="changeLanguage()"
+    [title]="label">
+    {{ data.language() }}
 </button>
