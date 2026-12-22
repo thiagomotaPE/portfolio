@@ -1,9 +1,13 @@
 <div class="avatar-box">
-    <i class="fa-solid fa-code code-icon" [style.color]="colorCodeIcon" (click)="changeCodeIconColor()"></i>
-    <i class="fa-solid fa-code-branch branch-icon"></i>
-    <i class="fa-solid fa-ghost ghost-icon"></i>
-    <i class="fa-solid fa-star-of-life asterisk-icon"></i>
-    <img style="width: 430px; height: 430px;" src="../../../assets/img/avatar-img/avatar1.png" [alt]="texts.avatarAlt" class="big-avatar">
-    <img src="../../../assets/img/avatar-img/avatar2.png" [alt]="texts.avatarAlt" class="medium-avatar">
-    <label class="underline"></label>
+    <button type="button" [attr.aria-label]="texts.changeColor" [style.color]="colorCodeIcon"
+            (click)="changeCodeIconColor()">
+        <i class="fa-solid fa-code" aria-hidden="true"></i>
+    </button>
+    <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
+    <i class="fa-solid fa-ghost" aria-hidden="true"></i>
+    <i class="fa-solid fa-star-of-life" aria-hidden="true"></i>
+    <picture>
+        <source media="(max-width: 680px)" srcset="/assets/img/avatar-img/avatar2.png">
+        <img src="/assets/img/avatar-img/avatar1.png" width="430" height="430" fetchpriority="high" [alt]="texts.avatarAlt">
+    </picture>
 </div>

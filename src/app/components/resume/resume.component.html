@@ -1,10 +1,26 @@
-<div class="apresentation">
-    <p class="title-description">{{ texts.title }}</p>
-    <h3 class="catchphrase">{{ texts.catchphrase }}</h3>
-    <p class="text-description">
-        <span>
-            <i class="fa-solid fa-chevron-right" style="color: #ff570a;"></i>
-        </span>
-        {{ texts.resume1 }} <span style="color: #ff570a;">{{ texts.resume2 }}</span>{{ texts.resume3 }} <span style="color: #ff570a;">{{ texts.resume4 }}</span>.
+<div class="mission">
+    <div>
+        <h2>{{ texts.title }}</h2>
+        <p class="statement">{{ texts.catchphrase }}</p>
+    </div>
+    <p class="description">
+        {{ texts.resume1 }} <strong>{{ texts.resume2 }}</strong>{{ texts.resume3 }} <strong>{{ texts.resume4 }}</strong>.
     </p>
+</div>
+
+<h3>{{ texts.titleHabilities }}</h3>
+<div class="groups">
+    @for (group of skills; track group.category) {
+        <div>
+            <h4>{{ texts.categories[group.category] }}</h4>
+            <ul>
+                @for (skill of group.items; track skill.name) {
+                    <li>
+                        <img src="assets/skills/{{ skill.icon }}-original.svg" width="20" height="20" alt="">
+                        {{ skill.name }}
+                    </li>
+                }
+            </ul>
+        </div>
+    }
 </div>

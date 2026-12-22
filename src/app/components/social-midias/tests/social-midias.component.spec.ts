@@ -1,23 +1,12 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
 import { SocialMidiasComponent } from '../social-midias.component';
 
 describe('SocialMidiasComponent', () => {
-  let component: SocialMidiasComponent;
-  let fixture: ComponentFixture<SocialMidiasComponent>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [SocialMidiasComponent]
-    })
-    .compileComponents();
-    
-    fixture = TestBed.createComponent(SocialMidiasComponent);
-    component = fixture.componentInstance;
+  it('names the four public profiles', () => {
+    const fixture = TestBed.createComponent(SocialMidiasComponent);
+    const root: HTMLElement = fixture.nativeElement;
     fixture.detectChanges();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(Array.from(root.querySelectorAll('a'), link => link.getAttribute('aria-label')))
+      .toEqual(['LinkedIn', 'GitHub', 'DEV', 'Instagram']);
   });
 });

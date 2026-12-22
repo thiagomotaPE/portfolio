@@ -1,31 +1,26 @@
-<footer> 
-    <div class="social-midia">
-        <nav>
-            <a href="https://www.linkedin.com/in/thiagomotape/" target="_blank" title="Linkedin">
-                <i class="fa-brands fa-linkedin-in"></i>
+<footer>
+    <div>
+        <span class="logo">Mota</span>
+        <nav [attr.aria-label]="texts.contact">
+            <a href="https://www.linkedin.com/in/thiagomotape/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
             </a>
-            <a href="https://github.com/thiagomotaPE" target="_blank" title="Github">
-                <i class="fa-brands fa-github"></i>
+            <a href="https://github.com/thiagomotaPE" target="_blank" rel="noopener" aria-label="GitHub">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
             </a>
-            <a href="https://dev.to/thiagomotape" target="_blank" title="Do dev">
-                <i class="fa-brands fa-dev"></i>
+            <a href="https://dev.to/thiagomotape" target="_blank" rel="noopener" aria-label="DEV Community">
+                <i class="fa-brands fa-dev" aria-hidden="true"></i>
             </a>
-            <a href="thiagomotape@hotmail.com.br" target="_blank" title="E-mail">
-                <i class="fa-solid fa-at" ></i>
+            <a href="mailto:thiagomotape@hotmail.com.br" [attr.aria-label]="texts.email">
+                <i class="fa-solid fa-at" aria-hidden="true"></i>
             </a>
-            <a href="https://drive.google.com/file/d/1k0IQ3sa6tKDWSkkStKP1q6DeF4MTVWwr/view?usp=drive_link" target="_blank" [title]="texts.iconCvTitle">
-                <i class="fa-solid fa-paperclip"></i>
+            <a href="https://drive.google.com/file/d/1k0IQ3sa6tKDWSkkStKP1q6DeF4MTVWwr/view?usp=drive_link" target="_blank" rel="noopener" [attr.aria-label]="texts.iconCvTitle">
+                <i class="fa-solid fa-paperclip" aria-hidden="true"></i>
             </a>
         </nav>
     </div>
-    
-    <div class="logo-area">
-        <a href="/">
-            <h1 id="logo" class="logo">Mota</h1>
-        </a>
-    </div>
-
-    <div class="copyright">
+    <div>
         <p>{{ copyright }}</p>
+        <a href="#home" (click)="focusHome()">{{ texts.backToTop }} <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
     </div>
 </footer>

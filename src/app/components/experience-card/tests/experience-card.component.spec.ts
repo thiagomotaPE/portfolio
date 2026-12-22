@@ -1,23 +1,13 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
 import { ExperienceCardComponent } from '../experience-card.component';
+import { DataService } from '../../../services/data/data.service';
 
-describe('ExperienceCardComponent', () => {
-  let component: ExperienceCardComponent;
-  let fixture: ComponentFixture<ExperienceCardComponent>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [ExperienceCardComponent]
-    })
-    .compileComponents();
-    
-    fixture = TestBed.createComponent(ExperienceCardComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+it('identifies the individual certificate by provider and course', () => {
+  const fixture = TestBed.createComponent(ExperienceCardComponent);
+  const course = TestBed.inject(DataService).coursesExperienceDetails[1];
+  fixture.componentRef.setInput('details', course);
+  fixture.detectChanges();
+  const link = fixture.nativeElement.querySelector('a');
+  expect(link.textContent).toContain('Rocketseat');
+  expect(link.getAttribute('aria-label')).toContain(course.name);
 });

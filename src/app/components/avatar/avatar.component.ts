@@ -9,17 +9,11 @@ import { Component, Input } from '@angular/core';
 })
 export class AvatarComponent {
   @Input() texts: any;
-  public colorCodeIcon = '';
-  changeCodeIconColor() {
-    this.colorCodeIcon = this.getRandomColor();
-  }
+  colorCodeIcon = 'var(--contrastColor2)';
 
-  private getRandomColor(): string {
-    const letters = '0123456789ABCDEF';
-    let color = '#';
-    for (let i = 0; i < 6; i++) {
-      color += letters[Math.floor(Math.random() * 16)];
-    }
-    return color;
+  changeCodeIconColor() {
+    const colors = ['var(--contrastColor2)', 'var(--contrastColor3)', 'var(--accent-text)', 'var(--lettersColor)'];
+    const choices = colors.filter(color => color !== this.colorCodeIcon);
+    this.colorCodeIcon = choices[Math.floor(Math.random() * choices.length)];
   }
 }
