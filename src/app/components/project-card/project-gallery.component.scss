@@ -1,0 +1,39 @@
+:host { min-width: 0; }
+swiper-container { display: block; }
+swiper-slide {
+  height: auto;
+  display: grid;
+  align-items: center;
+}
+swiper-slide > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--card-gap);
+  @media (max-width: 680px) { grid-template-columns: minmax(0, 1fr); }
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-3);
+}
+button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  &:hover, &[aria-current] { color: var(--accent-text); }
+}
+.dot::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.dot[aria-current]::before { width: 20px; border-radius: 8px; }
+swiper-container:not(:defined) swiper-slide:not(:first-child) { display: none; }

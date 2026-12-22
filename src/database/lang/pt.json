@@ -28,6 +28,11 @@
         "titleHabilities": "Habilidades"
     },
     "projects": {
+        "previous": "Anterior",
+        "next": "Próxima",
+        "page": "Página",
+        "pause": "Pausar avanço automático",
+        "play": "Retomar avanço automático",
         "icon1Title": "Repositorio do projeto",
         "icon2Title": "Implementação do projeto"
     },

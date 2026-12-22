@@ -1,0 +1,32 @@
+<swiper-container #slider init="false"
+  (swipertouchstart)="dragging = true; schedule()"
+  (swipertouchend)="dragging = false; schedule()" (swiperslidechange)="active = gallery.nativeElement.swiper.activeIndex">
+  @for (page of pages; track $index) {
+    <swiper-slide [attr.aria-hidden]="$index !== active" [attr.inert]="$index !== active ? '' : null">
+      <div>
+        @for (detail of page; track detail.id) {
+          <app-project-card [texts]="texts" [details]="detail"></app-project-card>
+        }
+      </div>
+    </swiper-slide>
+  }
+</swiper-container>
+@if (pages.length > 1) {
+  <div class="controls">
+    <button [attr.aria-label]="texts.previous" (click)="go(active - 1)">
+      <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+    </button>
+    @for (page of pages; track $index) {
+      <button class="dot" [attr.aria-label]="texts.page + ' ' + ($index + 1)"
+              [attr.aria-current]="$index === active ? 'page' : null" (click)="go($index)"></button>
+    }
+    <button [attr.aria-label]="texts.next" (click)="go(active + 1)">
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+    </button>
+    @if (!reduced) {
+      <button [attr.aria-label]="paused ? texts.play : texts.pause" (click)="paused = !paused; schedule()">
+        <i class="fa-solid" [class.fa-play]="paused" [class.fa-pause]="!paused" aria-hidden="true"></i>
+      </button>
+    }
+  </div>
+}
