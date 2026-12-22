@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { afterNextRender, ElementRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { SaudationComponent } from '../../components/saudation/saudation.component';
 import { RouterModule } from '@angular/router';
 import { SocialMidiasComponent } from '../../components/social-midias/social-midias.component';
@@ -35,7 +35,34 @@ export class HomeComponent implements OnInit, OnDestroy {
     mySkills!: any;
     private subscription: Subscription = new Subscription();
 
-    constructor(private dataService: DataService) {}
+    private observer?: IntersectionObserver;
+
+    constructor(private dataService: DataService, host: ElementRef<HTMLElement>) {
+        afterNextRender(() => {
+            if (!('IntersectionObserver' in window)) return;
+
+            this.observer = new IntersectionObserver((entries, observer) => {
+                for (const entry of entries) {
+                    if (!entry.isIntersecting) continue;
+                    observer.unobserve(entry.target);
+                    const section = entry.target;
+                    if (section.matches(':target, :focus-within')) continue;
+                    if (matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
+
+                    const entryAnimation = section.animate([
+                        { opacity: .3, transform: 'translateY(16px)' },
+                        { opacity: 1, transform: 'none' }
+                    ], { duration: 500, easing: 'ease-out' });
+                    const cancel = () => entryAnimation.cancel();
+                    section.addEventListener('focusin', cancel, { once: true });
+                    entryAnimation.onfinish = () => section.removeEventListener('focusin', cancel);
+                }
+            });
+            host.nativeElement.querySelectorAll(':scope > section:not(#home)').forEach(section => {
+                this.observer!.observe(section);
+            });
+        });
+    }
 
     ngOnInit(): void {
         this.mySkills = this.dataService.mySkills;
@@ -44,6 +71,7 @@ export class HomeComponent implements OnInit, OnDestroy {
         });
     }
     ngOnDestroy(): void {
+        this.observer?.disconnect();
         this.subscription.unsubscribe();
     }
 }

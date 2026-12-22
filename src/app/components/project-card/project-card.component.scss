@@ -1,3 +1,5 @@
+@use '../../../motion';
+
 article {
     height: 100%;
     padding: clamp(16px, 2vw, 24px);
@@ -7,6 +9,7 @@ article {
 }
 
 a {
+    @include motion.lift;
     display: flex;
     align-items: center;
     justify-content: space-between;

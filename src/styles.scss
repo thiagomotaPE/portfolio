@@ -85,6 +85,8 @@
 
 body {
     background: radial-gradient(ellipse 55rem 38rem at 80% 0, #ff570a0c, transparent),
+                radial-gradient(ellipse 48rem 38rem at 0 46%, #766aff0a, transparent),
+                radial-gradient(ellipse 56rem 32rem at 95% 92%, #ff570a09, transparent),
                 var(--backgroundColor1);
     color: var(--lettersColor);
     font: 1rem/1.5 var(--secondFont);

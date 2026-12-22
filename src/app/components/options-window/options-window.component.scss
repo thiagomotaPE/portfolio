@@ -1,3 +1,5 @@
+@use '../../../motion';
+
 h2 {
     text-align: center;
     font: 400 clamp(2.5rem, 6vw, 4rem)/1 var(--firstFont);
@@ -13,6 +15,7 @@ h2 {
 }
 
 label {
+    @include motion.lift;
     position: relative;
     flex: 1;
     padding: 10px clamp(12px, 4vw, 32px);

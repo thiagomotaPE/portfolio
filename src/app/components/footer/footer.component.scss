@@ -1,4 +1,8 @@
-﻿div, nav, a {
+@use '../../../motion';
+
+﻿:host { display: block; }
+
+div, nav, a {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -26,12 +30,12 @@ nav a {
 }
 
 a {
+    @include motion.lift;
     gap: var(--space-2);
     min-width: 44px;
     min-height: 44px;
     text-decoration: none;
     color: var(--lettersColor);
-    transition: color var(--motion-fast);
 
     &:hover, &:focus-visible {
         color: var(--accent-text);
