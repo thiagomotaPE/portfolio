@@ -34,22 +34,7 @@
 </section>
 
 <section class="experience" id="experience">
-    <div class="experience-type-menu">
-        <app-options-window [title]="texts.experience.windowOption" [option1]="texts.experience.option1" [option2]="texts.experience.option2"  (optionSelected)="toggleExperience($event)"></app-options-window>
-    </div>
-    <i class="fa-solid fa-chevron-up"></i>
-    <div class="experience-content">
-        @if (isWorkExperience) {
-            @for (detail of workExperienceDetails; track detail.id) {
-                <app-experience-card [details]="detail"></app-experience-card>
-            }
-        }
-        @if (!isWorkExperience) {
-            @for (detail of coursesExperienceDetails; track detail.id) {
-                <app-experience-card [details]="detail"></app-experience-card>
-            }
-        }
-    </div>
+    <app-options-window [texts]="texts.experience" />
 </section>
 
 <section class="footer">

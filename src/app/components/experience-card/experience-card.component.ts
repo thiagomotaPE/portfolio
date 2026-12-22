@@ -1,21 +1,17 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
-import { HardSkillComponent } from '../hard-skills/hard-skill.component';
+import { Component, Input } from '@angular/core';
+import type { DataService } from '../../services/data/data.service';
 
 @Component({
   selector: 'app-experience-card',
   standalone: true,
-  imports: [CommonModule, HardSkillComponent],
   templateUrl: './experience-card.component.html',
   styleUrl: './experience-card.component.scss'
 })
-export class ExperienceCardComponent implements OnInit {
-  constructor(){ return this;}
+export class ExperienceCardComponent {
+  @Input({required: true}) details!: DataService['workExperienceDetails'][number];
+  @Input() present = 'presente';
 
-  @Input() details!: any;
-  skills: any = []
-
-  ngOnInit(): void {
-    this.skills = this.details.tecnologies
+  get linkedIn() {
+    return this.details.link.startsWith('https://www.linkedin.com/');
   }
 }

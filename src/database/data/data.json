@@ -116,7 +116,7 @@
         {
             "id": 1,
             "name": "Desenvolvedor Junior",
-            "link": "https://www.linkedin.com/feed/",
+            "link": "https://www.linkedin.com/in/thiagomotape/details/experience/",
             "companyName": "MV Informatica",
             "inicialDate": "01/07/2023",
             "finalDate": "presente",
@@ -133,7 +133,7 @@
         {
             "id": 2,
             "name": "Estagio em desenvolvimento web",
-            "link": "https://www.linkedin.com/feed/",
+            "link": "https://www.linkedin.com/in/thiagomotape/details/experience/",
             "companyName": "Techno Ok",
             "inicialDate": "01/12/2023",
             "finalDate": "presente",
@@ -149,7 +149,7 @@
         {
             "id": 3,
             "name": "Estagio em desenvolvimento RPA",
-            "link": "https://www.linkedin.com/feed/",
+            "link": "https://www.linkedin.com/in/thiagomotape/details/experience/",
             "companyName": "Rede Damas Educacional",
             "inicialDate": "02/05/2023",
             "finalDate": "31/11/2023",
@@ -162,7 +162,7 @@
         {
             "id": 4,
             "name": "Atendente de Loja",
-            "link": "https://www.linkedin.com/feed/",
+            "link": "https://www.linkedin.com/in/thiagomotape/details/experience/",
             "companyName": "Nene Mota doces e salgados",
             "inicialDate": "01/12/2023",
             "finalDate": "01/12/2023",
@@ -177,7 +177,7 @@
         {
             "id": 1,
             "name": "Nitro",
-            "link": "https://www.linkedin.com/feed/",
+            "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
             "companyName": "Escola Congenial",
             "inicialDate": "09/2023",
             "finalDate": "09/2024",
@@ -207,7 +207,7 @@
             "id": 3,
             "name": "Desenvolvimento frontend Angular",
             "link": "https://www.dio.me/certificate/AE330857/share",
-            "companyName": "Dio",
+            "companyName": "DIO",
             "inicialDate": "12/2023",
             "finalDate": "12/2023",
             "tecnologies": [
@@ -218,7 +218,7 @@
         {
             "id": 4,
             "name": "Docker para desenvolvedores",
-            "link": "colocar link aqui",
+            "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
             "companyName": "Udemy",
             "inicialDate": "12/2023",
             "finalDate": "12/2023",
@@ -229,8 +229,8 @@
         {
             "id": 5,
             "name": "Orange tech + | Backend",
-            "link": "colocar link aqui",
-            "companyName": "Dio",
+            "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
+            "companyName": "DIO",
             "inicialDate": "01/2023",
             "finalDate": "02/2023",
             "tecnologies": [
@@ -245,7 +245,7 @@
         {
             "id": 6,
             "name": "Capacitação fullstack - Java e Angular",
-            "link": "colocar link aqui",
+            "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
             "companyName": "Capgemini",
             "inicialDate": "03/2022",
             "finalDate": "06/2022",
@@ -262,8 +262,8 @@
         {
             "id": 7,
             "name": "Orange tech + | Frontend",
-            "link": "colocar link aqui",
-            "companyName": "Dio",
+            "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
+            "companyName": "DIO",
             "inicialDate": "01/2022",
             "finalDate": "02/2022",
             "tecnologies": [
@@ -276,7 +276,7 @@
         {
             "id": 8,
             "name": "Introdução ao MySql",
-            "link": "colocar link aqui",
+            "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
             "companyName": "Curso em video",
             "inicialDate": "11/2021",
             "finalDate": "01/2022",
@@ -287,7 +287,7 @@
         {
             "id": 9,
             "name": "Html5 e Css3",
-            "link": "colocar link aqui",
+            "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
             "companyName": "Curso em video",
             "inicialDate": "06/2021",
             "finalDate": "10/2021",
@@ -300,7 +300,7 @@
         {
             "id": 10,
             "name": "Javascript basico",
-            "link": "colocar link aqui",
+            "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
             "companyName": "Curso em video",
             "inicialDate": "06/2019",
             "finalDate": "11/2019",
@@ -313,7 +313,7 @@
         {
             "id": 11,
             "name": "Logica de programação",
-            "link": "colocar link aqui",
+            "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
             "companyName": "Curso em video",
             "inicialDate": "02/2019",
             "finalDate": "06/2019",
