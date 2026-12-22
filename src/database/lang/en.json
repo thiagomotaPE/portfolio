@@ -10,6 +10,9 @@
         "saudation": "Hi there 👋, I’m",
         "button": "Download CV",
         "buttonTitle": "Download CV",
+        "roles": ["Software developer", "Full stack developer", "Web developer", "Freelance developer", "Game developer"],
+        "projects": "View projects",
+        "changeColor": "Change code color",
         "avatarAlt": "Thiago Mota's pixar avatar"
     },
     "about": {
