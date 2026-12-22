@@ -1,63 +1,120 @@
-/* You can add global styles to this file, and also import other style files */
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;400&display=swap');
+@font-face {
+    font-family: 'Bebas Neue';
+    src: url('/assets/fonts/bebas-neue-latin-400-normal.woff2') format('woff2');
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('/assets/fonts/inter-latin-wght-normal.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+// Font Awesome Free 6.7.2 by @fontawesome, CC BY 4.0 (assets/icons/LICENSE.txt).
+.fa-solid, .fa-brands {
+    display: inline-block;
+    vertical-align: -.125em;
+    width: 1em;
+    height: 1em;
+
+    &::before {
+        content: '';
+        display: block;
+        width: 100%;
+        height: 100%;
+        background-color: currentColor;
+        mask: var(--icon) center / contain no-repeat;
+    }
+}
+
+@each $name in at, paperclip, angle-down, chevron-up, chevron-right, chevron-left, code, code-branch, ghost, star-of-life, arrow-up-right-from-square, certificate, arrow-up, pause, play, dev, github, linkedin, linkedin-in, square-github, square-instagram {
+    .fa-#{$name} { --icon: url("/assets/icons/#{$name}.svg"); }
+}
 
 :root {
-    /* Colors */
-    --contrastColor: #FF570A;
-    --contrastColor2: #473BF0;
-    --contrastColor3: #02D463;
-    --backgroundColor1: #252323;
-    --backgroundColor2: #3E3B3B;
-    --backgroundColor3: #3E3B3B;
-    --lettersColor: #F8F0FB;
-    --shadow: rgba(0, 0, 0, 0.2);
+    color-scheme: dark;
+    --contrastColor: #ff570a;
+    --contrastColor2: #a49aff;
+    --contrastColor3: #02d463;
+    --on-accent: #101114;
+    --accent-text: #ff7940;
+    --backgroundColor1: #101114;
+    --backgroundColor2: #1b1d23;
+    --backgroundColor3: #242730;
+    --lettersColor: #f8f9fb;
+    --muted: #b9bdc8;
+    --border: #727887;
+    --shadow: rgba(0, 0, 0, .24);
+    --firstFont: 'Bebas Neue', Impact, sans-serif;
+    --secondFont: 'Inter', system-ui, sans-serif;
 
-    /* fonts */
-    --firstFont: 'Bebas Neue';
-    --secondFont: 'Poppins';
+    @for $step from 1 through 12 {
+        --space-#{$step}: #{$step * 4px};
+    }
+    --radius-card: 12px;
+    --radius-button: 8px;
+    --radius-tag: 6px;
+    --gutter: clamp(20px, 4vw, 48px);
+    --container-width: min(1200px, 100% - 2 * var(--gutter));
+    --section-gap: clamp(64px, 32px + 7vw, 120px);
+    --card-gap: clamp(16px, 12px + 1vw, 24px);
+    --motion-fast: 200ms;
+    --motion-entry: 500ms;
 }
 
-:root .light-theme {
-    /* Colors */
-    --contrastColor: #FF570A;
-    --contrastColor2: #473BF0;
-    --contrastColor3: #02D463;
-    --backgroundColor1:#F8F0FB;
-    --backgroundColor2: #3E3B3B;
-    --backgroundColor3: #F8F0FB;
-    --lettersColor: #252323;
-    --shadow: rgba(0, 0, 0, 0.2);
-
-    /* fonts */
-    --firstFont: 'Bebas Neue';
-    --secondFont: 'Poppins';
+.light-theme {
+    color-scheme: light;
+    --contrastColor2: #473bf0;
+    --contrastColor3: #00733b;
+    --accent-text: #b03800;
+    --backgroundColor1: #f8f9fb;
+    --backgroundColor2: #fff;
+    --backgroundColor3: #e9ecf1;
+    --lettersColor: #101114;
+    --muted: #505765;
+    --border: #808695;
+    --shadow: rgba(16, 17, 20, .12);
 }
 
-* {
+*, *::before, *::after {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
 }
 
 body {
-    background-color: var(--backgroundColor1);
-    overflow-x: hidden;
-    overflow-y: hidden;
-    &::-webkit-scrollbar{
-        background-color: var(--backgroundColor1);
-        width: 5px;
-    }
-    &::-webkit-scrollbar-thumb{
-        background-color: var(--backgroundColor2);
-        height: 30px;
-    }
+    background: radial-gradient(ellipse 55rem 38rem at 80% 0, #ff570a0c, transparent),
+                var(--backgroundColor1);
+    color: var(--lettersColor);
+    font: 1rem/1.5 var(--secondFont);
 }
 
-/* Regras para telas menores (celulares) */
-@media screen and (max-width: 1000px) {
-    body {
-        overflow: auto;
+button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent-text);
+    outline-offset: 4px;
+}
+
+app-home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--section-gap);
+    width: var(--container-width);
+    margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --motion-fast: 0ms;
+        --motion-entry: 0ms;
     }
 }

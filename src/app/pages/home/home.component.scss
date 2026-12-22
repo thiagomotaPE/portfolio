@@ -2,7 +2,6 @@
     display: flex;
     flex-direction: row;
     justify-content: space-evenly;
-    height: 100vh;
 
     .saudation {
         display: flex;
@@ -31,7 +30,6 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    height: 100vh;
 
     .about-content {
         display: flex;
@@ -63,11 +61,10 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    height: 100vh;
 
     swiper-container {
         width: 72%;
-        height: 76%;
+        height: 28rem;
         z-index: 1;
         margin-top: 8%;
 
@@ -90,10 +87,9 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    height: 88vh;
 
     .experience-type-menu {
-        width: 99vw;
+        width: 100%;
         margin-top: 6%;
     }
     .fa-chevron-up {
@@ -111,6 +107,7 @@
         margin: 0% 5%;
         overflow: hidden;
         overflow-y: auto;
+        max-height: clamp(18rem, 65svh, 42rem);
     
         &::-webkit-scrollbar{
             background-color: var(--backgroundColor1);
@@ -183,7 +180,6 @@
         }
     }
     .about {
-        height: 100vh;
         .about-content {
             flex-direction: column;
             margin: 0% 5%;
@@ -198,7 +194,6 @@
         }
     }
     .projects {
-        height: 100vh;
         swiper-container {
             display: none;
         }
@@ -295,7 +290,7 @@
         justify-content: start;
         swiper-container {
             width: 90%;
-            height: 70%;
+            height: 28rem;
             margin-top: 15%;
 
             swiper-slide {
@@ -312,7 +307,7 @@
             margin-bottom: 2%;
         }
         .experience-content {
-            height: 100%;
+
             app-experience-card:nth-child(odd) {
                 margin-right: 350px;
                 &::after {

@@ -8,22 +8,19 @@ describe('AppComponent', () => {
     }).compileComponents();
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+  it('allows vertical scrolling throughout the portfolio', () => {
+    TestBed.createComponent(AppComponent).detectChanges();
+    for (const element of [document.documentElement, document.body]) {
+      expect(getComputedStyle(element).overflowY).not.toMatch(/hidden|clip/);
+    }
   });
 
-  it(`should have the 'portfolio' title`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('portfolio');
-  });
-
-  it('should render title', () => {
+  it('offers navigation to the portfolio sections', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, portfolio');
+    const header = fixture.nativeElement.querySelector('header') as HTMLElement;
+    for (const id of ['home', 'about', 'projects', 'experience']) {
+      expect(header.querySelector('a[href="#' + id + '"]')).withContext(id).toBeTruthy();
+    }
   });
 });
