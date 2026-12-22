@@ -1,23 +1,17 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
 import { ButtonComponent } from '../button.component';
+import pt from '../../../../database/lang/pt.json';
 
 describe('ButtonComponent', () => {
-  let component: ButtonComponent;
-  let fixture: ComponentFixture<ButtonComponent>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [ButtonComponent]
-    })
-    .compileComponents();
-    
-    fixture = TestBed.createComponent(ButtonComponent);
-    component = fixture.componentInstance;
+  it('offers projects before the resume', () => {
+    const fixture = TestBed.createComponent(ButtonComponent);
+    const root: HTMLElement = fixture.nativeElement;
+    fixture.componentRef.setInput('texts', pt.home);
     fixture.detectChanges();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
+    const [projects, resume] = Array.from(root.querySelectorAll('a'));
+    expect(projects.hash).toBe('#projects');
+    expect(projects.textContent?.trim()).toBe('Ver projetos');
+    expect(resume.href).toContain('drive.google.com/file/d/1k0IQ3sa6tKDWSkkStKP1q6DeF4MTVWwr/');
+    expect(resume.target).toBe('_blank');
   });
 });

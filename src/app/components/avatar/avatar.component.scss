@@ -1,137 +1,57 @@
-.avatar-box{
-    position: relative; 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.avatar-box {
+    position: relative;
+    font-size: clamp(1.25rem, 2.4vw, 2rem);
+}
 
-    i {
-        position: absolute;
-        font-size: 28px;
-        font-weight: bold;
-        z-index: 2;
-    }  
-    .code-icon {
-        color: var(--contrastColor2);
-        filter: drop-shadow(0px 15px 2px rgba(0, 0, 0, 0.40));
-        cursor: pointer;
-        
-        transform: rotate(18.407deg);
-        right: 80%;
-        top: 5%;
-    }
-    .branch-icon {
-        color: var(--contrastColor);
-        filter: drop-shadow(0px 15px 2px rgba(0, 0, 0, 0.40));
-        
-        transform: rotate(18.407deg);
-        right: 100%;
-        bottom: 15%;
-        transition: all 0.1s ease-in-out;
+img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-bottom: 3px solid var(--contrastColor);
+    filter: drop-shadow(6px 4px 10px var(--shadow));
+}
 
-        &:hover {
-            font-size: 35px;
-        }
-    }
-    .ghost-icon {
-        color: var(--lettersColor);
-        filter: drop-shadow(0px 15px 2px rgba(0, 0, 0, 0.40));
-     
-        transform: rotate(-15.263deg);
-        right: 5%;
-        top: 25%;
-        animation: ghost__animation 3s infinite;
-    }   
-    .asterisk-icon {
-        color: var(--contrastColor3);
-    
-        transform: rotate(18.407deg);
-        right: 27%;
-        bottom: 21%;
-        animation: spin 3s linear infinite;
+button, .avatar-box > i {
+    position: absolute;
+    z-index: 1;
+    filter: drop-shadow(0 4px 4px var(--shadow));
+}
 
-        &:hover {
-            filter: none;
-            animation: none;
-        }
-    }
-    img {
-        filter: drop-shadow(15px 0px 8px rgba(0, 0, 0, 0.50));
-        z-index: 1
-    } 
-    .medium-avatar {
-        display: none;
-    }
-    label {
-        background-color: var(--contrastColor);
-        width: 90%;
-        height: 4px;
-        box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.753);
+button {
+    display: grid;
+    place-items: center;
+    top: 3%;
+    left: 2%;
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: transparent;
+    transform: rotate(18deg);
+    cursor: pointer;
+}
+
+.fa-code-branch {
+    bottom: 16%;
+    left: 4%;
+    color: var(--contrastColor);
+    transition: transform var(--motion-fast);
+    &:hover { transform: scale(1.3); }
+}
+
+.fa-ghost { top: 20%; right: 4%; }
+.fa-star-of-life { bottom: 18%; right: 5%; color: var(--contrastColor3); }
+
+@media (prefers-reduced-motion: no-preference) {
+    .fa-ghost { animation: float 3s ease-in-out infinite; }
+    .fa-star-of-life {
+        animation: spin 4s linear infinite;
+        &:hover { animation-play-state: paused; }
     }
 }
 
-@keyframes spin {
-    0% {
-      transform: rotate(0deg);
-    }
-  
-    100% {
-      transform: rotate(360deg);
-    }
-}
-@keyframes ghost__animation {
-    0%, 100% {
-        transform: translateY(-2px) translateX(2px) rotateZ(2deg);
-    }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes float { 50% { transform: translateY(-8px) rotate(-10deg); } }
 
-    50% {
-        transform: translateY(2px) translateX(-2px) rotateZ(-2deg);
-    }
+@media (max-width: 680px) {
+    img { border: none; }
 }
-
-@media screen and (max-width: 680px) {
-    .avatar-box {
-        .code-icon {
-            display: none;
-        }
-        .branch-icon {
-            display: none;
-        }
-        .ghost-icon {
-            display: none;
-        }   
-        .asterisk-icon {
-            display: none;
-        }
-        .big-avatar {
-            display: none;
-        }
-        .medium-avatar {
-            display: initial;
-            width: 330px; 
-            height: 330px;
-        }
-        label {
-            display: none;
-        }
-    }
-}
-
-/* Regras para telas médias (tablets) */
-@media screen and (min-width: 681px) and (max-width: 1000px) { 
-    .avatar-box {
-        .big-avatar {
-            display: none;
-        }
-        .medium-avatar {
-            display: initial;
-            width: 450px; 
-            height: 450px;
-        }
-        label {
-            display: none;
-        }
-    }
-}
-
-/* Regras para telas grandes (monitores) */
-@media screen and (min-width: 1025px) {}

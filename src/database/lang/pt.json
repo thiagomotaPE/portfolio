@@ -7,9 +7,12 @@
         "themeTitle": "Mudar tema"
     },
     "home": {
-        "saudation": "Ola 👋, meu nome é",
-        "button": "Baixar curriculo",
-        "buttonTitle": "Baixar curriculo",
+        "saudation": "Olá 👋, meu nome é",
+        "button": "Baixar currículo",
+        "buttonTitle": "Baixar currículo",
+        "roles": ["Desenvolvedor de software", "Desenvolvedor full stack", "Desenvolvedor web", "Desenvolvedor freelancer", "Desenvolvedor de jogos"],
+        "projects": "Ver projetos",
+        "changeColor": "Mudar cor do código",
         "avatarAlt": "Avatar estilo pixar de Thiago Mota"
     },
     "about": {
