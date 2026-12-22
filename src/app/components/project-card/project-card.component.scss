@@ -1,59 +1,43 @@
-.card {
+article {
+    height: 100%;
+    padding: clamp(16px, 2vw, 24px);
+    background: var(--backgroundColor2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+}
+
+a {
     display: flex;
-    flex-direction: column;
+    align-items: center;
     justify-content: space-between;
-    width: 430px;
-    height: 180px;
-    background-color: var(--backgroundColor2);
-    box-shadow: 10px 9px 0px 0px var(--shadow);
-    
-    header {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        padding: 15px 20px 0px 20px;
-    
-        h3 {
-            font-family: var(--firstFont);
-            font-weight: normal;
-            font-size: 1.7rem;
-            letter-spacing: 3px;
-            color: #F8F0FB;
-        }
-        .links a {
-            margin: 5px;
-            
-            i {
-                color: #F8F0FB; 
-                font-size: 1.6rem;
-            }
-        }
-    }
-    .tecnologies {
-        padding: 15px 0px 12px 15px;
+    gap: var(--space-2);
+    min-height: 44px;
+    color: inherit;
+    font: 400 clamp(1.4rem, 3vw, 2rem)/1.1 var(--firstFont);
+    letter-spacing: 1px;
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; }
+
+    span {
+        color: var(--accent-text);
+        font: 600 .875rem var(--secondFont);
+        letter-spacing: normal;
+        white-space: nowrap;
     }
 }
 
-/* Regras para telas menores (celulares) */
-@media screen and (max-width: 680px) {
-    .card {
-        width: 350px;
-        margin-bottom: 18px;
-
-        .tecnologies {
-            margin-top: 0px;
-        }
-    }
+ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    margin-top: var(--space-3);
 }
 
-@media screen and (min-width: 681px) and (max-width: 1000px) {
-    .card {
-        width: 370px;
-        height: 185px;
-        margin-bottom: 10px;
-
-        .tecnologies {
-            margin-top: 5px;
-        }
-    }
+li {
+    background: var(--backgroundColor3);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-tag);
+    font-size: .8125rem;
 }

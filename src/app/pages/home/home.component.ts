@@ -37,7 +37,14 @@ export class HomeComponent implements OnInit, OnDestroy {
     texts: any;
     isWorkExperience: boolean = true;
     mySkills!: any;
-    projectDetails!: any;
+    projectPages: DataService['projectDetails'][] = [];
+    private readonly mobile = typeof window !== 'undefined' ? window.matchMedia('(max-width: 680px)') : null;
+    private readonly groupProjects = () => {
+        const size = this.mobile?.matches ? 2 : 4;
+        const projects = this.dataService.projectDetails;
+        this.projectPages = Array.from({ length: Math.ceil(projects.length / size) },
+            (_, index) => projects.slice(index * size, (index + 1) * size));
+    };
     workExperienceDetails!: any;
     coursesExperienceDetails!: any;
     private subscription: Subscription = new Subscription();
@@ -46,7 +53,8 @@ export class HomeComponent implements OnInit, OnDestroy {
 
     ngOnInit(): void {
         this.mySkills = this.dataService.mySkills;
-        this.projectDetails = this.dataService.projectDetails;
+        this.groupProjects();
+        this.mobile?.addEventListener('change', this.groupProjects);
         this.workExperienceDetails = this.dataService.workExperienceDetails;
         this.coursesExperienceDetails = this.dataService.coursesExperienceDetails;
         this.subscription = this.dataService.texts$.subscribe(texts => {
@@ -54,6 +62,7 @@ export class HomeComponent implements OnInit, OnDestroy {
         });
     }
     ngOnDestroy(): void {
+        this.mobile?.removeEventListener('change', this.groupProjects);
         this.subscription.unsubscribe();
     }
 

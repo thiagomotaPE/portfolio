@@ -20,30 +20,17 @@
 </section>
 
 <section class="projects" id="projects">
-    <swiper-container
-        style="
-        --swiper-pagination-color: #FF570A;
-        --swiper-pagination-bullet-size: 10px;
-        --swiper-pagination-bullet-horizontal-gap: 6px;
-        /* --swiper-pagination-bottom: -10px; */
-        "
-        pagination="true" 
-        pagination-clickable="true" 
-        autoplay="true"
-        slides-per-view="2" 
-        grid-rows="2"
-    >
-        @for (detail of projectDetails; track detail.id) {
+    <swiper-container pagination="true" pagination-clickable="true" space-between="24">
+        @for (page of projectPages; track $index) {
             <swiper-slide>
-                <app-project-card [texts]="texts.projects" [details]="detail"></app-project-card>
-            </swiper-slide> 
+                <div class="project-page">
+                    @for (detail of page; track detail.id) {
+                        <app-project-card [texts]="texts.projects" [details]="detail"></app-project-card>
+                    }
+                </div>
+            </swiper-slide>
         }
     </swiper-container>
-    <div class="projects-container">
-        @for (detail of projectDetails; track detail.id) {
-            <app-project-card [texts]="texts.projects" [details]="detail"></app-project-card>
-        }
-    </div>
 </section>
 
 <section class="experience" id="experience">
