@@ -1,75 +1,59 @@
-.title-description {
-    font-family: var(--secondFont);
-    font-size: 1.6rem;
-    font-weight: normal;
-    letter-spacing: 2.5px;
-    color: var(--contrastColor);
-
-    margin-left: 10px;
+.mission, .groups {
+    display: grid;
+    gap: var(--card-gap);
 }
 
-.catchphrase {
-    font-family: 'Bebas Neue';
-    font-weight: normal;
-    font-size: 2.6rem;
-    letter-spacing: 2.5px;
-    color: var(--lettersColor);
+h2, h3 {
+    color: var(--accent-text);
+    font: 400 2rem/1.15 var(--firstFont);
 }
 
-.text-description {
-    font-family: var(--secondFont);
-    font-weight: normal;
-    font-size: 1.4rem;
-    letter-spacing: 3px;
-    width: 90%;
-
-    color: var(--lettersColor);
-} 
-
-/* Regras para telas menores (celulares) */
-@media screen and (max-width: 480px) {
-    .title-description {
-        font-size: 1.1rem;
-    }
-    .catchphrase {
-        font-size: 1.5rem;
-    }
-    .text-description {
-        font-size: 1rem;
-        width: 100%;
-    }
+.statement {
+    margin-top: var(--space-3);
+    font: 400 clamp(2.25rem, 4vw, 3.75rem)/1.05 var(--firstFont);
+    overflow-wrap: anywhere;
 }
 
-/* Regras para telas menores (celulares) */
-@media screen and (max-width: 680px) {
-    .title-description {
-        font-size: 1.1rem;
-        margin-left: 0px;
-    }
-    .catchphrase {
-        font-size: 1.5rem;
-        margin: 5px 0px;
-    }
-    .text-description {
-        font-size: 1.1rem;
-        text-align: left;
-        margin: 0% 4%;
+.description {
+    color: var(--muted);
+    font-size: 1.125rem;
+    line-height: 1.7;
+}
+
+strong { color: var(--lettersColor); }
+
+h3 { margin-block: var(--space-10) var(--space-5); }
+
+ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    list-style: none;
+}
+
+li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-tag);
+    background: var(--backgroundColor2);
+    font-size: .9375rem;
+}
+
+@media (min-width: 40rem) {
+    .groups { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 52rem) {
+    .mission {
+        grid-template-columns: repeat(2, 1fr);
+        align-items: center;
+        gap: var(--space-12);
     }
 }
 
-/* Regras para telas médias (tablets) */
-@media screen and (min-width: 481px) and (max-width: 1040px) {
-    .title-description {
-        font-size: 1.6rem;
-    }
-    .catchphrase {
-        font-size: 2.8rem;
-    }
-    .text-description {
-        width: 100%;
-        font-size: 2rem;
-    }
+@media (min-width: 72rem) {
+    .groups { grid-template-columns: repeat(4, 1fr); }
 }
-
-/* Regras para telas grandes (monitores) */
-@media screen and (min-width: 1025px) {}

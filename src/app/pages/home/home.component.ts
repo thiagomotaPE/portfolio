@@ -6,7 +6,6 @@ import { ButtonComponent } from '../../components/button/button.component';
 import { AvatarComponent } from '../../components/avatar/avatar.component';
 import { FooterComponent } from '../../components/footer/footer.component';
 import { ResumeComponent } from '../../components/resume/resume.component';
-import { HardSkillComponent } from '../../components/hard-skills/hard-skill.component';
 import { OptionsWindowComponent } from '../../components/options-window/options-window.component';
 import { ProjectCardComponent } from '../../components/project-card/project-card.component';
 import { LoadComponent } from '../../components/load/load.component';
@@ -28,7 +27,6 @@ import { Subscription } from 'rxjs';
         AvatarComponent, 
         FooterComponent,
         ResumeComponent,
-        HardSkillComponent,
         OptionsWindowComponent,
         ProjectCardComponent,
         ExperienceCardComponent,

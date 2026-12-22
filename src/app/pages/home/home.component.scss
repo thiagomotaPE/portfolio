@@ -26,35 +26,6 @@
     }  
 }
 
-.about {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-
-    .about-content {
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
-        align-items: center;
-        margin: 0% 15%;
-        margin-top: 6%;
-    }
-    .skills {
-        margin: 0% 13%;
-        margin-top: 20px;
-
-        .skills-title {
-            font-family: var(--firstFont);
-            font-weight: normal;
-            font-size: 2.1rem;
-            letter-spacing: 2.5px;
-            color: var(--lettersColor);
-        }
-        .skills-items {
-            margin-left: 2%;
-        }
-    }
-}
 
 .projects {
     display: flex;
@@ -179,20 +150,6 @@
             margin-top: 0px;
         }
     }
-    .about {
-        .about-content {
-            flex-direction: column;
-            margin: 0% 5%;
-            margin-top: 0%;
-            text-align: center;
-        }
-        .skills {
-            margin: 2% 5%;
-            .skills-title {
-                margin: 3% 5%;
-            }
-        }
-    }
     .projects {
         swiper-container {
             display: none;
@@ -267,24 +224,6 @@
             margin-top: -10%;
             margin-right: 0%;
         } 
-    }
-    .about {
-        justify-content: start;
-        .about-content {
-            flex-direction: column;
-            margin: 15% 8%;
-    
-            .perfil-photo {
-                margin-right: 0px;
-                margin-bottom: 3%;
-            }
-        }
-        .skills {
-            margin: 0% 5%;
-            .skills-title {
-                margin: 1% 5%;
-            }
-        }
     }
     .projects {
         justify-content: start;

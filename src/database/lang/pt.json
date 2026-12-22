@@ -19,6 +19,12 @@
         "resume2": "  fazer a diferença",
         "resume3": ". Confira meu portfólio e veja como estou utilizando a tecnologia para",
         "resume4": " transformar vidas",
+        "categories": {
+            "frontend": "Front-end",
+            "backend": "Back-end",
+            "databases": "Banco de dados",
+            "tools": "Ferramentas"
+        },
         "titleHabilities": "Habilidades"
     },
     "projects": {

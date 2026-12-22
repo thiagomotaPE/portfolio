@@ -16,17 +16,7 @@
 </section>
 
 <section class="about" id="about">
-    <div class="about-content">
-        <div class="description">
-            <app-resume [texts]="texts.about"></app-resume>
-        </div>
-    </div>
-    <div class="skills">
-        <h3 class="skills-title">{{ texts.about.titleHabilities }}</h3>
-        <div class="skills-items">
-            <app-hard-skill [skills]="mySkills" size="1rem"></app-hard-skill>
-        </div>
-    </div>
+    <app-resume [texts]="texts.about" [skills]="mySkills"></app-resume>
 </section>
 
 <section class="projects" id="projects">

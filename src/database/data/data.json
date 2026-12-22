@@ -1,20 +1,40 @@
 {
     "skills": [
-        {"name": "Nest.Js"},
-        {"name": "Angular"},
-        {"name": "Node.js"},
-        {"name": "Typescript"},
-        {"name": "Javascript"},
-        {"name": "React.Js"},
-        {"name": "SpringBoot"},
-        {"name": "Java"},
-        {"name": "MySql"}, 
-        {"name": "PL/SQL"}, 
-        {"name": "SQLite"},
-        {"name": "Git"},
-        {"name": "Docker"},
-        {"name": "Insomnia"},
-        {"name": "Figma"}
+        {
+            "category": "frontend",
+            "items": [
+                {"name": "Angular", "icon": "angular"},
+                {"name": "React", "icon": "react"},
+                {"name": "TypeScript", "icon": "typescript"},
+                {"name": "JavaScript", "icon": "javascript"}
+            ]
+        },
+        {
+            "category": "backend",
+            "items": [
+                {"name": "NestJS", "icon": "nestjs"},
+                {"name": "Node.js", "icon": "nodejs"},
+                {"name": "Spring Boot", "icon": "spring"},
+                {"name": "Java", "icon": "java"}
+            ]
+        },
+        {
+            "category": "databases",
+            "items": [
+                {"name": "MySQL", "icon": "mysql"},
+                {"name": "PL/SQL", "icon": "oracle"},
+                {"name": "SQLite", "icon": "sqlite"}
+            ]
+        },
+        {
+            "category": "tools",
+            "items": [
+                {"name": "Git", "icon": "git"},
+                {"name": "Docker", "icon": "docker"},
+                {"name": "Insomnia", "icon": "insomnia"},
+                {"name": "Figma", "icon": "figma"}
+            ]
+        }
     ],
     "projects": [
         {

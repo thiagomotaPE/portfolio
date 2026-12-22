@@ -19,6 +19,12 @@
         "resume2": " make a difference",
         "resume3": ". Check out my portfolio and see how I'm using technology to",
         "resume4": "transform lives",
+        "categories": {
+            "frontend": "Front-end",
+            "backend": "Back-end",
+            "databases": "Databases",
+            "tools": "Tools"
+        },
         "titleHabilities": "Skills"
     },
     "projects": {
