@@ -8,16 +8,16 @@
           "icon": "angular"
         },
         {
-          "name": "React",
+          "name": "Next.js",
+          "icon": "nextjs"
+        },
+        {
+          "name": "React Native",
           "icon": "react"
         },
         {
           "name": "TypeScript",
           "icon": "typescript"
-        },
-        {
-          "name": "JavaScript",
-          "icon": "javascript"
         }
       ]
     },
@@ -25,26 +25,55 @@
       "category": "backend",
       "items": [
         {
-          "name": "NestJS",
-          "icon": "nestjs"
-        },
-        {
-          "name": "Node.js",
-          "icon": "nodejs"
-        },
-        {
           "name": "Spring Boot",
           "icon": "spring"
         },
         {
           "name": "Java",
           "icon": "java"
+        },
+        {
+          "name": "NestJS",
+          "icon": "nestjs"
+        },
+        {
+          "name": "Node.js",
+          "icon": "nodejs"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "items": [
+        {
+          "name": "AWS",
+          "icon": "aws"
+        },
+        {
+          "name": "Azure",
+          "icon": "azure"
+        },
+        {
+          "name": "Docker",
+          "icon": "docker"
+        },
+        {
+          "name": "CI/CD",
+          "icon": "cicd"
         }
       ]
     },
     {
       "category": "databases",
       "items": [
+        {
+          "name": "PostgreSQL",
+          "icon": "postgresql"
+        },
+        {
+          "name": "SQL Server",
+          "icon": "sqlserver"
+        },
         {
           "name": "MySQL",
           "icon": "mysql"
@@ -60,15 +89,45 @@
       ]
     },
     {
+      "category": "ai",
+      "items": [
+        {
+          "name": "Codex",
+          "icon": "codex"
+        },
+        {
+          "name": "Claude",
+          "icon": "claude"
+        },
+        {
+          "name": "GitHub Copilot",
+          "icon": "copilot"
+        }
+      ]
+    },
+    {
+      "category": "architecture",
+      "items": [
+        {
+          "name": "microservices",
+          "icon": "microservices"
+        },
+        {
+          "name": "monolith",
+          "icon": "monolith"
+        },
+        {
+          "name": "hexagonal",
+          "icon": "hexagonal"
+        }
+      ]
+    },
+    {
       "category": "tools",
       "items": [
         {
           "name": "Git",
           "icon": "git"
-        },
-        {
-          "name": "Docker",
-          "icon": "docker"
         },
         {
           "name": "Insomnia",

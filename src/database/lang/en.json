@@ -12,11 +12,9 @@
     "button": "Download CV",
     "buttonTitle": "Download CV",
     "roles": [
-      "Software developer",
-      "Full stack developer",
-      "Web developer",
-      "Freelance developer",
-      "Game developer"
+      "Software engineer",
+      "AI developer",
+      "Full-stack developer"
     ],
     "projects": "View projects",
     "changeColor": "Change code color",
@@ -33,7 +31,15 @@
       "frontend": "Front-end",
       "backend": "Back-end",
       "databases": "Databases",
-      "tools": "Tools"
+      "tools": "Tools",
+      "architecture": "Architecture",
+      "cloud": "Cloud & DevOps",
+      "ai": "Artificial Intelligence"
+    },
+    "skillNames": {
+      "microservices": "Microservices",
+      "monolith": "Monolith",
+      "hexagonal": "Hexagonal architecture"
     },
     "titleHabilities": "Skills"
   },

@@ -13,17 +13,24 @@ describe('ResumeComponent', () => {
       fixture.detectChanges();
       const root: HTMLElement = fixture.nativeElement;
       const headings = Array.from(root.querySelectorAll('h2,h3,h4'), h => h.textContent?.trim());
-      expect(headings).toEqual([texts.title, texts.titleHabilities, 'Front-end', 'Back-end', database, tools]);
+      expect(headings).toEqual([texts.title, texts.titleHabilities, 'Front-end', 'Back-end',
+        texts.categories.cloud, database,
+        ...(texts === pt.about ? ['Inteligência Artificial', 'Arquitetura'] : ['Artificial Intelligence', 'Architecture']),
+        tools]);
       expect(root.textContent).toContain(texts.catchphrase);
       const groups = Array.from(root.querySelectorAll('ul'), list =>
         Array.from(list.querySelectorAll('li'), item => item.textContent?.trim()));
       expect(groups).toEqual([
-        ['Angular', 'React', 'TypeScript', 'JavaScript'],
-        ['NestJS', 'Node.js', 'Spring Boot', 'Java'],
-        ['MySQL', 'PL/SQL', 'SQLite'],
-        ['Git', 'Docker', 'Insomnia', 'Figma'],
+        ['Angular', 'Next.js', 'React Native', 'TypeScript'],
+        ['Spring Boot', 'Java', 'NestJS', 'Node.js'],
+        ['AWS', 'Azure', 'Docker', 'CI/CD'],
+        ['PostgreSQL', 'SQL Server', 'MySQL', 'PL/SQL', 'SQLite'],
+        ['Codex', 'Claude', 'GitHub Copilot'],
+        texts === pt.about ? ['Microsserviços', 'Monolito', 'Arquitetura hexagonal']
+          : ['Microservices', 'Monolith', 'Hexagonal architecture'],
+        ['Git', 'Insomnia', 'Figma'],
       ]);
-      expect(root.querySelectorAll('li img[alt=""]').length).toBe(15);
+      expect(root.querySelectorAll('li img[alt=""]').length).toBe(26);
     });
   }
 });

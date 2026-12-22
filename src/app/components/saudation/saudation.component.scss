@@ -29,7 +29,7 @@ li::before {
     li {
         grid-area: 1 / 1;
         clip-path: inset(0 100% 0 0);
-        animation: type 30s steps(25) calc(var(--index) * 6s - 1.5s) infinite;
+        animation: type 18s steps(25) calc(var(--index) * 6s - 1.5s) infinite;
     }
 
     @media (max-width: 680px) {
@@ -38,6 +38,6 @@ li::before {
 }
 
 @keyframes type {
-    0%, 20%, 100% { clip-path: inset(0 100% 0 0); }
-    5%, 17% { clip-path: inset(0); }
+    0%, 33.333%, 100% { clip-path: inset(0 100% 0 0); }
+    8.333%, 28.333% { clip-path: inset(0); }
 }

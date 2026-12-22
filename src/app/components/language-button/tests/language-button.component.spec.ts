@@ -35,7 +35,7 @@ describe('Language preference', () => {
     expect(description()).toContain('projetos');
     expect(button.textContent?.trim()).toBe('pt-br');
     button.click();
-    expect(document.title).toContain('Software developer');
+    expect(document.title).toContain('Software engineer');
     expect(description()).toContain('projects');
     expect(document.documentElement.lang).toBe('en-us');
     TestBed.resetTestingModule();

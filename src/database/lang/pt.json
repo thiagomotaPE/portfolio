@@ -12,11 +12,9 @@
     "button": "Baixar currículo",
     "buttonTitle": "Baixar currículo",
     "roles": [
-      "Desenvolvedor de software",
-      "Desenvolvedor full stack",
-      "Desenvolvedor web",
-      "Desenvolvedor freelancer",
-      "Desenvolvedor de jogos"
+      "Engenheiro de software",
+      "Desenvolvedor de IA",
+      "Desenvolvedor full stack"
     ],
     "projects": "Ver projetos",
     "changeColor": "Mudar cor do código",
@@ -33,7 +31,15 @@
       "frontend": "Front-end",
       "backend": "Back-end",
       "databases": "Banco de dados",
-      "tools": "Ferramentas"
+      "tools": "Ferramentas",
+      "architecture": "Arquitetura",
+      "cloud": "Cloud e DevOps",
+      "ai": "Inteligência Artificial"
+    },
+    "skillNames": {
+      "microservices": "Microsserviços",
+      "monolith": "Monolito",
+      "hexagonal": "Arquitetura hexagonal"
     },
     "titleHabilities": "Habilidades"
   },

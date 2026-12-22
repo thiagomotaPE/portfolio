@@ -16,8 +16,8 @@
             <ul>
                 @for (skill of group.items; track skill.name) {
                     <li>
-                        <img src="assets/skills/{{ skill.icon }}-original.svg" width="20" height="20" alt="">
-                        {{ skill.name }}
+                        <img src="assets/skills/{{ skill.icon }}-original.svg" width="24" height="24" alt="">
+                        {{ texts.skillNames[skill.name] ?? skill.name }}
                     </li>
                 }
             </ul>

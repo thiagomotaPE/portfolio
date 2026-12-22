@@ -57,3 +57,12 @@ li {
 @media (min-width: 72rem) {
     .groups { grid-template-columns: repeat(4, 1fr); }
 }
+img { flex-shrink: 0; }
+
+img[src$="/nextjs-original.svg"],
+img[src$="/copilot-original.svg"],
+img[src$="/aws-original.svg"] {
+    filter: invert(1) hue-rotate(180deg);
+
+    :host-context(.light-theme) & { filter: none; }
+}
