@@ -1,0 +1,94 @@
+import { afterNextRender, ChangeDetectorRef, Component, DestroyRef, CUSTOM_ELEMENTS_SCHEMA, ElementRef, inject, Input, NgZone, ViewChild } from '@angular/core';
+import { register } from 'swiper/element/bundle';
+import type { SwiperContainer } from 'swiper/element';
+import { DataService } from '../../services/data/data.service';
+import { ProjectCardComponent } from './project-card.component';
+
+@Component({
+  selector: 'section[projectGallery]',
+  standalone: true,
+  imports: [ProjectCardComponent],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  templateUrl: './project-gallery.component.html',
+  styleUrl: './project-gallery.component.scss',
+  host: {
+    '(mouseenter)': 'hover = true; schedule()',
+    '(mouseleave)': 'hover = false; schedule()',
+    '(focusin)': 'focused = true; schedule()',
+    '(focusout)': 'focused = false; schedule()',
+    '(keydown.arrowright)': 'go(active + 1)',
+    '(keydown.arrowleft)': 'go(active - 1)',
+  }
+})
+export class ProjectGalleryComponent {
+  @Input({ required: true }) texts!: ProjectCardComponent['texts'] & Record<'previous' | 'next' | 'page' | 'pause' | 'play', string>;
+  @ViewChild('slider', { static: true }) gallery!: ElementRef<SwiperContainer>;
+  private readonly projects = inject(DataService).projectDetails;
+  private readonly change = inject(ChangeDetectorRef);
+  private readonly zone = inject(NgZone);
+  pages = this.group(4);
+  active = 0;
+
+  paused = false;
+  hover = false;
+  focused = false;
+  dragging = false;
+  reduced = false;
+  private timer?: number;
+  private readonly destroy = inject(DestroyRef);
+
+  constructor() {
+    afterNextRender(() => this.zone.run(() => {
+      register();
+      const element = this.gallery.nativeElement;
+      Object.assign(element, { a11y: false, spaceBetween: 24 });
+      const mobile = window.matchMedia('(max-width: 680px)');
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let size = 4;
+      const resize = () => {
+        const reference = this.active * size;
+        size = mobile.matches ? 2 : 4;
+        this.pages = this.group(size);
+        this.change.detectChanges();
+        element.swiper.update();
+        element.swiper.slideTo(Math.floor(reference / size), 0);
+        this.schedule();
+      };
+      const preference = () => {
+        this.reduced = motion.matches;
+        element.swiper.params.speed = this.reduced ? 0 : 300;
+        this.schedule();
+      };
+      element.initialize();
+      preference();
+      if (mobile.matches) resize();
+      mobile.addEventListener('change', resize);
+      motion.addEventListener('change', preference);
+      this.destroy.onDestroy(() => {
+        clearTimeout(this.timer);
+        mobile.removeEventListener('change', resize);
+        motion.removeEventListener('change', preference);
+      });
+    }));
+  }
+
+  private group(size: number) {
+    return Array.from({ length: Math.ceil(this.projects.length / size) },
+      (_, index) => this.projects.slice(index * size, (index + 1) * size));
+  }
+
+  schedule() {
+    clearTimeout(this.timer);
+    if (this.reduced || this.paused || this.focused || this.hover || this.dragging || this.pages.length < 2) return;
+    this.zone.runOutsideAngular(() => {
+      this.timer = window.setTimeout(() => this.zone.run(() => this.go(this.active + 1)), 6000);
+    });
+  }
+
+  go(index: number) {
+    if (this.pages.length > 1) {
+      this.schedule();
+      this.gallery.nativeElement.swiper.slideTo((index + this.pages.length) % this.pages.length);
+    }
+  }
+}

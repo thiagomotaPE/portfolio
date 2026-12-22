@@ -28,6 +28,11 @@
         "titleHabilities": "Skills"
     },
     "projects": {
+        "previous": "Previous",
+        "next": "Next",
+        "page": "Page",
+        "pause": "Pause autoplay",
+        "play": "Resume autoplay",
         "icon1Title": "Project repository",
         "icon2Title": "Project deploy"
     },

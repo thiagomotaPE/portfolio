@@ -27,34 +27,6 @@
 }
 
 
-.projects {
-    min-width: 0;
-    --swiper-pagination-color: var(--accent-text);
-    --swiper-pagination-bullet-inactive-color: var(--muted);
-
-    swiper-slide {
-        height: auto;
-        display: grid;
-        padding-bottom: 3rem;
-    }
-}
-
-.project-page {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 1fr;
-    gap: var(--card-gap);
-    align-content: center;
-
-    @media (max-width: 680px) {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    &:has(> :last-child:nth-child(-n+2)) {
-        align-self: center;
-    }
-}
-
 .experience {
     display: flex;
     flex-direction: column;
