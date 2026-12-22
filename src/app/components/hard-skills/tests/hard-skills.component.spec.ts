@@ -1,19 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { HardSkillsComponent } from '../hard-skill.component';
+import { HardSkillComponent } from '../hard-skill.component';
 
-describe('HardSkillsComponent', () => {
-  let component: HardSkillsComponent;
-  let fixture: ComponentFixture<HardSkillsComponent>;
+describe('HardSkillComponent', () => {
+  let component: HardSkillComponent;
+  let fixture: ComponentFixture<HardSkillComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HardSkillsComponent]
+      imports: [HardSkillComponent]
     })
     .compileComponents();
     
-    fixture = TestBed.createComponent(HardSkillsComponent);
+    fixture = TestBed.createComponent(HardSkillComponent);
     component = fixture.componentInstance;
+    component.skills = [];
     fixture.detectChanges();
   });
 
