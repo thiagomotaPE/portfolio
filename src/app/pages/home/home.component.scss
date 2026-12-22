@@ -1,106 +1,42 @@
 .home {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: var(--card-gap);
+    padding-block: clamp(32px, 8vw, 112px) var(--space-6);
 
     .saudation {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-
-        .saudation-content {
-            margin-top: 15%;
-        }
-        .download-cv {
-            margin: 25px 0px;
-        }
-        .social-midias {
-            margin-top: 40px;
-        }
-    }  
-    .avatar {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        margin-top: 50px;
-    }  
-}
-
-
-.projects {
-    min-width: 0;
-    --swiper-pagination-color: var(--accent-text);
-    --swiper-pagination-bullet-inactive-color: var(--muted);
-
-    swiper-slide {
-        height: auto;
         display: grid;
-        padding-bottom: 3rem;
+        gap: var(--space-6);
     }
-}
 
-.project-page {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 1fr;
-    gap: var(--card-gap);
-    align-content: center;
+    .avatar {
+        width: min(100%, 430px);
+        justify-self: center;
+    }
 
     @media (max-width: 680px) {
         grid-template-columns: minmax(0, 1fr);
-    }
-
-    &:has(> :last-child:nth-child(-n+2)) {
-        align-self: center;
-    }
-}
-
-/* Regras para telas menores (celulares) */
-@media screen and (max-width: 680px) {
-    .home {
-        flex-direction: column;
         text-align: center;
+        padding-block: var(--space-5);
 
-        .saudation {
-            .saudation-content {
-                margin-top: 10%;
-            }
-            .social-midias {
-                margin-top: 0px;
-                margin: 4% 15%;
-            }
-        }
         .avatar {
-            margin-top: 0px;
+            grid-row: 1;
+            width: min(58vw, 225px);
         }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .saudation > div, .avatar {
+            animation: enter var(--motion-entry) ease-out backwards;
+        }
+
+        .avatar { animation-delay: 60ms; }
+        .download-cv { animation-delay: 120ms; }
+        .social-midias { animation-delay: 180ms; }
     }
 }
 
-/* Regras para telas médias (tablets) */
-@media screen and (min-width: 681px) and (max-width: 1000px) {
-    .home {
-        justify-content: start;
-        flex-direction: column;
-        .saudation {
-            .saudation-content {
-                margin-top: 20%;
-            }
-            .download-cv {
-                margin-left: 8%;
-            }
-            .social-midias {
-                margin-top: 30px;
-                margin-left: 8%;
-            }
-        } 
-        .avatar {
-            flex-direction: row;
-            justify-content: end;
-            margin-top: -10%;
-            margin-right: 0%;
-        } 
-    }
+@keyframes enter {
+    from { opacity: .3; transform: translateY(16px); }
 }
-
-/* Regras para telas grandes (monitores) */
-@media screen and (min-width: 1025px) {}

@@ -1,4 +1,4 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { SaudationComponent } from '../../components/saudation/saudation.component';
 import { RouterModule } from '@angular/router';
 import { SocialMidiasComponent } from '../../components/social-midias/social-midias.component';
@@ -7,7 +7,7 @@ import { AvatarComponent } from '../../components/avatar/avatar.component';
 import { FooterComponent } from '../../components/footer/footer.component';
 import { ResumeComponent } from '../../components/resume/resume.component';
 import { OptionsWindowComponent } from '../../components/options-window/options-window.component';
-import { ProjectCardComponent } from '../../components/project-card/project-card.component';
+import { ProjectGalleryComponent } from '../../components/project-card/project-gallery.component';
 import { LoadComponent } from '../../components/load/load.component';
 import { DataService } from '../../services/data/data.service';
 import { Subscription } from 'rxjs';
@@ -27,35 +27,23 @@ import { Subscription } from 'rxjs';
         FooterComponent,
         ResumeComponent,
         OptionsWindowComponent,
-        ProjectCardComponent,
+        ProjectGalleryComponent,
     ],
-    schemas: [CUSTOM_ELEMENTS_SCHEMA],//swiper
 })
 export class HomeComponent implements OnInit, OnDestroy {
     texts: any;
     mySkills!: any;
-    projectPages: DataService['projectDetails'][] = [];
-    private readonly mobile = typeof window !== 'undefined' ? window.matchMedia('(max-width: 680px)') : null;
-    private readonly groupProjects = () => {
-        const size = this.mobile?.matches ? 2 : 4;
-        const projects = this.dataService.projectDetails;
-        this.projectPages = Array.from({ length: Math.ceil(projects.length / size) },
-            (_, index) => projects.slice(index * size, (index + 1) * size));
-    };
     private subscription: Subscription = new Subscription();
 
     constructor(private dataService: DataService) {}
 
     ngOnInit(): void {
         this.mySkills = this.dataService.mySkills;
-        this.groupProjects();
-        this.mobile?.addEventListener('change', this.groupProjects);
         this.subscription = this.dataService.texts$.subscribe(texts => {
             this.texts = texts;
         });
     }
     ngOnDestroy(): void {
-        this.mobile?.removeEventListener('change', this.groupProjects);
         this.subscription.unsubscribe();
     }
 }
