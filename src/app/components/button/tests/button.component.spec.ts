@@ -11,7 +11,7 @@ describe('ButtonComponent', () => {
     const [projects, resume] = Array.from(root.querySelectorAll('a'));
     expect(projects.hash).toBe('#projects');
     expect(projects.textContent?.trim()).toBe('Ver projetos');
-    expect(resume.href).toContain('drive.google.com/file/d/1k0IQ3sa6tKDWSkkStKP1q6DeF4MTVWwr/');
+    expect(resume.href).toContain('drive.google.com/file/d/1ItB3aNhOlazVGSseCh1kQWHmdkvOzkEV/');
     expect(resume.target).toBe('_blank');
   });
 });
