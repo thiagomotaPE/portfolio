@@ -8,27 +8,24 @@ import { FooterComponent } from '../../components/footer/footer.component';
 import { ResumeComponent } from '../../components/resume/resume.component';
 import { OptionsWindowComponent } from '../../components/options-window/options-window.component';
 import { ProjectGalleryComponent } from '../../components/project-card/project-gallery.component';
-import { LoadComponent } from '../../components/load/load.component';
 import { DataService } from '../../services/data/data.service';
 import { Subscription } from 'rxjs';
 
 @Component({
-  selector: 'app-home',
-  standalone: true,
-  templateUrl: './home.component.html',
-  styleUrl: './home.component.scss',
-  imports: [
-    RouterModule,
-    LoadComponent,
-    SaudationComponent,
-    SocialMidiasComponent,
-    ButtonComponent,
-    AvatarComponent,
-    FooterComponent,
-    ResumeComponent,
-    OptionsWindowComponent,
-    ProjectGalleryComponent,
-  ],
+    selector: 'app-home',
+    templateUrl: './home.component.html',
+    styleUrl: './home.component.scss',
+    imports: [
+        RouterModule,
+        SaudationComponent,
+        SocialMidiasComponent,
+        ButtonComponent,
+        AvatarComponent,
+        FooterComponent,
+        ResumeComponent,
+        OptionsWindowComponent,
+        ProjectGalleryComponent,
+    ]
 })
 export class HomeComponent implements OnInit, OnDestroy {
   texts: any;
