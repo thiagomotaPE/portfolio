@@ -1,10 +1,12 @@
 {
   "description": "Conheça os projetos, as tecnologias e a trajetória profissional de Thiago Mota. Consulte o currículo e entre em contato.",
   "header": {
-    "option1": "Início",
-    "option2": "Sobre",
-    "option3": "Projetos",
-    "option4": "Experiência",
+    "home": "Início",
+    "about": "Sobre mim",
+    "skills": "Habilidades",
+    "projects": "Projetos",
+    "experience": "Experiência",
+    "contact": "Contato",
     "themeTitle": "Mudar tema"
   },
   "home": {
