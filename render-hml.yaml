@@ -12,6 +12,16 @@ services:
         value: "24.12.0"
       - key: SKIP_INSTALL_DEPS
         value: "true"
+    headers:
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
     routes:
       - type: rewrite
         source: /load
