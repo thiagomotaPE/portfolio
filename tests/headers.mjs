@@ -6,6 +6,7 @@ if (!['localhost', '127.0.0.1', '[::1]'].includes(base.hostname)) {
 }
 
 const expected = {
+  'content-security-policy': "default-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'",
   'referrer-policy': 'strict-origin-when-cross-origin',
   'x-content-type-options': 'nosniff',
   'x-frame-options': 'DENY',
