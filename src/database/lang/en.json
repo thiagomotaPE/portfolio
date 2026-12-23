@@ -56,7 +56,28 @@
     "windowOption": "Experience",
     "option1": "Work",
     "option2": "Study",
-    "present": "present"
+    "present": "present",
+    "roles": {
+      "Engenheiro de Software": "Software Engineer",
+      "Desenvolvedor de Software Pleno": "Mid-Level Software Developer",
+      "Desenvolvedor de Software Júnior": "Junior Software Developer",
+      "Estagiário em Desenvolvimento Full Stack": "Full-Stack Developer Intern",
+      "Estagiário em Desenvolvimento RPA": "RPA Developer Intern"
+    },
+    "skills": {
+      "Microsserviços": "Microservices",
+      "Arquitetura Hexagonal": "Hexagonal Architecture",
+      "Suporte à produção": "Production Support",
+      "Integração de sistemas": "Systems Integration",
+      "Testes de performance": "Performance Testing",
+      "Tratamento de exceções": "Exception Handling",
+      "Comunicação": "Communication",
+      "Lógica de programação": "Programming Logic",
+      "Algoritmos": "Algorithms",
+      "Estrutura de dados": "Data Structures",
+      "POO": "OOP",
+      "Responsividade": "Responsive Design"
+    }
   },
   "footer": {
     "contact": "Contact",

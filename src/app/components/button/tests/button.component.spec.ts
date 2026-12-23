@@ -1,3 +1,5 @@
+/// <reference types="jasmine" />
+
 import { TestBed } from '@angular/core/testing';
 import { ButtonComponent } from '../button.component';
 import pt from '../../../../database/lang/pt.json';

@@ -4,15 +4,15 @@
             – {{ details.finalDate === 'presente' ? present : details.finalDate.slice(-7) }}
         }
     </p>
-    <h3>{{ details.name }}</h3>
+    <h3>{{ title }}</h3>
     <strong>{{ details.companyName }}</strong>
     <div>
         @for (skill of details.tecnologies; track $index) {
-            <span>{{ skill.name }}</span>
+            <span>{{ skills[skill.name] ?? skill.name }}</span>
         }
     </div>
     <a [href]="details.link" target="_blank" rel="noopener noreferrer"
-       [attr.aria-label]="(linkedIn ? 'LinkedIn' : details.companyName) + ' · ' + details.name">
+       [attr.aria-label]="(linkedIn ? 'LinkedIn' : details.companyName) + ' · ' + title">
         <i [class]="linkedIn ? 'fa-brands fa-linkedin' : 'fa-solid fa-certificate'" aria-hidden="true"></i>
         {{ linkedIn ? 'LinkedIn' : details.companyName }}
     </a>

@@ -56,7 +56,9 @@
     "windowOption": "Experiência",
     "option1": "Trabalho",
     "option2": "Estudo",
-    "present": "presente"
+    "present": "presente",
+    "roles": {},
+    "skills": {}
   },
   "footer": {
     "contact": "Contato",
