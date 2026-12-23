@@ -33,7 +33,7 @@ describe('About on the home page', () => {
       fixture.detectChanges();
       const about = (fixture.nativeElement as HTMLElement).querySelector('#about')!;
       const read = (el: Element) => el.textContent!.trim().replace(/\s+/g, ' ');
-      expect(Array.from(about.querySelectorAll('h2,h3:first-child,p'), read)).toEqual(content[language]);
+      expect(Array.from(about.querySelectorAll('h2,h3,p'), read)).toEqual(content[language]);
       expect(Array.from(about.querySelectorAll('strong'), read)).toEqual(language === 'pt-br'
         ? ['fazer a diferença', 'transformar vidas']
         : ['make a difference', 'transform lives']);

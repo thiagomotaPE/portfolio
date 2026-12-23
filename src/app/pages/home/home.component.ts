@@ -32,7 +32,7 @@ import { Subscription } from 'rxjs';
 })
 export class HomeComponent implements OnInit, OnDestroy {
   texts: any;
-  mySkills!: any;
+  mySkills!: DataService['mySkills'];
   private subscription: Subscription = new Subscription();
 
   private observer?: IntersectionObserver;
@@ -74,4 +74,4 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.observer?.disconnect();
     this.subscription.unsubscribe();
   }
-}
+}
