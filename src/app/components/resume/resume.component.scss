@@ -1,4 +1,4 @@
-.mission, .groups {
+.about-content, .groups {
     display: grid;
     gap: var(--card-gap);
 }
@@ -14,7 +14,8 @@ h2, h3 {
     overflow-wrap: anywhere;
 }
 
-.description {
+.about-content p:not(.statement) {
+    margin-top: var(--space-4);
     color: var(--muted);
     font-size: 1.125rem;
     line-height: 1.7;
@@ -22,7 +23,7 @@ h2, h3 {
 
 strong { color: var(--lettersColor); }
 
-h3 { margin-block: var(--space-10) var(--space-5); }
+h3:not(.about-content h3) { margin-block: var(--space-10) var(--space-5); }
 
 ul {
     display: flex;
@@ -47,9 +48,8 @@ li {
 }
 
 @media (min-width: 52rem) {
-    .mission {
+    .about-content {
         grid-template-columns: repeat(2, 1fr);
-        align-items: center;
         gap: var(--space-12);
     }
 }

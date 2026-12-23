@@ -21,6 +21,12 @@
     "avatarAlt": "Avatar estilo pixar de Thiago Mota"
   },
   "about": {
+    "heading": "Sobre mim",
+    "introduction": [
+      "Sou Thiago Mota, engenheiro de software com experiência em desenvolvimento full stack e inteligência artificial.",
+      "Acredito que a tecnologia deve simplificar processos, resolver problemas reais e criar oportunidades de crescimento. Hoje, direciono também minha experiência para ajudar pequenas e médias empresas a transformar suas necessidades em soluções digitais.",
+      "Tenho interesse especial por arquitetura de software, boas práticas de desenvolvimento e pela construção de soluções que sejam simples, eficientes e sustentáveis. Estou em constante evolução, explorando novas tecnologias e buscando aprimorar a forma como desenvolvo software."
+    ],
     "title": "Qual é a minha missão?",
     "catchphrase": "impactar positivamente a vida das pessoas através da tecnologia",
     "resume1": " Minha jornada como desenvolvedor é mais do que uma carreira; é uma busca constante por maneiras de",
