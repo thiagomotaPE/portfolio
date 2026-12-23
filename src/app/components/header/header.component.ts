@@ -33,7 +33,15 @@ export class HeaderComponent {
       const id = location.hash.slice(1);
       if (this.sections.includes(id)) {
         this.select(id);
-        document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+        const target = document.getElementById(id);
+        target?.scrollIntoView({ behavior: 'instant' });
+        // Fonts and the mobile gallery can change section heights after hydration.
+        document.fonts.ready.then(() => requestAnimationFrame(() => {
+          if (target && document.activeElement === target && location.hash === '#' + id) {
+            target.scrollIntoView({ behavior: 'instant' });
+            this.updateScrollState();
+          }
+        }));
       }
       this.updateScrollState();
     });

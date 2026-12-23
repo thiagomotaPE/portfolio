@@ -49,8 +49,10 @@ export class HomeComponent implements OnInit, OnDestroy {
           if (section.matches(':target, :focus-within')) continue;
           if (matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
 
+          // Translating the footer temporarily extends the page past its scroll limit.
+          const transform = section.matches('app-footer') ? 'none' : 'translateY(16px)';
           const entryAnimation = section.animate([
-            { opacity: .3, transform: 'translateY(16px)' },
+            { opacity: .3, transform },
             { opacity: 1, transform: 'none' }
           ], { duration: 500, easing: 'ease-out' });
           const cancel = () => entryAnimation.cancel();
