@@ -271,11 +271,76 @@
   "workExperiences": [
     {
       "id": 1,
-      "name": "Desenvolvedor Junior",
+      "name": "Engenheiro de Software",
       "link": "https://www.linkedin.com/in/thiagomotape/details/experience/",
-      "companyName": "MV Informatica",
-      "inicialDate": "01/07/2023",
+      "companyName": "Capgemini",
+      "inicialDate": "05/2026",
       "finalDate": "presente",
+      "tecnologies": [
+        {
+          "name": "Java 17+"
+        },
+        {
+          "name": "Spring Boot"
+        },
+        {
+          "name": "Angular 18+"
+        },
+        {
+          "name": "TypeScript"
+        },
+        {
+          "name": "SQL Server"
+        },
+        {
+          "name": "Docker"
+        },
+        {
+          "name": "Microsserviços"
+        },
+        {
+          "name": "Arquitetura Hexagonal"
+        },
+        {
+          "name": "SDD"
+        },
+        {
+          "name": "GitHub Copilot"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Desenvolvedor de Software Pleno",
+      "link": "https://www.linkedin.com/in/thiagomotape/details/experience/",
+      "companyName": "MV",
+      "inicialDate": "09/2025",
+      "finalDate": "05/2026",
+      "tecnologies": [
+        {
+          "name": "Java"
+        },
+        {
+          "name": "PL/SQL"
+        },
+        {
+          "name": "Oracle"
+        },
+        {
+          "name": "SoulMV"
+        },
+        {
+          "name": "Suporte à produção"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Desenvolvedor de Software Júnior",
+      "link": "https://www.linkedin.com/in/thiagomotape/details/experience/",
+      "companyName": "MV",
+      "inicialDate": "07/2024",
+      "finalDate": "09/2025",
       "tecnologies": [
         {
           "name": "Java"
@@ -287,35 +352,35 @@
           "name": "XML"
         },
         {
+          "name": "XSLT"
+        },
+        {
           "name": "Tomcat"
         },
         {
-          "name": "Git"
+          "name": "Web Services"
         },
         {
           "name": "Integração de sistemas"
-        },
-        {
-          "name": "Webservices"
         }
       ]
     },
     {
-      "id": 2,
-      "name": "Estagio em desenvolvimento web",
+      "id": 4,
+      "name": "Estagiário em Desenvolvimento Full Stack",
       "link": "https://www.linkedin.com/in/thiagomotape/details/experience/",
       "companyName": "Techno Ok",
-      "inicialDate": "01/12/2023",
-      "finalDate": "presente",
+      "inicialDate": "12/2023",
+      "finalDate": "06/2024",
       "tecnologies": [
         {
-          "name": "Nest.Js"
+          "name": "NestJS"
         },
         {
           "name": "Angular"
         },
         {
-          "name": "Typescript"
+          "name": "TypeScript"
         },
         {
           "name": "Docker"
@@ -324,45 +389,26 @@
           "name": "TypeORM"
         },
         {
-          "name": "MySql"
+          "name": "MySQL"
         }
       ]
     },
     {
-      "id": 3,
-      "name": "Estagio em desenvolvimento RPA",
+      "id": 5,
+      "name": "Estagiário em Desenvolvimento RPA",
       "link": "https://www.linkedin.com/in/thiagomotape/details/experience/",
       "companyName": "Rede Damas Educacional",
-      "inicialDate": "02/05/2023",
-      "finalDate": "31/11/2023",
+      "inicialDate": "05/2023",
+      "finalDate": "11/2023",
       "tecnologies": [
         {
-          "name": "IBM RPA STUDIO"
+          "name": "IBM RPA Studio"
         },
         {
           "name": "TOTVS RM"
         },
         {
           "name": "Backoffice"
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "name": "Atendente de Loja",
-      "link": "https://www.linkedin.com/in/thiagomotape/details/experience/",
-      "companyName": "Nene Mota doces e salgados",
-      "inicialDate": "01/12/2023",
-      "finalDate": "01/12/2023",
-      "tecnologies": [
-        {
-          "name": "Comunicação"
-        },
-        {
-          "name": "Proatividade"
-        },
-        {
-          "name": "Satisfação do cliente"
         }
       ]
     }
