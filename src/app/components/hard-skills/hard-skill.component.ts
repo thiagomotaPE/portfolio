@@ -1,9 +1,9 @@
-import { CommonModule } from '@angular/common';
+
 import { Component, Input } from '@angular/core';
 
 @Component({
     selector: 'app-hard-skill',
-    imports: [CommonModule],
+    imports: [],
     templateUrl: './hard-skill.component.html',
     styleUrl: './hard-skill.component.scss'
 })
