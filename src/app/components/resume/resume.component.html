@@ -1,9 +1,15 @@
-<div class="mission">
+<div class="about-content">
     <div>
-        <h2>{{ texts.title }}</h2>
-        <p class="statement">{{ texts.catchphrase }}</p>
+        <h2 id="about-heading">{{ texts.heading }}</h2>
+        @for (paragraph of texts.introduction; track paragraph) {
+            <p>{{ paragraph }}</p>
+        }
     </div>
-    <p class="description">
-        {{ texts.resume1 }} <strong>{{ texts.resume2 }}</strong>{{ texts.resume3 }} <strong>{{ texts.resume4 }}</strong>.
-    </p>
+    <div>
+        <h3>{{ texts.title }}</h3>
+        <p class="statement">{{ texts.catchphrase }}</p>
+        <p>
+            {{ texts.resume1 }} <strong>{{ texts.resume2 }}</strong>{{ texts.resume3 }} <strong>{{ texts.resume4 }}</strong>.
+        </p>
+    </div>
 </div>

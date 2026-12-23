@@ -1,9 +1,9 @@
-.mission {
+.about-content {
     display: grid;
     gap: var(--card-gap);
 }
 
-h2 {
+h2, h3 {
     color: var(--accent-text);
     font: 400 2rem/1.15 var(--firstFont);
 }
@@ -14,7 +14,8 @@ h2 {
     overflow-wrap: anywhere;
 }
 
-.description {
+.about-content p:not(.statement) {
+    margin-top: var(--space-4);
     color: var(--muted);
     font-size: 1.125rem;
     line-height: 1.7;
@@ -23,9 +24,8 @@ h2 {
 strong { color: var(--lettersColor); }
 
 @media (min-width: 52rem) {
-    .mission {
+    .about-content {
         grid-template-columns: repeat(2, 1fr);
-        align-items: center;
         gap: var(--space-12);
     }
 }
