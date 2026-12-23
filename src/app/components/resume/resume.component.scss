@@ -1,4 +1,4 @@
-.mission, .groups {
+.about-content {
     display: grid;
     gap: var(--card-gap);
 }
@@ -14,7 +14,8 @@ h2, h3 {
     overflow-wrap: anywhere;
 }
 
-.description {
+.about-content p:not(.statement) {
+    margin-top: var(--space-4);
     color: var(--muted);
     font-size: 1.125rem;
     line-height: 1.7;
@@ -22,47 +23,9 @@ h2, h3 {
 
 strong { color: var(--lettersColor); }
 
-h3 { margin-block: var(--space-10) var(--space-5); }
-
-ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin-top: var(--space-3);
-    list-style: none;
-}
-
-li {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-2) var(--space-3);
-    border-radius: var(--radius-tag);
-    background: var(--backgroundColor2);
-    font-size: .9375rem;
-}
-
-@media (min-width: 40rem) {
-    .groups { grid-template-columns: repeat(2, 1fr); }
-}
-
 @media (min-width: 52rem) {
-    .mission {
+    .about-content {
         grid-template-columns: repeat(2, 1fr);
-        align-items: center;
         gap: var(--space-12);
     }
-}
-
-@media (min-width: 72rem) {
-    .groups { grid-template-columns: repeat(4, 1fr); }
-}
-img { flex-shrink: 0; }
-
-img[src$="/nextjs-original.svg"],
-img[src$="/copilot-original.svg"],
-img[src$="/aws-original.svg"] {
-    filter: invert(1) hue-rotate(180deg);
-
-    :host-context(.light-theme) & { filter: none; }
 }

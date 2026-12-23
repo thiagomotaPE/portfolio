@@ -49,12 +49,13 @@ button {
 
 nav {
   display: flex;
-  gap: clamp(20px, 3vw, 48px);
+  gap: clamp(16px, 2vw, 32px);
 }
 
 nav a {
   position: relative;
   padding-block: 8px;
+  white-space: nowrap;
 
   &::after {
     content: '';
@@ -79,7 +80,7 @@ nav a {
   }
 }
 
-@media (max-width: 800px) {
+@media (max-width: 1024px) {
   header.scrolled { padding-inline: 12px 4px; }
   .logo, header.scrolled .logo { font-size: 32px; }
   .settings { gap: 4px; }

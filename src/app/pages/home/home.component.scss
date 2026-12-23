@@ -52,3 +52,45 @@ h2 {
     margin-bottom: var(--space-8);
     font: 400 clamp(2.5rem, 6vw, 4rem)/1 var(--firstFont);
 }
+
+.groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--card-gap);
+    overflow-wrap: anywhere;
+
+    > div {
+        padding: var(--space-5);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-card);
+    }
+}
+
+ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    list-style: none;
+}
+
+li {
+    display: flex;
+    max-width: 100%;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-tag);
+    background: var(--backgroundColor2);
+    font-size: .9375rem;
+}
+
+img { flex-shrink: 0; }
+
+img[src$="/nextjs-original.svg"],
+img[src$="/copilot-original.svg"],
+img[src$="/aws-original.svg"] {
+    filter: invert(1) hue-rotate(180deg);
+
+    :host-context(.light-theme) & { filter: none; }
+}

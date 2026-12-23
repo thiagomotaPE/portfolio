@@ -16,12 +16,31 @@
         </div>
     </section>
 
-    <section class="about" id="about">
-        <app-resume [texts]="texts.about" [skills]="mySkills"></app-resume>
+    <section class="about" id="about" aria-labelledby="about-heading">
+        <app-resume [texts]="texts.about"></app-resume>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-heading">
+        <h2 id="skills-heading">{{ texts.skills.heading }}</h2>
+        <div class="groups">
+            @for (group of mySkills; track group.category) {
+                <div>
+                    <h3>{{ texts.skills.categories[group.category] }}</h3>
+                    <ul>
+                        @for (skill of group.items; track skill.name) {
+                            <li>
+                                <img src="assets/skills/{{ skill.icon }}-original.svg" width="24" height="24" alt="">
+                                {{ texts.skills.skillNames[skill.name] ?? skill.name }}
+                            </li>
+                        }
+                    </ul>
+                </div>
+            }
+        </div>
     </section>
 
     <section id="projects" projectGallery [texts]="texts.projects" aria-labelledby="projects-heading">
-        <h2 id="projects-heading">{{ texts.header.option3 }}</h2>
+        <h2 id="projects-heading">{{ texts.header.projects }}</h2>
     </section>
 
     <section class="experience" id="experience">
