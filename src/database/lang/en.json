@@ -34,7 +34,10 @@
     "resume1": " My journey as a developer is more than a career; it's a constant search for ways to",
     "resume2": " make a difference",
     "resume3": ". Check out my portfolio and see how I'm using technology to",
-    "resume4": "transform lives",
+    "resume4": "transform lives"
+  },
+  "skills": {
+    "heading": "Skills",
     "categories": {
       "frontend": "Front-end",
       "backend": "Back-end",
@@ -48,8 +51,7 @@
       "microservices": "Microservices",
       "monolith": "Monolith",
       "hexagonal": "Hexagonal architecture"
-    },
-    "titleHabilities": "Skills"
+    }
   },
   "projects": {
     "previous": "Previous",

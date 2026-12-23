@@ -34,7 +34,10 @@
     "resume1": " Minha jornada como desenvolvedor é mais do que uma carreira; é uma busca constante por maneiras de",
     "resume2": "  fazer a diferença",
     "resume3": ". Confira meu portfólio e veja como estou utilizando a tecnologia para",
-    "resume4": " transformar vidas",
+    "resume4": " transformar vidas"
+  },
+  "skills": {
+    "heading": "Habilidades",
     "categories": {
       "frontend": "Front-end",
       "backend": "Back-end",
@@ -48,8 +51,7 @@
       "microservices": "Microsserviços",
       "monolith": "Monolito",
       "hexagonal": "Arquitetura hexagonal"
-    },
-    "titleHabilities": "Habilidades"
+    }
   },
   "projects": {
     "previous": "Anterior",
