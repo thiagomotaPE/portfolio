@@ -1,0 +1,18 @@
+# Select this path explicitly for a separate staging Blueprint.
+services:
+  - type: web
+    name: portfolio-static-hml
+    runtime: static
+    branch: hml
+    autoDeployTrigger: "off"
+    buildCommand: npm ci --include=dev && npm run build
+    staticPublishPath: ./dist/portfolio/browser
+    envVars:
+      - key: NODE_VERSION
+        value: "24.12.0"
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+    routes:
+      - type: rewrite
+        source: /load
+        destination: /load/index.html
