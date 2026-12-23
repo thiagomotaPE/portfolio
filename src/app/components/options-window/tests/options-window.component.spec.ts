@@ -11,19 +11,23 @@ describe('Experience timeline', () => {
     function render(texts: typeof pt.experience) {
       fixture.componentRef.setInput('texts', texts);
       fixture.detectChanges();
-      return Array.from(root.querySelectorAll('article'), card => {
-        const link = card.querySelector('a')!;
-        return {
-          title: card.querySelector('h3')!.textContent!,
-          period: card.querySelector('p')!.textContent!.trim().replace(/\s+/g, ' '),
-          company: card.querySelector('strong')!.textContent,
-          tags: Array.from(card.querySelectorAll('span'), tag => tag.textContent!),
-          url: link.href,
-          label: link.getAttribute('aria-label'),
-        };
-      });
+      return readCards(root);
     }
     return { root, render };
+  }
+
+  function readCards(root: HTMLElement) {
+    return Array.from(root.querySelectorAll('article'), card => {
+      const link = card.querySelector('a')!;
+      return {
+        title: card.querySelector('h3')!.textContent!,
+        period: card.querySelector('p')!.textContent!.trim().replace(/\s+/g, ' '),
+        company: card.querySelector('strong')!.textContent,
+        tags: Array.from(card.querySelectorAll('span'), tag => tag.textContent!),
+        url: link.href,
+        label: link.getAttribute('aria-label'),
+      };
+    });
   }
 
   it('switches job titles, skills and LinkedIn labels to English and back', () => {
@@ -74,11 +78,8 @@ describe('Experience timeline', () => {
     const links = () => Array.from(root.querySelectorAll('a'), a => a.href);
     expect(options[0].checked).toBeTrue();
     function expectWorkHistory() {
-      const jobs = Array.from(root.querySelectorAll('article'), card => ({
-        period: card.querySelector('p')!.textContent!.trim().replace(/\s+/g, ' '),
-        role: card.querySelector('h3')!.textContent,
-        company: card.querySelector('strong')!.textContent,
-        tags: Array.from(card.querySelectorAll('span'), tag => tag.textContent),
+      const jobs = readCards(root).map(({ period, title, company, tags }) => ({
+        period, role: title, company, tags,
       }));
       expect(jobs).toEqual([
         {
@@ -113,12 +114,8 @@ describe('Experience timeline', () => {
     const udemy = 'https://www.udemy.com/certificate/UC-b5238c84-a986-44e4-886d-908ea2fcb9cf/';
     const rocketseat = 'https://app.rocketseat.com.br/certificates/bd410e8a-c837-47f7-8c6c-f1673c230e33';
     const dio = 'https://www.dio.me/certificate/AE330857/share';
-    const courses = Array.from(root.querySelectorAll('article'), card => [
-      card.querySelector('p')!.textContent!.trim().replace(/\s+/g, ' '),
-      card.querySelector('h3')!.textContent,
-      card.querySelector('strong')!.textContent,
-      Array.from(card.querySelectorAll('span'), tag => tag.textContent),
-      card.querySelector('a')!.href,
+    const courses = readCards(root).map(({ period, title, company, tags, url }) => [
+      period, title, company, tags, url,
     ]);
     expect(courses).toEqual([
       ['06/2026', 'Arquitetura Hexagonal na Prática', 'Udemy', ['Arquitetura Hexagonal', 'Ports and Adapters', 'Kafka'], udemy],

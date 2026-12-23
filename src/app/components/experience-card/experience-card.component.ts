@@ -10,8 +10,8 @@ import type { DataService } from '../../services/data/data.service';
 export class ExperienceCardComponent {
   @Input({required: true}) details!: DataService['workExperienceDetails'][number];
   @Input() present = 'presente';
-  @Input() roles: Record<string, string> = {};
-  @Input() skills: Record<string, string> = {};
+  @Input() roles: Partial<Record<string, string>> = {};
+  @Input() skills: Partial<Record<string, string>> = {};
 
   get title() {
     return this.roles[this.details.name] ?? this.details.name;
