@@ -8,7 +8,6 @@ import { FooterComponent } from '../../components/footer/footer.component';
 import { ResumeComponent } from '../../components/resume/resume.component';
 import { OptionsWindowComponent } from '../../components/options-window/options-window.component';
 import { ProjectGalleryComponent } from '../../components/project-card/project-gallery.component';
-import { LoadComponent } from '../../components/load/load.component';
 import { DataService } from '../../services/data/data.service';
 import { Subscription } from 'rxjs';
 
@@ -18,7 +17,6 @@ import { Subscription } from 'rxjs';
     styleUrl: './home.component.scss',
     imports: [
         RouterModule,
-        LoadComponent,
         SaudationComponent,
         SocialMidiasComponent,
         ButtonComponent,

@@ -1,9 +1,7 @@
-
 import { Component, Input } from '@angular/core';
 
 @Component({
     selector: 'app-hard-skill',
-    imports: [],
     templateUrl: './hard-skill.component.html',
     styleUrl: './hard-skill.component.scss'
 })
