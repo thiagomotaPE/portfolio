@@ -19,6 +19,7 @@ export function app(): express.Express {
 
   server.use((_req, res, next) => {
     res.set({
+      'Content-Security-Policy': "default-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'",
       'Referrer-Policy': 'strict-origin-when-cross-origin',
       'X-Content-Type-Options': 'nosniff',
       'X-Frame-Options': 'DENY',
