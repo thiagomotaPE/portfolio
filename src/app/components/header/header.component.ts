@@ -13,7 +13,7 @@ import { LanguageButtonComponent } from '../language-button/language-button.comp
 export class HeaderComponent {
   @Input() texts!: Record<string, string>;
   @ViewChild('toggle') toggle!: ElementRef<HTMLButtonElement>;
-  readonly sections = ['home', 'about', 'projects', 'experience'];
+  readonly sections = ['home', 'about', 'skills', 'projects', 'experience', 'contact'];
   menuOpen = false;
   isScrolled = false;
 
@@ -32,7 +32,16 @@ export class HeaderComponent {
       this.viewportWidth = window.innerWidth;
       const id = location.hash.slice(1);
       if (this.sections.includes(id)) {
-        document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+        this.select(id);
+        const target = document.getElementById(id);
+        target?.scrollIntoView({ behavior: 'instant' });
+        // Fonts and the mobile gallery can change section heights after hydration.
+        document.fonts.ready.then(() => requestAnimationFrame(() => {
+          if (target && document.activeElement === target && location.hash === '#' + id) {
+            target.scrollIntoView({ behavior: 'instant' });
+            this.updateScrollState();
+          }
+        }));
       }
       this.updateScrollState();
     });
@@ -41,6 +50,7 @@ export class HeaderComponent {
   select(id: string) {
     this.menuOpen = false;
     focusSection(id);
+    this.active = id;
   }
 
   private viewportWidth = 0;
@@ -59,6 +69,13 @@ export class HeaderComponent {
     this.isScrolled = window.scrollY > 50;
     const bottom = window.scrollY > 0 &&
       window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+    // A short final section can share the footer's scroll position.
+    const focused = document.activeElement;
+    if (bottom && focused && this.sections.includes(focused.id) &&
+        focused.getBoundingClientRect().top >= parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) - 1) {
+      this.active = focused.id;
+      return;
+    }
     const threshold = Math.max(96, window.innerHeight * 0.25);
     this.active = 'home';
     for (const id of this.sections) {
