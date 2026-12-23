@@ -4,11 +4,10 @@ import { ThemeButtonComponent } from '../theme-button/theme-button.component';
 import { LanguageButtonComponent } from '../language-button/language-button.component';
 
 @Component({
-  selector: 'app-header',
-  standalone: true,
-  imports: [ThemeButtonComponent, LanguageButtonComponent],
-  templateUrl: './header.component.html',
-  styleUrl: './header.component.scss'
+    selector: 'app-header',
+    imports: [ThemeButtonComponent, LanguageButtonComponent],
+    templateUrl: './header.component.html',
+    styleUrl: './header.component.scss'
 })
 export class HeaderComponent {
   @Input() texts!: Record<string, string>;
