@@ -2,14 +2,46 @@ import { TestBed } from '@angular/core/testing';
 import { OptionsWindowComponent } from '../options-window.component';
 
 describe('Experience timeline', () => {
-  it('opens with four jobs and switches to eleven studies and back', () => {
+  it('opens with work and switches to studies and back', () => {
     const fixture = TestBed.createComponent(OptionsWindowComponent);
     fixture.detectChanges();
     const root: HTMLElement = fixture.nativeElement;
     const options = root.querySelectorAll('input');
     const links = () => Array.from(root.querySelectorAll('a'), a => a.href);
     expect(options[0].checked).toBeTrue();
-    expect(links()).toEqual(Array(4).fill('https://www.linkedin.com/in/thiagomotape/details/experience/'));
+    function expectWorkHistory() {
+      const jobs = Array.from(root.querySelectorAll('article'), card => ({
+        period: card.querySelector('p')!.textContent!.trim().replace(/\s+/g, ' '),
+        role: card.querySelector('h3')!.textContent,
+        company: card.querySelector('strong')!.textContent,
+        tags: Array.from(card.querySelectorAll('span'), tag => tag.textContent),
+      }));
+      expect(jobs).toEqual([
+        {
+          period: '05/2026 – presente', role: 'Engenheiro de Software', company: 'Capgemini',
+          tags: ['Java 17+', 'Spring Boot', 'Angular 18+', 'TypeScript', 'SQL Server', 'Docker',
+            'Microsserviços', 'Arquitetura Hexagonal', 'SDD', 'GitHub Copilot'],
+        },
+        {
+          period: '09/2025 – 05/2026', role: 'Desenvolvedor de Software Pleno', company: 'MV',
+          tags: ['Java', 'PL/SQL', 'Oracle', 'SoulMV', 'Suporte à produção'],
+        },
+        {
+          period: '07/2024 – 09/2025', role: 'Desenvolvedor de Software Júnior', company: 'MV',
+          tags: ['Java', 'PL/SQL', 'XML', 'XSLT', 'Tomcat', 'Web Services', 'Integração de sistemas'],
+        },
+        {
+          period: '12/2023 – 06/2024', role: 'Estagiário em Desenvolvimento Full Stack', company: 'Techno Ok',
+          tags: ['NestJS', 'Angular', 'TypeScript', 'Docker', 'TypeORM', 'MySQL'],
+        },
+        {
+          period: '05/2023 – 11/2023', role: 'Estagiário em Desenvolvimento RPA', company: 'Rede Damas Educacional',
+          tags: ['IBM RPA Studio', 'TOTVS RM', 'Backoffice'],
+        },
+      ]);
+      expect(links()).toEqual(Array(5).fill('https://www.linkedin.com/in/thiagomotape/details/experience/'));
+    }
+    expectWorkHistory();
     options[1].click();
     fixture.detectChanges();
     const linkedin = 'https://www.linkedin.com/in/thiagomotape/details/certifications/';
@@ -58,7 +90,7 @@ describe('Experience timeline', () => {
     expect(last.getBoundingClientRect().bottom).toBeLessThanOrEqual(region.getBoundingClientRect().bottom);
     options[0].click();
     fixture.detectChanges();
-    expect(links().length).toBe(4);
+    expectWorkHistory();
   });
 });
 
