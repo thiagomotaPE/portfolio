@@ -17,8 +17,19 @@ export function app(): express.Express {
   server.set('view engine', 'html');
   server.set('views', browserDistFolder);
 
-  // Example Express Rest API endpoints
-  // server.get('/api/**', (req, res) => { });
+  server.use((_req, res, next) => {
+    res.set({
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'DENY',
+    });
+    next();
+  });
+
+  // Serve the build-time metadata even when CommonEngine falls back to CSR.
+  server.get('/', (_req, res) => res.sendFile(join(browserDistFolder, 'index.html')));
+  server.get('/load', (_req, res) => res.sendFile(join(browserDistFolder, 'load/index.html')));
+
   // Serve static files from /browser
   server.get('*.*', express.static(browserDistFolder, {
     maxAge: '1y'
