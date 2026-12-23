@@ -7,20 +7,3 @@
         {{ texts.resume1 }} <strong>{{ texts.resume2 }}</strong>{{ texts.resume3 }} <strong>{{ texts.resume4 }}</strong>.
     </p>
 </div>
-
-<h3>{{ texts.titleHabilities }}</h3>
-<div class="groups">
-    @for (group of skills; track group.category) {
-        <div>
-            <h4>{{ texts.categories[group.category] }}</h4>
-            <ul>
-                @for (skill of group.items; track skill.name) {
-                    <li>
-                        <img src="assets/skills/{{ skill.icon }}-original.svg" width="24" height="24" alt="">
-                        {{ texts.skillNames[skill.name] ?? skill.name }}
-                    </li>
-                }
-            </ul>
-        </div>
-    }
-</div>
