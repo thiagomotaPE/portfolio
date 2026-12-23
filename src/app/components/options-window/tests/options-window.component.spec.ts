@@ -1,7 +1,71 @@
 import { TestBed } from '@angular/core/testing';
 import { OptionsWindowComponent } from '../options-window.component';
 
+import pt from '../../../../database/lang/pt.json';
+import en from '../../../../database/lang/en.json';
+
 describe('Experience timeline', () => {
+  function timeline() {
+    const fixture = TestBed.createComponent(OptionsWindowComponent);
+    const root: HTMLElement = fixture.nativeElement;
+    function render(texts: typeof pt.experience) {
+      fixture.componentRef.setInput('texts', texts);
+      fixture.detectChanges();
+      return Array.from(root.querySelectorAll('article'), card => {
+        const link = card.querySelector('a')!;
+        return {
+          title: card.querySelector('h3')!.textContent!,
+          period: card.querySelector('p')!.textContent!.trim().replace(/\s+/g, ' '),
+          company: card.querySelector('strong')!.textContent,
+          tags: Array.from(card.querySelectorAll('span'), tag => tag.textContent!),
+          url: link.href,
+          label: link.getAttribute('aria-label'),
+        };
+      });
+    }
+    return { root, render };
+  }
+
+  it('switches job titles, skills and LinkedIn labels to English and back', () => {
+    const { render } = timeline();
+    const jobs = render(pt.experience);
+    const titles = ['Software Engineer', 'Mid-Level Software Developer', 'Junior Software Developer',
+      'Full-Stack Developer Intern', 'RPA Developer Intern'];
+    const skills: Record<string, string> = {
+      'Microsserviços': 'Microservices', 'Arquitetura Hexagonal': 'Hexagonal Architecture',
+      'Suporte à produção': 'Production Support', 'Integração de sistemas': 'Systems Integration',
+    };
+    jobs.forEach(job => expect(job.label).toBe('LinkedIn · ' + job.title));
+    expect(render(en.experience)).toEqual(jobs.map((job, index) => ({
+      ...job, title: titles[index], label: 'LinkedIn · ' + titles[index],
+      period: job.period.replace('presente', 'present'),
+      tags: job.tags.map(tag => skills[tag] ?? tag),
+    })));
+    expect(render(pt.experience)).toEqual(jobs);
+  });
+
+  it('translates study skills and preserves course titles and certificate links', () => {
+    const { root, render } = timeline();
+    render(pt.experience);
+    root.querySelectorAll('input')[1].click();
+    const courses = render(pt.experience);
+    expect(courses.length).toBe(20);
+    for (const course of courses) {
+      const destination = course.url.includes('linkedin.com') ? 'LinkedIn' : course.company;
+      expect(course.label).toBe(destination + ' · ' + course.title);
+    }
+    const skills: Record<string, string> = {
+      'Arquitetura Hexagonal': 'Hexagonal Architecture', 'Testes de performance': 'Performance Testing',
+      'Tratamento de exceções': 'Exception Handling', 'Comunicação': 'Communication',
+      'Lógica de programação': 'Programming Logic', 'Algoritmos': 'Algorithms',
+      'Estrutura de dados': 'Data Structures', 'POO': 'OOP', 'Responsividade': 'Responsive Design',
+    };
+    expect(render(en.experience)).toEqual(courses.map(course => ({
+      ...course, tags: course.tags.map(tag => skills[tag] ?? tag),
+    })));
+    expect(render(pt.experience)).toEqual(courses);
+  });
+
   it('opens with work and switches to studies and back', () => {
     const fixture = TestBed.createComponent(OptionsWindowComponent);
     fixture.detectChanges();

@@ -12,7 +12,8 @@
      [attr.aria-label]="work ? texts.option1 : texts.option2">
     <ol>
         @for (detail of work ? data.workExperienceDetails : data.coursesExperienceDetails; track detail.id) {
-            <li><app-experience-card [details]="detail" [present]="texts.present" /></li>
+            <li><app-experience-card [details]="detail" [present]="texts.present"
+                [roles]="work ? texts.roles : {}" [skills]="texts.skills" /></li>
         }
     </ol>
 </div>
