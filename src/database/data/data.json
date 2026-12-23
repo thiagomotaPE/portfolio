@@ -369,6 +369,159 @@
   ],
   "coursesExperiences": [
     {
+      "id": 12,
+      "name": "Arquitetura Hexagonal na Prática",
+      "link": "https://www.udemy.com/certificate/UC-b5238c84-a986-44e4-886d-908ea2fcb9cf/",
+      "companyName": "Udemy",
+      "inicialDate": "06/2026",
+      "finalDate": "06/2026",
+      "tecnologies": [
+        {
+          "name": "Arquitetura Hexagonal"
+        },
+        {
+          "name": "Ports and Adapters"
+        },
+        {
+          "name": "Kafka"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "JMeter – Testes de Performance",
+      "link": "https://www.udemy.com/certificate/UC-8111169b-85fc-4fe6-8c60-5ba1cf1aa8a9/",
+      "companyName": "Udemy",
+      "inicialDate": "06/2026",
+      "finalDate": "06/2026",
+      "tecnologies": [
+        {
+          "name": "JMeter"
+        },
+        {
+          "name": "Testes de performance"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Kafka e Spring",
+      "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
+      "companyName": "Alura",
+      "inicialDate": "03/2026",
+      "finalDate": "03/2026",
+      "tecnologies": [
+        {
+          "name": "Apache Kafka"
+        },
+        {
+          "name": "Spring"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Oracle PL/SQL – Cursor e Exceções",
+      "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
+      "companyName": "Alura",
+      "inicialDate": "02/2026",
+      "finalDate": "02/2026",
+      "tecnologies": [
+        {
+          "name": "Oracle"
+        },
+        {
+          "name": "PL/SQL"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Java – Exceções",
+      "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
+      "companyName": "Alura",
+      "inicialDate": "01/2026",
+      "finalDate": "01/2026",
+      "tecnologies": [
+        {
+          "name": "Java"
+        },
+        {
+          "name": "Tratamento de exceções"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Comunicação",
+      "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
+      "companyName": "Alura",
+      "inicialDate": "01/2026",
+      "finalDate": "01/2026",
+      "tecnologies": [
+        {
+          "name": "Comunicação"
+        },
+        {
+          "name": "Soft Skills"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Praticando Java – Coleções e Streams",
+      "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
+      "companyName": "Alura",
+      "inicialDate": "01/2026",
+      "finalDate": "01/2026",
+      "tecnologies": [
+        {
+          "name": "Java"
+        },
+        {
+          "name": "Collections"
+        },
+        {
+          "name": "Streams"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Spring Boot 3 – API REST em Java",
+      "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
+      "companyName": "Alura",
+      "inicialDate": "01/2026",
+      "finalDate": "01/2026",
+      "tecnologies": [
+        {
+          "name": "Java"
+        },
+        {
+          "name": "Spring Boot"
+        },
+        {
+          "name": "API REST"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "AWS Educate Introduction to Cloud 101",
+      "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
+      "companyName": "AWS",
+      "inicialDate": "04/2025",
+      "finalDate": "04/2025",
+      "tecnologies": [
+        {
+          "name": "AWS"
+        },
+        {
+          "name": "Cloud Computing"
+        }
+      ]
+    },
+    {
       "id": 1,
       "name": "Nitro",
       "link": "https://www.linkedin.com/in/thiagomotape/details/certifications/",
@@ -377,7 +530,7 @@
       "finalDate": "09/2024",
       "tecnologies": [
         {
-          "name": "Logica de programação"
+          "name": "Lógica de programação"
         },
         {
           "name": "Algoritmos"
@@ -396,22 +549,22 @@
       "finalDate": "02/2024",
       "tecnologies": [
         {
+          "name": "TypeScript"
+        },
+        {
           "name": "Node.js"
         },
         {
-          "name": "Fastiy"
+          "name": "Fastify"
         },
         {
-          "name": "Typescript"
-        },
-        {
-          "name": "WebSockets"
+          "name": "PostgreSQL"
         },
         {
           "name": "Redis"
         },
         {
-          "name": "PostgreSql"
+          "name": "WebSockets"
         }
       ]
     },
@@ -424,10 +577,10 @@
       "finalDate": "12/2023",
       "tecnologies": [
         {
-          "name": "Angular"
+          "name": "TypeScript"
         },
         {
-          "name": "Typescript"
+          "name": "Angular"
         }
       ]
     },
@@ -453,10 +606,10 @@
       "finalDate": "02/2023",
       "tecnologies": [
         {
-          "name": "SpringBoot"
+          "name": "Java"
         },
         {
-          "name": "Java"
+          "name": "Spring Boot"
         },
         {
           "name": "JPA"
@@ -481,25 +634,25 @@
       "finalDate": "06/2022",
       "tecnologies": [
         {
-          "name": "Logica de programação"
-        },
-        {
-          "name": "POO"
-        },
-        {
           "name": "Java"
         },
         {
           "name": "Angular"
         },
         {
-          "name": "MySql"
+          "name": "MySQL"
         },
         {
           "name": "Sass"
         },
         {
-          "name": "JQuery"
+          "name": "jQuery"
+        },
+        {
+          "name": "POO"
+        },
+        {
+          "name": "Lógica de programação"
         }
       ]
     },
@@ -512,16 +665,16 @@
       "finalDate": "02/2022",
       "tecnologies": [
         {
-          "name": "React.Js"
+          "name": "TypeScript"
         },
         {
-          "name": "Typescript"
+          "name": "JavaScript"
         },
         {
-          "name": "Javascript"
+          "name": "React"
         },
         {
-          "name": "Styled-components"
+          "name": "styled-components"
         }
       ]
     },
@@ -534,7 +687,7 @@
       "finalDate": "01/2022",
       "tecnologies": [
         {
-          "name": "MySql"
+          "name": "MySQL"
         }
       ]
     },
@@ -547,10 +700,10 @@
       "finalDate": "10/2021",
       "tecnologies": [
         {
-          "name": "Html"
+          "name": "HTML5"
         },
         {
-          "name": "Css"
+          "name": "CSS"
         },
         {
           "name": "Responsividade"
@@ -566,10 +719,10 @@
       "finalDate": "11/2019",
       "tecnologies": [
         {
-          "name": "Javascript"
+          "name": "JavaScript"
         },
         {
-          "name": "Logica de programação"
+          "name": "Lógica de programação"
         },
         {
           "name": "Algoritmos"
@@ -585,7 +738,7 @@
       "finalDate": "06/2019",
       "tecnologies": [
         {
-          "name": "Logica de programação"
+          "name": "Lógica de programação"
         },
         {
           "name": "Algoritmos"
