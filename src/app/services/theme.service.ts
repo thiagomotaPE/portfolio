@@ -1,5 +1,5 @@
-import { DOCUMENT } from '@angular/common';
-import { afterNextRender, DestroyRef, inject, Injectable, NgZone, signal } from '@angular/core';
+
+import { afterNextRender, DestroyRef, inject, Injectable, NgZone, signal, DOCUMENT } from '@angular/core';
 import { Preferences } from './preferences';
 
 @Injectable({ providedIn: 'root' })

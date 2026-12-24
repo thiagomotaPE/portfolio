@@ -4,11 +4,10 @@ import { ExperienceCardComponent } from '../experience-card/experience-card.comp
 import pt from '../../../database/lang/pt.json';
 
 @Component({
-  selector: 'app-options-window',
-  standalone: true,
-  imports: [ExperienceCardComponent],
-  templateUrl: './options-window.component.html',
-  styleUrl: './options-window.component.scss'
+    selector: 'app-options-window',
+    imports: [ExperienceCardComponent],
+    templateUrl: './options-window.component.html',
+    styleUrl: './options-window.component.scss'
 })
 export class OptionsWindowComponent implements AfterViewInit {
   @Input() texts = pt.experience;

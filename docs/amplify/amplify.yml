@@ -1,0 +1,17 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - nvm install 24.12.0
+        - nvm use 24.12.0
+        - npm ci --include=dev
+    build:
+      commands:
+        - npm run build
+        - test -s dist/portfolio/browser/index.html
+        - test -s dist/portfolio/browser/load/index.html
+  artifacts:
+    baseDirectory: dist/portfolio/browser
+    files:
+      - '**/*'

@@ -5,20 +5,19 @@ import { DataService } from '../../services/data/data.service';
 import { ProjectCardComponent } from './project-card.component';
 
 @Component({
-  selector: 'section[projectGallery]',
-  standalone: true,
-  imports: [ProjectCardComponent],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  templateUrl: './project-gallery.component.html',
-  styleUrl: './project-gallery.component.scss',
-  host: {
-    '(mouseenter)': 'hover = true; schedule()',
-    '(mouseleave)': 'hover = false; schedule()',
-    '(focusin)': 'focused = true; schedule()',
-    '(focusout)': 'focused = false; schedule()',
-    '(keydown.arrowright)': 'go(active + 1)',
-    '(keydown.arrowleft)': 'go(active - 1)',
-  }
+    selector: 'section[projectGallery]',
+    imports: [ProjectCardComponent],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+    templateUrl: './project-gallery.component.html',
+    styleUrl: './project-gallery.component.scss',
+    host: {
+        '(mouseenter)': 'hover = true; schedule()',
+        '(mouseleave)': 'hover = false; schedule()',
+        '(focusin)': 'focused = true; schedule()',
+        '(focusout)': 'focused = false; schedule()',
+        '(keydown.arrowright)': 'go(active + 1)',
+        '(keydown.arrowleft)': 'go(active - 1)',
+    }
 })
 export class ProjectGalleryComponent {
   @Input({ required: true }) texts!: ProjectCardComponent['texts'] & Record<'previous' | 'next' | 'page' | 'pause' | 'play', string>;

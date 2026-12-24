@@ -29,13 +29,13 @@ Este portfólio é um reflexo do meu trabalho e experiência na área de desenvo
 
 ## 🛠️ Tecnologias Utilizadas
 
-- **Angular 17**
+- **[Angular 21 LTS](tests/41.md)** com Node.js 24
 - **Sass**
 - **TypeScript**
 - **HTML5**
 - **CSS3**
 - **Angular CLI**
-- **Render** para deploy
+- **AWS Amplify Hosting** para deploy ([roteiro de homologação](tests/42.md))
 
 
 ## 📞 Contato
