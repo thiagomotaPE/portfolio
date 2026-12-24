@@ -33,6 +33,10 @@ export class HeaderComponent {
       if (this.sections.includes(id)) {
         this.select(id);
         const target = document.getElementById(id);
+        if (target && document.activeElement === target) {
+          target.setAttribute('data-restored-focus', '');
+          target.addEventListener('blur', () => target.removeAttribute('data-restored-focus'), { once: true });
+        }
         target?.scrollIntoView({ behavior: 'instant' });
         // Fonts and the mobile gallery can change section heights after hydration.
         document.fonts.ready.then(() => requestAnimationFrame(() => {

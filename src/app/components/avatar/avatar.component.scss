@@ -3,12 +3,17 @@
     font-size: clamp(1.25rem, 2.4vw, 2rem);
 }
 
+picture {
+    display: block;
+    overflow: clip;
+    border-bottom: 3px solid var(--contrastColor);
+    filter: drop-shadow(6px 4px 10px var(--shadow));
+}
+
 img {
     display: block;
     width: 100%;
     height: auto;
-    border-bottom: 3px solid var(--contrastColor);
-    filter: drop-shadow(6px 4px 10px var(--shadow));
 }
 
 button, .avatar-box > i {
@@ -42,9 +47,22 @@ button {
 .fa-star-of-life { bottom: 18%; right: 5%; color: var(--contrastColor3); }
 
 @media (prefers-reduced-motion: no-preference) {
-    .fa-ghost { animation: float 3s ease-in-out infinite; }
+    img { animation: hero-avatar-rise 950ms cubic-bezier(.22, .7, .22, 1) 100ms backwards; }
+
+    .fa-solid::before {
+        animation: hero-icon-appear 460ms ease-out var(--delay) backwards;
+    }
+
+    .fa-code-branch { --delay: 600ms; }
+    .fa-code { --delay: 810ms; }
+    button:focus-visible .fa-code::before { animation: none; }
+    .fa-ghost {
+        --delay: 1020ms;
+        animation: float 3s ease-in-out 1480ms infinite;
+    }
     .fa-star-of-life {
-        animation: spin 4s linear infinite;
+        --delay: 1230ms;
+        animation: spin 4s linear 1690ms infinite;
         &:hover { animation-play-state: paused; }
     }
 }
@@ -53,5 +71,5 @@ button {
 @keyframes float { 50% { transform: translateY(-8px) rotate(-10deg); } }
 
 @media (max-width: 680px) {
-    img { border: none; }
+    picture { border: none; }
 }

@@ -33,11 +33,10 @@ main {
     }
 
     @media (prefers-reduced-motion: no-preference) {
-        .saudation > div, .avatar {
+        .saudation > div {
             animation: enter var(--motion-entry) ease-out backwards;
         }
 
-        .avatar { animation-delay: 60ms; }
         .download-cv { animation-delay: 120ms; }
         .social-midias { animation-delay: 180ms; }
     }

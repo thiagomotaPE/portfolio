@@ -102,6 +102,10 @@ button, input, select, textarea {
     outline-offset: 4px;
 }
 
+[data-restored-focus]:focus-visible {
+    outline: none;
+}
+
 html { scroll-padding-top: 88px; }
 
 app-home {
@@ -110,6 +114,14 @@ app-home {
     gap: var(--section-gap);
     width: var(--container-width);
     margin-inline: auto;
+}
+
+@keyframes hero-avatar-rise {
+    from { transform: translateY(100%); }
+}
+
+@keyframes hero-icon-appear {
+    from { opacity: 0; transform: scale(.72); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
