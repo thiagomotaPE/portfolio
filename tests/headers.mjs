@@ -17,13 +17,13 @@ const expected = {
   'x-frame-options': 'DENY',
 };
 
-// The staging Blueprint uses a JSON flow sequence (valid YAML) for headers.
-const blueprint = readFileSync(new URL('../render-hml.yaml', import.meta.url), 'utf8');
-const rules = JSON.parse(blueprint.match(/^    headers: (\[[^]*?^    \])/m)?.[1] ?? 'null');
-assert.ok(Array.isArray(rules), 'Expected a JSON array in Blueprint headers');
+// JSON is a YAML subset. Keep the staging template readable without a YAML dependency.
+const file = new URL('../docs/amplify/customHttp.yml', import.meta.url);
+const { customHeaders } = JSON.parse(readFileSync(file, 'utf8'));
+assert.equal(customHeaders.length, 1);
+assert.equal(customHeaders[0].pattern, '**');
 const configured = {};
-for (const { path, name, value } of rules) {
-  assert.equal(path, '/*');
+for (const { key: name, value } of customHeaders[0].headers) {
   const key = name.toLowerCase();
   assert.ok(!Object.hasOwn(configured, key), 'Duplicate ' + name);
   configured[key] = value;

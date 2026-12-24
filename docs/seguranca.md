@@ -1,6 +1,6 @@
 # Plano de segurança do portfólio
 
-Revisão local da branch `hml` em 23/12/2026. As prioridades indicam a ordem sugerida de trabalho. A configuração efetiva do Render e os cabeçalhos de produção permanecem sem confirmação.
+Revisão local da branch `hml` em 23/12/2026. As prioridades indicam a ordem sugerida de trabalho. A configuração efetiva do AWS Amplify e os cabeçalhos de produção permanecem sem confirmação.
 
 ## Decisões aprovadas
 
@@ -31,7 +31,7 @@ O `package-lock.json` fixa Angular Core e SSR em 17.1.1 e Express em 4.18.2. O [
 
 ## 2. Validar a publicação estática em homologação
 
-O build de produção gerou `dist/portfolio/browser/index.html` e `load/index.html`, ambos com título e descrição em português. Os dados e traduções vêm de arquivos locais em `src/app/services/data/data.service.ts`. O idioma salvo ou detectado é aplicado no navegador. O README menciona o Render, mas não identifica o modo de publicação em uso.
+O build de produção gerou `dist/portfolio/browser/index.html` e `load/index.html`, ambos com título e descrição em português. Os dados e traduções vêm de arquivos locais em `src/app/services/data/data.service.ts`. O idioma salvo ou detectado é aplicado no navegador. O README menciona o AWS Amplify, mas não identifica o modo de publicação em uso.
 
 - [ ] Conferir o tipo de serviço atual. Se já for estático, validar a configuração existente. Se executar Node, comparar com uma publicação de teste apenas da pasta `browser`, preservando a opção de voltar ao serviço anterior.
 - [ ] Conferir conteúdo da página inicial sem JavaScript, metadados, acesso direto e atualização de ambas as rotas, imagens, fontes e navegação por seções. Validar o inglês após a inicialização do navegador.

@@ -35,7 +35,7 @@ Este portfólio é um reflexo do meu trabalho e experiência na área de desenvo
 - **HTML5**
 - **CSS3**
 - **Angular CLI**
-- **Render** para deploy
+- **AWS Amplify Hosting** para deploy ([roteiro de homologação](tests/42.md))
 
 
 ## 📞 Contato
