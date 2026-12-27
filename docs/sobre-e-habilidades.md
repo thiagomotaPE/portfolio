@@ -18,6 +18,10 @@ No desktop, apresentar o texto à esquerda e a missão à direita. Em telas estr
 
 Manter o foco na trajetória profissional, sem indicadores numéricos, hobbies ou oferta de serviços.
 
+### Movimento
+
+Ao carregar ou recarregar a página, aguardar apenas a entrada do nome e da foto no Início. A missão começa a aparecer 350 ms depois do início da apresentação. Cada bloco aparece em 850 ms, sem deslocamento. Quando a missão termina de aparecer, um brilho percorre a frase principal em 900 ms. A sequência acontece uma vez, mesmo fora da área visível. Rolar a página ou usar o menu não a repete. Com movimento reduzido, os dois blocos aparecem imediatamente, sem brilho.
+
 ## Habilidades
 
 Criar uma seção independente com âncora própria e link no menu. Distribuir as 26 habilidades em sete cards, um por categoria atual. Cada item mantém o ícone e o nome visível. Preservar a identidade visual do portfólio e omitir níveis de proficiência e barras de progresso.

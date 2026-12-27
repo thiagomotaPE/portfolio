@@ -43,6 +43,13 @@ export class HomeComponent implements OnInit, OnDestroy {
       letters.forEach((letter, index) => letter.style.setProperty('--letter-from', offsets[index] + 'px'));
       hero.setAttribute('data-hero-ready', '');
 
+      // Let the remaining icons finish while the introduction fades in.
+      const entrance = hero.getAnimations({ subtree: true })
+        .filter(animation => animation instanceof CSSAnimation &&
+          ['hero-letter', 'hero-avatar-rise'].includes(animation.animationName));
+      Promise.allSettled(entrance.map(animation => animation.finished))
+        .then(() => hero.setAttribute('data-hero-complete', ''));
+
       if (!('IntersectionObserver' in window)) return;
 
       this.observer = new IntersectionObserver((entries, observer) => {
@@ -64,7 +71,7 @@ export class HomeComponent implements OnInit, OnDestroy {
           entryAnimation.onfinish = () => section.removeEventListener('focusin', cancel);
         }
       });
-      host.nativeElement.querySelectorAll(':scope > main > section:not(#home), :scope > app-footer').forEach(section => {
+      host.nativeElement.querySelectorAll(':scope > main > section:not(#home, #about), :scope > app-footer').forEach(section => {
         this.observer!.observe(section);
       });
     });

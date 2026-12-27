@@ -137,6 +137,43 @@ app-home {
     from { opacity: 0; }
 }
 
+// Keep the same animation rules across server rendering and hydration.
+@media (prefers-reduced-motion: no-preference) {
+    #about {
+        --block-fade: 850ms;
+        --mission-delay: 350ms;
+    }
+
+    #about .about-content > div {
+        animation: hero-base var(--block-fade) cubic-bezier(.37, 0, .25, 1) backwards;
+    }
+
+    #about .about-content > div + div {
+        animation-delay: var(--mission-delay);
+    }
+
+    #about .statement {
+        animation: about-shine 900ms ease-in-out calc(var(--mission-delay) + var(--block-fade));
+    }
+
+    @media (scripting: enabled) {
+        #home:not([data-hero-complete]) + #about :is(.about-content > div, .statement) {
+            animation-play-state: paused;
+        }
+    }
+}
+
+@keyframes about-shine {
+    from, to {
+        background-image: linear-gradient(110deg, var(--lettersColor) 40%, var(--accent-text), var(--lettersColor) 60%);
+        background-size: 300% 100%;
+        background-clip: text;
+        color: transparent;
+    }
+    from { background-position: 100% 0; }
+    to { background-position: 0 0; }
+}
+
 @keyframes hero-avatar-rise {
     from { transform: translateY(100%); }
 }
