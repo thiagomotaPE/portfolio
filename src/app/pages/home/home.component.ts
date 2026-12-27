@@ -36,6 +36,13 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   constructor(private dataService: DataService, host: ElementRef<HTMLElement>) {
     afterNextRender(() => {
+      const hero = host.nativeElement.querySelector<HTMLElement>('#home')!;
+      const letters = Array.from(hero.querySelectorAll<HTMLElement>('h1 span'));
+      const start = Math.max(8, letters[0].offsetLeft - 70);
+      const offsets = letters.map(letter => start - letter.offsetLeft);
+      letters.forEach((letter, index) => letter.style.setProperty('--letter-from', offsets[index] + 'px'));
+      hero.setAttribute('data-hero-ready', '');
+
       if (!('IntersectionObserver' in window)) return;
 
       this.observer = new IntersectionObserver((entries, observer) => {

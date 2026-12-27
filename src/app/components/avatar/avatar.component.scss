@@ -47,22 +47,27 @@ button {
 .fa-star-of-life { bottom: 18%; right: 5%; color: var(--contrastColor3); }
 
 @media (prefers-reduced-motion: no-preference) {
-    img { animation: hero-avatar-rise 950ms cubic-bezier(.22, .7, .22, 1) 100ms backwards; }
+    picture { animation: hero-base 220ms ease-out var(--avatar-start) backwards; }
+    img { animation: hero-avatar-rise 950ms cubic-bezier(.22, .7, .22, 1) var(--avatar-start) backwards; }
 
+    .fa-solid {
+        --icon-duration: 460ms;
+        --delay: calc(var(--icons-start) + var(--order) * var(--icon-step));
+    }
     .fa-solid::before {
-        animation: hero-icon-appear 460ms ease-out var(--delay) backwards;
+        animation: hero-icon-appear var(--icon-duration) ease-out var(--delay) backwards;
     }
 
-    .fa-code-branch { --delay: 600ms; }
-    .fa-code { --delay: 810ms; }
+    .fa-code-branch { --order: 0; }
+    .fa-code { --order: 1; }
     button:focus-visible .fa-code::before { animation: none; }
     .fa-ghost {
-        --delay: 1020ms;
-        animation: float 3s ease-in-out 1480ms infinite;
+        --order: 2;
+        animation: float 3s ease-in-out calc(var(--delay) + var(--icon-duration)) infinite;
     }
     .fa-star-of-life {
-        --delay: 1230ms;
-        animation: spin 4s linear 1690ms infinite;
+        --order: 3;
+        animation: spin 4s linear calc(var(--delay) + var(--icon-duration)) infinite;
         &:hover { animation-play-state: paused; }
     }
 }

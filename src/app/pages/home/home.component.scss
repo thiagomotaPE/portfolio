@@ -33,17 +33,20 @@ main {
     }
 
     @media (prefers-reduced-motion: no-preference) {
-        .saudation > div {
-            animation: enter var(--motion-entry) ease-out backwards;
+        --letter-step: 80ms;
+        --letter-duration: 1180ms;
+        --avatar-start: calc((9 * var(--letter-step) + var(--letter-duration)) / 2);
+        --icons-start: calc(var(--avatar-start) + 600ms);
+        --icon-step: 210ms;
+
+        .download-cv, .social-midias {
+            animation: hero-enter var(--motion-entry) ease-out backwards;
+            &:focus-within { animation: none; }
         }
 
-        .download-cv { animation-delay: 120ms; }
-        .social-midias { animation-delay: 180ms; }
+        .download-cv { animation-delay: calc(var(--icons-start) + 2 * var(--icon-step)); }
+        .social-midias { animation-delay: calc(var(--icons-start) + 3 * var(--icon-step)); }
     }
-}
-
-@keyframes enter {
-    from { opacity: .3; transform: translateY(16px); }
 }
 
 h2 {
