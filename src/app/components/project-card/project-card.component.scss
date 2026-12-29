@@ -4,6 +4,12 @@ article {
     background: var(--backgroundColor2);
     border: 1px solid var(--border);
     border-radius: var(--radius-card);
+    transition: border-color var(--motion-fast);
+
+    &:focus-within, &:active { border-color: var(--accent-text); }
+    @media (hover: hover) {
+        &:hover { border-color: var(--accent-text); }
+    }
 }
 
 a {
@@ -17,7 +23,11 @@ a {
     letter-spacing: 1px;
     text-decoration: none;
 
-    &:hover { text-decoration: underline; }
+    transition: color var(--motion-fast);
+    &:is(:hover, :focus-visible, :active) {
+        color: var(--accent-text);
+        text-decoration: underline;
+    }
 
     span {
         color: var(--accent-text);

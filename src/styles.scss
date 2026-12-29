@@ -60,7 +60,8 @@
     --section-gap: clamp(64px, 32px + 7vw, 120px);
     --card-gap: clamp(16px, 12px + 1vw, 24px);
     --motion-fast: 200ms;
-    --motion-entry: 500ms;
+    --motion-entry: 440ms;
+    --motion-ease: cubic-bezier(.22, .7, .22, 1);
 }
 
 .light-theme {
@@ -124,6 +125,13 @@ app-home {
     }
 }
 
+@media (max-width: 680px) and (prefers-reduced-motion: no-preference) {
+    :root {
+        --motion-entry: 340ms;
+        --motion-fast: 160ms;
+    }
+}
+
 @keyframes hero-letter {
     from { opacity: 0; transform: translateX(var(--letter-from, -70px)); }
     45% { opacity: 1; }
@@ -145,7 +153,7 @@ app-home {
     }
 
     #about .about-content > div {
-        animation: hero-base var(--block-fade) cubic-bezier(.37, 0, .25, 1) backwards;
+        animation: hero-base var(--block-fade) var(--motion-ease) backwards;
     }
 
     #about .about-content > div + div {

@@ -52,33 +52,35 @@ export class HomeComponent implements OnInit, OnDestroy {
 
       if (!('IntersectionObserver' in window)) return;
 
+      const motion = getComputedStyle(hero);
       let nextCardStart = 0;
       this.observer = new IntersectionObserver((entries, observer) => {
         const now = performance.now();
+        const duration = parseFloat(motion.getPropertyValue('--motion-entry'));
+        const easing = motion.getPropertyValue('--motion-ease').trim();
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           observer.unobserve(entry.target);
           const section = entry.target;
-          if (matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
+          const destination = section.closest('section') ?? section;
+          if (!duration || destination.matches(':target, :focus-within') || destination.querySelector(':target')) continue;
 
           if (section.matches('#skills .groups > div')) {
             // Smooth scrolling can bring successive rows into view in separate callbacks.
             nextCardStart = Math.max(now, nextCardStart);
             section.animate([{ opacity: 0 }, { opacity: 1 }], {
-              duration: 500, delay: nextCardStart - now, easing: 'ease-out', fill: 'backwards'
+              duration, delay: nextCardStart - now, easing, fill: 'backwards'
             });
-            nextCardStart += 175;
+            nextCardStart += 90;
             continue;
           }
-
-          if (section.matches(':target, :focus-within')) continue;
 
           // Translating the footer temporarily extends the page past its scroll limit.
           const transform = section.matches('app-footer') ? 'none' : 'translateY(16px)';
           const entryAnimation = section.animate([
             { opacity: .3, transform },
             { opacity: 1, transform: 'none' }
-          ], { duration: 500, easing: 'ease-out' });
+          ], { duration, easing });
           const cancel = () => entryAnimation.cancel();
           section.addEventListener('focusin', cancel, { once: true });
           entryAnimation.onfinish = () => section.removeEventListener('focusin', cancel);

@@ -33,14 +33,14 @@ main {
     }
 
     @media (prefers-reduced-motion: no-preference) {
-        --letter-step: 80ms;
-        --letter-duration: 1180ms;
-        --avatar-start: calc((9 * var(--letter-step) + var(--letter-duration)) / 2);
-        --icons-start: calc(var(--avatar-start) + 600ms);
-        --icon-step: 210ms;
+        --letter-step: 55ms;
+        --letter-duration: 950ms;
+        --avatar-start: 600ms;
+        --icons-start: calc(var(--avatar-start) + 400ms);
+        --icon-step: 110ms;
 
         .download-cv, .social-midias {
-            animation: hero-enter var(--motion-entry) ease-out backwards;
+            animation: hero-enter var(--motion-entry) var(--motion-ease) backwards;
             &:focus-within { animation: none; }
         }
 
@@ -65,6 +65,11 @@ h2 {
         padding: var(--space-5);
         border: 1px solid var(--border);
         border-radius: var(--radius-card);
+        transition: border-color var(--motion-fast);
+
+        @media (hover: hover) {
+            &:hover { border-color: var(--accent-text); }
+        }
     }
 }
 

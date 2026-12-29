@@ -1,5 +1,6 @@
 <ng-content />
-<swiper-container #slider init="false"
+<!-- Let Swiper initialize on every connection, including template reloads. -->
+<swiper-container #slider space-between="24" [attr.speed]="reduced ? 0 : 300"
   (swipertouchstart)="dragging = true; schedule()"
   (swipertouchend)="dragging = false; schedule()" (swiperslidechange)="onSlideChange()">
   @for (page of pages; track $index) {

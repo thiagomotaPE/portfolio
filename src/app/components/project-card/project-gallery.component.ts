@@ -43,11 +43,10 @@ export class ProjectGalleryComponent {
   ngAfterViewInit() {
     afterNextRender(() => this.zone.run(() => {
       register();
-      const element = this.gallery.nativeElement;
-      Object.assign(element, { spaceBetween: 24 });
       const mobile = window.matchMedia('(max-width: 680px)');
       const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
       const resize = () => {
+        const element = this.gallery.nativeElement;
         const focused = this.focusedProject();
         const reference = focused >= 0 ? focused : this.reference;
         this.pageSize = mobile.matches ? 2 : 4;
@@ -62,10 +61,9 @@ export class ProjectGalleryComponent {
       };
       const preference = () => {
         this.reduced = motion.matches;
-        element.swiper.params.speed = this.reduced ? 0 : 300;
+        this.gallery.nativeElement.swiper.params.speed = this.reduced ? 0 : 300;
         this.schedule();
       };
-      element.initialize();
       preference();
       if (mobile.matches) resize();
       mobile.addEventListener('change', resize);
