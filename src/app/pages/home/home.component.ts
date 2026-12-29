@@ -52,13 +52,26 @@ export class HomeComponent implements OnInit, OnDestroy {
 
       if (!('IntersectionObserver' in window)) return;
 
+      let nextCardStart = 0;
       this.observer = new IntersectionObserver((entries, observer) => {
+        const now = performance.now();
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           observer.unobserve(entry.target);
           const section = entry.target;
-          if (section.matches(':target, :focus-within')) continue;
           if (matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
+
+          if (section.matches('#skills .groups > div')) {
+            // Smooth scrolling can bring successive rows into view in separate callbacks.
+            nextCardStart = Math.max(now, nextCardStart);
+            section.animate([{ opacity: 0 }, { opacity: 1 }], {
+              duration: 500, delay: nextCardStart - now, easing: 'ease-out', fill: 'backwards'
+            });
+            nextCardStart += 175;
+            continue;
+          }
+
+          if (section.matches(':target, :focus-within')) continue;
 
           // Translating the footer temporarily extends the page past its scroll limit.
           const transform = section.matches('app-footer') ? 'none' : 'translateY(16px)';
@@ -71,7 +84,7 @@ export class HomeComponent implements OnInit, OnDestroy {
           entryAnimation.onfinish = () => section.removeEventListener('focusin', cancel);
         }
       });
-      host.nativeElement.querySelectorAll(':scope > main > section:not(#home, #about), :scope > app-footer').forEach(section => {
+      host.nativeElement.querySelectorAll(':scope > main > section:not(#home, #about, #skills), #skills .groups > div, :scope > app-footer').forEach(section => {
         this.observer!.observe(section);
       });
     });

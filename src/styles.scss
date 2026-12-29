@@ -153,7 +153,7 @@ app-home {
     }
 
     #about .statement {
-        animation: about-shine 900ms ease-in-out calc(var(--mission-delay) + var(--block-fade));
+        animation: about-shine 5s ease-in-out calc(var(--mission-delay) + var(--block-fade)) infinite;
     }
 
     @media (scripting: enabled) {
@@ -171,7 +171,8 @@ app-home {
         color: transparent;
     }
     from { background-position: 100% 0; }
-    to { background-position: 0 0; }
+    // 900 ms of shine, then 4.1 s at rest.
+    18%, to { background-position: 0 0; }
 }
 
 @keyframes hero-avatar-rise {

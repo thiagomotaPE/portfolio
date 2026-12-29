@@ -20,8 +20,12 @@ Manter o foco na trajetória profissional, sem indicadores numéricos, hobbies o
 
 ### Movimento
 
-Ao carregar ou recarregar a página, aguardar apenas a entrada do nome e da foto no Início. A missão começa a aparecer 350 ms depois do início da apresentação. Cada bloco aparece em 850 ms, sem deslocamento. Quando a missão termina de aparecer, um brilho percorre a frase principal em 900 ms. A sequência acontece uma vez, mesmo fora da área visível. Rolar a página ou usar o menu não a repete. Com movimento reduzido, os dois blocos aparecem imediatamente, sem brilho.
+Ao carregar ou recarregar a página, aguardar apenas a entrada do nome e da foto no Início. A missão começa a aparecer 350 ms depois do início da apresentação. Cada bloco aparece em 850 ms, sem deslocamento. A entrada acontece uma vez, mesmo fora da área visível. Rolar a página ou usar o menu não a repete.
+
+Quando a missão termina de aparecer, um brilho percorre a frase principal em 900 ms. O brilho se repete a cada 5 segundos, com 4,1 segundos de pausa entre as passagens. Com movimento reduzido, os dois blocos aparecem imediatamente, sem brilho.
 
 ## Habilidades
 
 Criar uma seção independente com âncora própria e link no menu. Distribuir as 26 habilidades em sete cards, um por categoria atual. Cada item mantém o ícone e o nome visível. Preservar a identidade visual do portfólio e omitir níveis de proficiência e barras de progresso.
+
+Ao rolar ou usar o menu, cada card aparece gradualmente em sua posição final quando entra na tela. Cards que chegam juntos aparecem na ordem de leitura, com 175 ms entre os inícios. Depois de aparecer, cada card permanece visível até a página ser recarregada. Com movimento reduzido, todos ficam visíveis imediatamente.
