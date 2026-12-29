@@ -26,7 +26,8 @@ button {
   background: transparent;
   border: 0;
   cursor: pointer;
-  &:hover, &[aria-current] { color: var(--accent-text); }
+  transition: color var(--motion-fast);
+  &:is(:hover, :focus-visible, :active, [aria-current]) { color: var(--accent-text); }
 }
 .dot::before {
   content: '';

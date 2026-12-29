@@ -4,15 +4,14 @@ import { HeaderComponent } from './components/header/header.component';
 import { DataService } from './services/data/data.service';
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [
-    RouterOutlet, 
-    RouterModule, 
-    HeaderComponent
-  ],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.scss',
+    selector: 'app-root',
+    imports: [
+        RouterOutlet,
+        RouterModule,
+        HeaderComponent
+    ],
+    templateUrl: './app.component.html',
+    styleUrl: './app.component.scss'
 })
 export class AppComponent implements OnInit {
   texts: any = {};

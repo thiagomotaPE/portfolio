@@ -3,12 +3,17 @@
     font-size: clamp(1.25rem, 2.4vw, 2rem);
 }
 
+picture {
+    display: block;
+    overflow: clip;
+    border-bottom: 3px solid var(--contrastColor);
+    filter: drop-shadow(6px 4px 10px var(--shadow));
+}
+
 img {
     display: block;
     width: 100%;
     height: auto;
-    border-bottom: 3px solid var(--contrastColor);
-    filter: drop-shadow(6px 4px 10px var(--shadow));
 }
 
 button, .avatar-box > i {
@@ -35,16 +40,34 @@ button {
     left: 4%;
     color: var(--contrastColor);
     transition: transform var(--motion-fast);
-    &:hover { transform: scale(1.3); }
+    &:is(:hover, :focus-visible, :active) { transform: scale(1.12); }
 }
 
 .fa-ghost { top: 20%; right: 4%; }
 .fa-star-of-life { bottom: 18%; right: 5%; color: var(--contrastColor3); }
 
 @media (prefers-reduced-motion: no-preference) {
-    .fa-ghost { animation: float 3s ease-in-out infinite; }
+    picture { animation: hero-base 220ms ease-out var(--avatar-start) backwards; }
+    img { animation: hero-avatar-rise 950ms cubic-bezier(.22, .7, .22, 1) var(--avatar-start) backwards; }
+
+    .fa-solid {
+        --icon-duration: var(--motion-entry);
+        --delay: calc(var(--icons-start) + var(--order) * var(--icon-step));
+    }
+    .fa-solid::before {
+        animation: hero-icon-appear var(--icon-duration) var(--motion-ease) var(--delay) backwards;
+    }
+
+    .fa-code-branch { --order: 0; }
+    .fa-code { --order: 1; }
+    button:focus-visible .fa-code::before { animation: none; }
+    .fa-ghost {
+        --order: 2;
+        animation: float 3s ease-in-out calc(var(--delay) + var(--icon-duration)) infinite;
+    }
     .fa-star-of-life {
-        animation: spin 4s linear infinite;
+        --order: 3;
+        animation: spin 4s linear calc(var(--delay) + var(--icon-duration)) infinite;
         &:hover { animation-play-state: paused; }
     }
 }
@@ -53,5 +76,5 @@ button {
 @keyframes float { 50% { transform: translateY(-8px) rotate(-10deg); } }
 
 @media (max-width: 680px) {
-    img { border: none; }
+    picture { border: none; }
 }

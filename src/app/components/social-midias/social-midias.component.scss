@@ -12,7 +12,7 @@ a {
     color: inherit;
     transition: color var(--motion-fast), transform var(--motion-fast);
 
-    &:hover {
+    &:is(:hover, :focus-visible, :active) {
         color: var(--accent-text);
         transform: translateY(-3px);
     }

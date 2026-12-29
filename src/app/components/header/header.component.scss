@@ -61,22 +61,22 @@ nav a {
     content: '';
     position: absolute;
     bottom: 0;
-    left: 50%;
-    width: 0;
+    left: 0;
+    width: 100%;
+    transform: scaleX(0);
     height: 3px;
     background: var(--contrastColor);
   }
 
   @media (prefers-reduced-motion: no-preference) {
     &::after {
-      transition: width 400ms, left 400ms;
+      transition: transform var(--motion-fast);
       transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
     }
   }
 
   &:hover::after, &:focus::after, &[aria-current]::after {
-    width: 100%;
-    left: 0;
+    transform: scaleX(1);
   }
 }
 

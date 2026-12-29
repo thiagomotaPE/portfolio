@@ -1,5 +1,5 @@
-import { DOCUMENT } from '@angular/common';
-import { afterNextRender, inject, Injectable, NgZone, signal } from '@angular/core';
+
+import { afterNextRender, inject, Injectable, NgZone, signal, DOCUMENT } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { Preferences } from '../preferences';
 import data from '../../../database/data/data.json';

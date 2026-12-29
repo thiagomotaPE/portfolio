@@ -33,18 +33,20 @@ main {
     }
 
     @media (prefers-reduced-motion: no-preference) {
-        .saudation > div, .avatar {
-            animation: enter var(--motion-entry) ease-out backwards;
+        --letter-step: 55ms;
+        --letter-duration: 950ms;
+        --avatar-start: 600ms;
+        --icons-start: calc(var(--avatar-start) + 400ms);
+        --icon-step: 110ms;
+
+        .download-cv, .social-midias {
+            animation: hero-enter var(--motion-entry) var(--motion-ease) backwards;
+            &:focus-within { animation: none; }
         }
 
-        .avatar { animation-delay: 60ms; }
-        .download-cv { animation-delay: 120ms; }
-        .social-midias { animation-delay: 180ms; }
+        .download-cv { animation-delay: calc(var(--icons-start) + 2 * var(--icon-step)); }
+        .social-midias { animation-delay: calc(var(--icons-start) + 3 * var(--icon-step)); }
     }
-}
-
-@keyframes enter {
-    from { opacity: .3; transform: translateY(16px); }
 }
 
 h2 {
@@ -63,6 +65,11 @@ h2 {
         padding: var(--space-5);
         border: 1px solid var(--border);
         border-radius: var(--radius-card);
+        transition: border-color var(--motion-fast);
+
+        @media (hover: hover) {
+            &:hover { border-color: var(--accent-text); }
+        }
     }
 }
 

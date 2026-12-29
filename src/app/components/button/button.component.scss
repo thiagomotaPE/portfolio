@@ -20,7 +20,7 @@ a {
         color: var(--on-accent);
     }
 
-    &:hover {
+    &:is(:hover, :focus-visible, :active) {
         transform: translateY(-3px);
         box-shadow: 0 5px 10px var(--shadow);
         border-color: var(--accent-text);

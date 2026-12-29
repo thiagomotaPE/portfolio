@@ -22,6 +22,17 @@ describe('Project pages', () => {
     };
   }
 
+  it('shows project links and allows navigation after reconnecting the carousel', () => {
+    const { gallery, next } = render(6);
+    const slider = gallery.querySelector('swiper-container')!;
+    slider.remove();
+    gallery.insertBefore(slider, gallery.querySelector('.controls'));
+    const first = gallery.querySelector('[aria-hidden="false"] a')!;
+    expect(first.getBoundingClientRect().height).toBeGreaterThan(0);
+    next();
+    expect(gallery.querySelector('[aria-hidden="false"] a')).not.toBe(first);
+  });
+
   it('keeps the focused project across breakpoints and remembers its pair after blur', () => {
     const viewport = matchMedia('not all');
     let mobile = false;

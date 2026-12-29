@@ -5,20 +5,19 @@ import { DataService } from '../../services/data/data.service';
 import { ProjectCardComponent } from './project-card.component';
 
 @Component({
-  selector: 'section[projectGallery]',
-  standalone: true,
-  imports: [ProjectCardComponent],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  templateUrl: './project-gallery.component.html',
-  styleUrl: './project-gallery.component.scss',
-  host: {
-    '(mouseenter)': 'hover = true; schedule()',
-    '(mouseleave)': 'hover = false; schedule()',
-    '(focusin)': 'focused = true; schedule()',
-    '(focusout)': 'focused = false; schedule()',
-    '(keydown.arrowright)': 'go(active + 1)',
-    '(keydown.arrowleft)': 'go(active - 1)',
-  }
+    selector: 'section[projectGallery]',
+    imports: [ProjectCardComponent],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+    templateUrl: './project-gallery.component.html',
+    styleUrl: './project-gallery.component.scss',
+    host: {
+        '(mouseenter)': 'hover = true; schedule()',
+        '(mouseleave)': 'hover = false; schedule()',
+        '(focusin)': 'focused = true; schedule()',
+        '(focusout)': 'focused = false; schedule()',
+        '(keydown.arrowright)': 'go(active + 1)',
+        '(keydown.arrowleft)': 'go(active - 1)',
+    }
 })
 export class ProjectGalleryComponent {
   @Input({ required: true }) texts!: ProjectCardComponent['texts'] & Record<'previous' | 'next' | 'page' | 'pause' | 'play', string>;
@@ -44,11 +43,10 @@ export class ProjectGalleryComponent {
   ngAfterViewInit() {
     afterNextRender(() => this.zone.run(() => {
       register();
-      const element = this.gallery.nativeElement;
-      Object.assign(element, { spaceBetween: 24 });
       const mobile = window.matchMedia('(max-width: 680px)');
       const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
       const resize = () => {
+        const element = this.gallery.nativeElement;
         const focused = this.focusedProject();
         const reference = focused >= 0 ? focused : this.reference;
         this.pageSize = mobile.matches ? 2 : 4;
@@ -63,10 +61,9 @@ export class ProjectGalleryComponent {
       };
       const preference = () => {
         this.reduced = motion.matches;
-        element.swiper.params.speed = this.reduced ? 0 : 300;
+        this.gallery.nativeElement.swiper.params.speed = this.reduced ? 0 : 300;
         this.schedule();
       };
-      element.initialize();
       preference();
       if (mobile.matches) resize();
       mobile.addEventListener('change', resize);

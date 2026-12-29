@@ -25,7 +25,20 @@ li::before {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    ul { display: grid; justify-items: start; }
+    h1 span {
+        display: inline-block;
+        animation: hero-letter var(--letter-duration) var(--motion-ease) backwards;
+        @for $i from 1 through 10 {
+            &:nth-last-child(#{$i}) { animation-delay: calc(#{$i - 1} * var(--letter-step)); }
+        }
+    }
+
+    p, ul { animation: hero-enter var(--motion-entry) var(--motion-ease) var(--icons-start) backwards; }
+    ul {
+        display: grid;
+        justify-items: start;
+        animation-delay: calc(var(--icons-start) + var(--icon-step));
+    }
     li {
         grid-area: 1 / 1;
         clip-path: inset(0 100% 0 0);
