@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
-import { ExperienceCardComponent } from '../experience-card.component';
-import { DataService } from '../../../services/data/data.service';
+import { ExperienceCardComponent } from './experience-card.component';
+import { DataService } from '../../../../services/data/data.service';
 
 it('identifies the individual certificate by provider and course', () => {
   const fixture = TestBed.createComponent(ExperienceCardComponent);

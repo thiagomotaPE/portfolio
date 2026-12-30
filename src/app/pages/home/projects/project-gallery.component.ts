@@ -1,8 +1,8 @@
 import { afterNextRender, ChangeDetectorRef, Component, DestroyRef, CUSTOM_ELEMENTS_SCHEMA, ElementRef, inject, Injector, Input, NgZone, ViewChild } from '@angular/core';
 import { register } from 'swiper/element';
 import type { SwiperContainer } from 'swiper/element';
-import { DataService } from '../../services/data/data.service';
-import { ProjectCardComponent } from './project-card.component';
+import { DataService } from '../../../services/data/data.service';
+import { ProjectCardComponent } from './project-card/project-card.component';
 
 @Component({
     selector: 'section[projectGallery]',

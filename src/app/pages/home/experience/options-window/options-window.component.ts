@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, DestroyRef, ElementRef, inject, Input, ViewChild } from '@angular/core';
-import { DataService } from '../../services/data/data.service';
+import { DataService } from '../../../../services/data/data.service';
 import { ExperienceCardComponent } from '../experience-card/experience-card.component';
-import pt from '../../../database/lang/pt.json';
+import pt from '../../../../../database/lang/pt.json';
 
 @Component({
     selector: 'app-options-window',
