@@ -1,8 +1,8 @@
 import { TestBed } from '@angular/core/testing';
-import { OptionsWindowComponent } from '../options-window.component';
+import { OptionsWindowComponent } from './options-window.component';
 
-import pt from '../../../../database/lang/pt.json';
-import en from '../../../../database/lang/en.json';
+import pt from '../../../../../database/lang/pt.json';
+import en from '../../../../../database/lang/en.json';
 
 describe('Experience timeline', () => {
   function timeline() {

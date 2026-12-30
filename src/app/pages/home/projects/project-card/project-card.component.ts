@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import type { DataService } from '../../services/data/data.service';
+import type { DataService } from '../../../../services/data/data.service';
 
 @Component({
   selector: 'app-project-card',
