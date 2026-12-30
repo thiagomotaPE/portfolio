@@ -1,5 +1,4 @@
 import { afterNextRender, computed, inject, Injectable, NgZone, signal } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
 import { Preferences } from '../preferences/preferences';
 import { SeoService } from '../seo/seo.service';
 import { Language, translations } from './translations';
@@ -12,8 +11,6 @@ export class LanguageService {
   private readonly active = signal<Language>('pt-br');
   readonly language = this.active.asReadonly();
   readonly texts = computed(() => translations[this.language()]);
-  private readonly textsSubject = new BehaviorSubject(this.texts());
-  readonly texts$ = this.textsSubject.asObservable();
 
   constructor() {
     this.seo.update(this.language(), this.texts());
@@ -32,6 +29,5 @@ export class LanguageService {
   private applyLanguage(lang: Language) {
     this.active.set(lang);
     this.seo.update(lang, this.texts());
-    this.textsSubject.next(this.texts());
   }
 }

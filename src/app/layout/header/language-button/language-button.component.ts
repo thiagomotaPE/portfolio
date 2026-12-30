@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { DataService } from '../../../services/data/data.service';
+import { LanguageService } from '../../../core/language/language.service';
 
 @Component({
   selector: 'app-language-button',
@@ -8,13 +8,13 @@ import { DataService } from '../../../services/data/data.service';
   styleUrl: './language-button.component.css'
 })
 export class LanguageButtonComponent {
-  constructor(readonly data: DataService) {}
+  constructor(readonly locale: LanguageService) {}
 
   get label() {
-    return this.data.language() === 'pt-br' ? 'pt-br — Mudar para inglês' : 'en-us — Switch to Portuguese';
+    return this.locale.language() === 'pt-br' ? 'pt-br — Mudar para inglês' : 'en-us — Switch to Portuguese';
   }
 
   changeLanguage() {
-    this.data.setLanguage(this.data.language() === 'pt-br' ? 'en-us' : 'pt-br');
+    this.locale.setLanguage(this.locale.language() === 'pt-br' ? 'en-us' : 'pt-br');
   }
 }

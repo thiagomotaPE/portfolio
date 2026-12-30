@@ -1,3 +1,4 @@
+import type { Texts } from '../../../../core/language/translations';
 import { Component, Input } from '@angular/core';
 
 @Component({
@@ -7,7 +8,7 @@ import { Component, Input } from '@angular/core';
     styleUrl: './avatar.component.scss'
 })
 export class AvatarComponent {
-  @Input() texts: any;
+  @Input() texts!: Texts['home'];
   colorCodeIcon = 'var(--contrastColor2)';
 
   changeCodeIconColor() {

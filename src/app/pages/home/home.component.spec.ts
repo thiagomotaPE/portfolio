@@ -1,4 +1,4 @@
-import { DataService } from '../../services/data/data.service';
+import { LanguageService } from '../../core/language/language.service';
 import { Preferences } from '../../core/preferences/preferences';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
@@ -38,7 +38,7 @@ describe('HomeComponent', () => {
 
   for (const language of ['pt-br', 'en-us'] as const) {
     it('lists skills once between about and projects in ' + language, () => {
-      TestBed.inject(DataService).setLanguage(language);
+      TestBed.inject(LanguageService).setLanguage(language);
       fixture.detectChanges();
       const pt = language === 'pt-br';
       const page: HTMLElement = fixture.nativeElement;

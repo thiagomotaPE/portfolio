@@ -1,3 +1,4 @@
+import type { Texts } from '../../../../core/language/translations';
 import { Component, Input } from '@angular/core';
 
 @Component({
@@ -7,5 +8,5 @@ import { Component, Input } from '@angular/core';
     styleUrl: './saudation.component.scss'
 })
 export class SaudationComponent {
-  @Input() texts: any;
+  @Input() texts!: Texts['home'];
 }

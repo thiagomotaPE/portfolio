@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { HomeComponent } from '../home.component';
-import { DataService } from '../../../services/data/data.service';
+import { LanguageService } from '../../../core/language/language.service';
 import { Preferences } from '../../../core/preferences/preferences';
 
 describe('About on the home page', () => {
@@ -29,7 +29,7 @@ describe('About on the home page', () => {
       spyOn(TestBed.inject(Preferences), 'save');
       const fixture = TestBed.createComponent(HomeComponent);
       fixture.detectChanges();
-      TestBed.inject(DataService).setLanguage(language);
+      TestBed.inject(LanguageService).setLanguage(language);
       fixture.detectChanges();
       const about = (fixture.nativeElement as HTMLElement).querySelector('#about')!;
       const read = (el: Element) => el.textContent!.trim().replace(/\s+/g, ' ');
