@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
-import { SaudationComponent } from '../saudation.component';
-import pt from '../../../../database/lang/pt.json';
-import en from '../../../../database/lang/en.json';
+import { SaudationComponent } from './saudation.component';
+import pt from '../../../../../database/lang/pt.json';
+import en from '../../../../../database/lang/en.json';
 
 describe('SaudationComponent', () => {
   it('identifies Thiago once and switches all three roles', () => {

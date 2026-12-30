@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
-import { AvatarComponent } from '../avatar.component';
-import pt from '../../../../database/lang/pt.json';
+import { AvatarComponent } from './avatar.component';
+import pt from '../../../../../database/lang/pt.json';
 
 describe('AvatarComponent', () => {
   it('changes the code color on each button activation', () => {
