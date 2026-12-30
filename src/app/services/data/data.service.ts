@@ -1,7 +1,7 @@
 
 import { afterNextRender, inject, Injectable, NgZone, signal, DOCUMENT } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { Preferences } from '../preferences';
+import { Preferences } from '../../core/preferences/preferences';
 import data from '../../../database/data/data.json';
 import pt from '../../../database/lang/pt.json';
 import en from '../../../database/lang/en.json';

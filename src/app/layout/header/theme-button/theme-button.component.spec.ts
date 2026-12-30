@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { ThemeButtonComponent } from '../theme-button.component';
+import { ThemeButtonComponent } from './theme-button.component';
 
 describe('Theme preference', () => {
   let system: EventTarget & { matches: boolean };

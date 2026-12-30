@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { LoadComponent } from '../load.component';
+import { LoadComponent } from './load.component';
 
 describe('LoadComponent', () => {
   let component: LoadComponent;

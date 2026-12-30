@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
-import { FooterComponent } from '../footer.component';
-import pt from '../../../../database/lang/pt.json';
-import en from '../../../../database/lang/en.json';
+import { FooterComponent } from './footer.component';
+import pt from '../../../database/lang/pt.json';
+import en from '../../../database/lang/en.json';
 
 describe('Footer navigation', () => {
   function render(texts: typeof pt.footer): HTMLElement {
