@@ -9,6 +9,7 @@
     height: 100vh;
     
     img {
+        display: block;
         width: 100px;
         height: 100px;
         animation: loading 1s ease-in-out infinite alternate;
