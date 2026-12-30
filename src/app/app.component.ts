@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterModule, RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './layout/header/header.component';
-import { DataService } from './services/data/data.service';
+import { LanguageService } from './core/language/language.service';
 
 @Component({
     selector: 'app-root',
@@ -13,13 +13,6 @@ import { DataService } from './services/data/data.service';
     templateUrl: './app.component.html',
     styleUrl: './app.component.scss'
 })
-export class AppComponent implements OnInit {
-  texts: any = {};
-  constructor(private dataService: DataService) {}
-
-  ngOnInit(): void {
-    this.dataService.texts$.subscribe(response => {
-      this.texts = response.header;
-    });
-  }
+export class AppComponent {
+  readonly texts = inject(LanguageService).texts;
 }

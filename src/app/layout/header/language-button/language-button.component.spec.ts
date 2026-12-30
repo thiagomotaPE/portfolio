@@ -27,6 +27,12 @@ describe('Language preference', () => {
     expect(button.title).toContain('Portuguese');
   });
 
+  it('uses the browser locale when a saved language is invalid', () => {
+    localStorage.setItem('language', 'invalid');
+    expect(visit().textContent?.trim()).toBe('en-us');
+    expect(document.documentElement.lang).toBe('en-us');
+  });
+
   it('recognizes Portuguese variants and remembers an explicit switch', () => {
     locale.and.returnValue('pt-PT');
     const button = visit();

@@ -1,4 +1,4 @@
-import { afterNextRender, ElementRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { afterNextRender, ElementRef, Component, OnDestroy, inject } from '@angular/core';
 import { SaudationComponent } from './hero/saudation/saudation.component';
 import { RouterModule } from '@angular/router';
 import { SocialMidiasComponent } from './hero/social-midias/social-midias.component';
@@ -9,8 +9,7 @@ import { ResumeComponent } from './about/resume/resume.component';
 import { OptionsWindowComponent } from './experience/options-window/options-window.component';
 import { ProjectGalleryComponent } from './projects/project-gallery.component';
 import { skills } from './portfolio-data';
-import { DataService } from '../../services/data/data.service';
-import { Subscription } from 'rxjs';
+import { LanguageService } from '../../core/language/language.service';
 import { startHomeAnimations } from './home.animations';
 
 @Component({
@@ -29,26 +28,19 @@ import { startHomeAnimations } from './home.animations';
         ProjectGalleryComponent,
     ]
 })
-export class HomeComponent implements OnInit, OnDestroy {
-  texts: any;
+export class HomeComponent implements OnDestroy {
+  readonly texts = inject(LanguageService).texts;
   readonly mySkills = skills;
-  private subscription: Subscription = new Subscription();
 
   private stopAnimations?: () => void;
 
-  constructor(private dataService: DataService, host: ElementRef<HTMLElement>) {
+  constructor(host: ElementRef<HTMLElement>) {
     afterNextRender(() => {
       this.stopAnimations = startHomeAnimations(host.nativeElement);
     });
   }
 
-  ngOnInit(): void {
-    this.subscription = this.dataService.texts$.subscribe(texts => {
-      this.texts = texts;
-    });
-  }
   ngOnDestroy(): void {
     this.stopAnimations?.();
-    this.subscription.unsubscribe();
   }
 }
