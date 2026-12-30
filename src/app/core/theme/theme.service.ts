@@ -1,6 +1,6 @@
 
 import { afterNextRender, DestroyRef, inject, Injectable, NgZone, signal, DOCUMENT } from '@angular/core';
-import { Preferences } from './preferences';
+import { Preferences } from '../preferences/preferences';
 
 @Injectable({ providedIn: 'root' })
 export class ThemeService {

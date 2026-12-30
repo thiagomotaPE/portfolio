@@ -1,7 +1,7 @@
-import en from '../../../../database/lang/en.json';
+import en from '../../../database/lang/en.json';
 import { TestBed } from '@angular/core/testing';
-import { HeaderComponent } from '../header.component';
-import pt from '../../../../database/lang/pt.json';
+import { HeaderComponent } from './header.component';
+import pt from '../../../database/lang/pt.json';
 
 describe('Header navigation', () => {
   function render() {

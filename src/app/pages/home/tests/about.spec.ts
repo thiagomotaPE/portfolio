@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { HomeComponent } from '../home.component';
 import { DataService } from '../../../services/data/data.service';
-import { Preferences } from '../../../services/preferences';
+import { Preferences } from '../../../core/preferences/preferences';
 
 describe('About on the home page', () => {
   const content = {

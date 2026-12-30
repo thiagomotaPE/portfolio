@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { AppComponent } from '../app.component';
-import { routes } from '../routes/app.routes';
+import { AppComponent } from './app.component';
+import { routes } from './app.routes';
 
 it('keeps language and theme across navigation when storage is blocked and limits noindex to /load', async () => {
   spyOnProperty(window, 'localStorage').and.throwError('Storage blocked');

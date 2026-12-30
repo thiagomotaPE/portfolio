@@ -1,7 +1,7 @@
 import { focusSection } from '../focus-section';
 import { afterNextRender, Component, ElementRef, HostListener, Input, ViewChild } from '@angular/core';
-import { ThemeButtonComponent } from '../theme-button/theme-button.component';
-import { LanguageButtonComponent } from '../language-button/language-button.component';
+import { ThemeButtonComponent } from './theme-button/theme-button.component';
+import { LanguageButtonComponent } from './language-button/language-button.component';
 
 @Component({
     selector: 'app-header',

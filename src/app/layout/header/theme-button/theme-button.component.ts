@@ -1,6 +1,6 @@
-import { ThemeService } from '../../services/theme.service';
+import { ThemeService } from '../../../core/theme/theme.service';
 import { Component, Input } from '@angular/core';
-import { DataService } from '../../services/data/data.service';
+import { DataService } from '../../../services/data/data.service';
 
 @Component({
   selector: 'app-theme-button',

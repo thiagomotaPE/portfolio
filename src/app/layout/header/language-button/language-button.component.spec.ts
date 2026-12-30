@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { LanguageButtonComponent } from '../language-button.component';
+import { LanguageButtonComponent } from './language-button.component';
 
 describe('Language preference', () => {
   let locale: jasmine.Spy;
