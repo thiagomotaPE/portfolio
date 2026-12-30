@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import type { DataService } from '../../../../services/data/data.service';
+import type { Experience } from '../../portfolio-data';
 
 @Component({
   selector: 'app-experience-card',
@@ -8,7 +8,7 @@ import type { DataService } from '../../../../services/data/data.service';
   styleUrl: './experience-card.component.scss'
 })
 export class ExperienceCardComponent {
-  @Input({required: true}) details!: DataService['workExperienceDetails'][number];
+  @Input({required: true}) details!: Experience;
   @Input() present = 'presente';
   @Input() roles: Partial<Record<string, string>> = {};
   @Input() skills: Partial<Record<string, string>> = {};

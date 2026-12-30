@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, DestroyRef, ElementRef, inject, Input, ViewChild } from '@angular/core';
-import { DataService } from '../../../../services/data/data.service';
+import { coursesExperiences, workExperiences } from '../../portfolio-data';
 import { ExperienceCardComponent } from '../experience-card/experience-card.component';
 import pt from '../../../../../database/lang/pt.json';
 
@@ -11,7 +11,8 @@ import pt from '../../../../../database/lang/pt.json';
 })
 export class OptionsWindowComponent implements AfterViewInit {
   @Input() texts = pt.experience;
-  readonly data = inject(DataService);
+  readonly workExperiences = workExperiences;
+  readonly coursesExperiences = coursesExperiences;
   work = true;
   @ViewChild('timeline') timeline!: ElementRef<HTMLElement>;
 

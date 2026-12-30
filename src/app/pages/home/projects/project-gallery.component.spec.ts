@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 import { HomeComponent } from '../home.component';
-import { DataService } from '../../../services/data/data.service';
+import { projects } from '../portfolio-data';
+import { PROJECTS } from './project-gallery.component';
 
 describe('Project pages', () => {
 
   function render(count: number) {
-    const data = TestBed.inject(DataService);
-    data.projectDetails = data.projectDetails.slice(0, count);
+    TestBed.overrideProvider(PROJECTS, { useValue: projects.slice(0, count) });
     const fixture = TestBed.createComponent(HomeComponent);
     fixture.detectChanges();
     fixture.detectChanges();

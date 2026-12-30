@@ -1,8 +1,10 @@
-import { afterNextRender, ChangeDetectorRef, Component, DestroyRef, CUSTOM_ELEMENTS_SCHEMA, ElementRef, inject, Injector, Input, NgZone, ViewChild } from '@angular/core';
+import { afterNextRender, ChangeDetectorRef, Component, DestroyRef, CUSTOM_ELEMENTS_SCHEMA, ElementRef, inject, InjectionToken, Injector, Input, NgZone, ViewChild } from '@angular/core';
 import { register } from 'swiper/element';
 import type { SwiperContainer } from 'swiper/element';
-import { DataService } from '../../../services/data/data.service';
+import { projects } from '../portfolio-data';
 import { ProjectCardComponent } from './project-card/project-card.component';
+
+export const PROJECTS = new InjectionToken('projects', { factory: () => projects });
 
 @Component({
     selector: 'section[projectGallery]',
@@ -22,7 +24,7 @@ import { ProjectCardComponent } from './project-card/project-card.component';
 export class ProjectGalleryComponent {
   @Input({ required: true }) texts!: ProjectCardComponent['texts'] & Record<'previous' | 'next' | 'page' | 'pause' | 'play', string>;
   @ViewChild('slider', { static: true }) gallery!: ElementRef<SwiperContainer>;
-  private readonly projects = inject(DataService).projectDetails;
+  private readonly projects = inject(PROJECTS);
   private readonly change = inject(ChangeDetectorRef);
   private readonly zone = inject(NgZone);
   private reference = 0;
