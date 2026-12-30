@@ -2,35 +2,35 @@
     <section class="home" id="home">
         <div class="saudation">
             <div class="saudation-content">
-                <app-saudation [texts]="texts.home"></app-saudation>
+                <app-saudation [texts]="texts().home"></app-saudation>
             </div>
             <div class="download-cv">
-                <app-button [texts]="texts.home"></app-button>
+                <app-button [texts]="texts().home"></app-button>
             </div>
             <div class="social-midias">
                 <app-social-midias></app-social-midias>
             </div>
         </div>
         <div class="avatar">
-            <app-avatar [texts]="texts.home"></app-avatar>
+            <app-avatar [texts]="texts().home"></app-avatar>
         </div>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-heading">
-        <app-resume [texts]="texts.about"></app-resume>
+        <app-resume [texts]="texts().about"></app-resume>
     </section>
 
     <section id="skills" aria-labelledby="skills-heading">
-        <h2 id="skills-heading">{{ texts.skills.heading }}</h2>
+        <h2 id="skills-heading">{{ texts().skills.heading }}</h2>
         <div class="groups">
             @for (group of mySkills; track group.category) {
                 <div>
-                    <h3>{{ texts.skills.categories[group.category] }}</h3>
+                    <h3>{{ texts().skills.categories[group.category] }}</h3>
                     <ul>
                         @for (skill of group.items; track skill.name) {
                             <li>
                                 <img src="assets/skills/{{ skill.icon }}-original.svg" width="24" height="24" alt="">
-                                {{ texts.skills.skillNames[skill.name] ?? skill.name }}
+                                {{ texts().skills.skillNames[skill.name] ?? skill.name }}
                             </li>
                         }
                     </ul>
@@ -39,13 +39,13 @@
         </div>
     </section>
 
-    <section id="projects" projectGallery [texts]="texts.projects" aria-labelledby="projects-heading">
-        <h2 id="projects-heading">{{ texts.header.projects }}</h2>
+    <section id="projects" projectGallery [texts]="texts().projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">{{ texts().header.projects }}</h2>
     </section>
 
     <section class="experience" id="experience">
-        <app-options-window [texts]="texts.experience" />
+        <app-options-window [texts]="texts().experience" />
     </section>
 </main>
 
-<app-footer [texts]="texts.footer"></app-footer>
+<app-footer [texts]="texts().footer"></app-footer>
