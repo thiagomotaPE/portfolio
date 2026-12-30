@@ -1,4 +1,4 @@
-﻿# Referência de navegador da #51
+# Referência de navegador da #51
 
 Revisão 41f7141. Após o build, servir a aplicação pelo servidor SSR local. Usar Chrome com movimento reduzido e perfis novos. Capturar a página inteira após estabilização da rede e carregamento das fontes, com animações desativadas na captura. Repetir a sequência para cada perfil.
 
@@ -12,4 +12,4 @@ Revisão 41f7141. Após o build, servir a aplicação pelo servidor SSR local. U
 3. Abrir Projetos pelo cabeçalho, expandindo o menu no celular. A âncora e o foco chegaram a Projetos. Selecionar a segunda página e alternar Experiência para cursos e de volta para trabalhos. Foram exibidos 20 cursos e 5 trabalhos.
 4. Abrir e capturar `/load`. Em perfil separado en-US com armazenamento bloqueado, trocar idioma e tema. A interface passou a pt-br e aceitou a troca de tema sem exceções.
 
-Quatro capturas locais por versão. A execução adicional com as edições locais de Avatar e Load e as duas imagens WebP produziu os mesmos resultados funcionais. Comparar as imagens de cada versão com sua própria referência. Nenhum erro de página ou de console observado.
+Capturas de 41f7141 sem edições locais em 1440 px ([Home](51/home-1440.png) e [/load](51/load-1440.png)) e 390 px ([Home](51/home-390.png) e [/load](51/load-390.png)). A execução adicional com as edições locais de Avatar e Load e as duas imagens WebP produziu os mesmos resultados funcionais. Comparar as imagens de cada versão com sua própria referência. Nenhum erro de página ou de console observado.
