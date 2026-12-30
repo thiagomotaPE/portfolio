@@ -25,6 +25,17 @@ describe('HomeComponent', () => {
     expect(page.querySelector('main h1')?.textContent).toBe('Thiago Mota');
   });
 
+  it('pairs frontend skills with their icons in order', () => {
+    const page: HTMLElement = fixture.nativeElement;
+    const icons = page.querySelectorAll('#skills li img');
+    expect(Array.from(icons).slice(0, 4).map(img => img.getAttribute('src'))).toEqual([
+      'assets/skills/angular-original.svg',
+      'assets/skills/nextjs-original.svg',
+      'assets/skills/react-original.svg',
+      'assets/skills/typescript-original.svg',
+    ]);
+  });
+
   for (const language of ['pt-br', 'en-us'] as const) {
     it('lists skills once between about and projects in ' + language, () => {
       TestBed.inject(DataService).setLanguage(language);

@@ -8,6 +8,7 @@ import { FooterComponent } from '../../layout/footer/footer.component';
 import { ResumeComponent } from './about/resume/resume.component';
 import { OptionsWindowComponent } from './experience/options-window/options-window.component';
 import { ProjectGalleryComponent } from './projects/project-gallery.component';
+import { skills } from './portfolio-data';
 import { DataService } from '../../services/data/data.service';
 import { Subscription } from 'rxjs';
 
@@ -29,7 +30,7 @@ import { Subscription } from 'rxjs';
 })
 export class HomeComponent implements OnInit, OnDestroy {
   texts: any;
-  mySkills!: DataService['mySkills'];
+  readonly mySkills = skills;
   private subscription: Subscription = new Subscription();
 
   private observer?: IntersectionObserver;
@@ -93,7 +94,6 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.mySkills = this.dataService.mySkills;
     this.subscription = this.dataService.texts$.subscribe(texts => {
       this.texts = texts;
     });

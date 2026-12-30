@@ -1,10 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { ExperienceCardComponent } from './experience-card.component';
-import { DataService } from '../../../../services/data/data.service';
+import { coursesExperiences } from '../../portfolio-data';
 
 it('identifies the individual certificate by provider and course', () => {
   const fixture = TestBed.createComponent(ExperienceCardComponent);
-  const course = TestBed.inject(DataService).coursesExperienceDetails
+  const course = coursesExperiences
     .find(item => item.name === 'NWl Expert trilha Node.js')!;
   fixture.componentRef.setInput('details', course);
   fixture.detectChanges();
