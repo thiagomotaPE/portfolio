@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
-import { ResumeComponent } from '../resume.component';
-import pt from '../../../../database/lang/pt.json';
-import en from '../../../../database/lang/en.json';
+import { ResumeComponent } from './resume.component';
+import pt from '../../../../../database/lang/pt.json';
+import en from '../../../../../database/lang/en.json';
 
 describe('ResumeComponent', () => {
   for (const texts of [pt.about, en.about]) {

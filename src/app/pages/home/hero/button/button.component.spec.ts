@@ -1,8 +1,8 @@
 /// <reference types="jasmine" />
 
 import { TestBed } from '@angular/core/testing';
-import { ButtonComponent } from '../button.component';
-import pt from '../../../../database/lang/pt.json';
+import { ButtonComponent } from './button.component';
+import pt from '../../../../../database/lang/pt.json';
 
 describe('ButtonComponent', () => {
   it('offers projects before the resume', () => {

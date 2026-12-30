@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { SocialMidiasComponent } from '../social-midias.component';
+import { SocialMidiasComponent } from './social-midias.component';
 
 describe('SocialMidiasComponent', () => {
   it('names the four public profiles', () => {

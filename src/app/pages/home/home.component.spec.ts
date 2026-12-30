@@ -1,8 +1,8 @@
-import { DataService } from '../../../services/data/data.service';
-import { Preferences } from '../../../services/preferences';
+import { DataService } from '../../services/data/data.service';
+import { Preferences } from '../../services/preferences';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { HomeComponent } from '../home.component';
+import { HomeComponent } from './home.component';
 
 describe('HomeComponent', () => {
   let fixture: ComponentFixture<HomeComponent>;

@@ -1,11 +1,11 @@
 import { afterNextRender, ElementRef, Component, OnDestroy, OnInit } from '@angular/core';
-import { SaudationComponent } from '../../components/saudation/saudation.component';
+import { SaudationComponent } from './hero/saudation/saudation.component';
 import { RouterModule } from '@angular/router';
-import { SocialMidiasComponent } from '../../components/social-midias/social-midias.component';
-import { ButtonComponent } from '../../components/button/button.component';
-import { AvatarComponent } from '../../components/avatar/avatar.component';
+import { SocialMidiasComponent } from './hero/social-midias/social-midias.component';
+import { ButtonComponent } from './hero/button/button.component';
+import { AvatarComponent } from './hero/avatar/avatar.component';
 import { FooterComponent } from '../../components/footer/footer.component';
-import { ResumeComponent } from '../../components/resume/resume.component';
+import { ResumeComponent } from './about/resume/resume.component';
 import { OptionsWindowComponent } from '../../components/options-window/options-window.component';
 import { ProjectGalleryComponent } from '../../components/project-card/project-gallery.component';
 import { DataService } from '../../services/data/data.service';
